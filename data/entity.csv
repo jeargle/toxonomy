@@ -27,7 +27,7 @@ thiostrepton,Thiostrepton,bgc,,Thiopeptide RiPP binding the 23S rRNA/L11 region 
 erythromycin,Erythromycin,bgc,,Macrolide polyketide binding the nascent peptide exit tunnel of the 50S subunit.
 kirromycin,Kirromycin,bgc,mocimycin,Elfamycin-class polyketide locking EF-Tu on the ribosome.
 odilorhabdin,Odilorhabdin,bgc,ODL,Cationic non-ribosomal peptide binding the 30S subunit.
-alpha_hemolysin,Alpha-hemolysin (Hla),gene_family,alpha-toxin,Heptameric beta-barrel pore-forming toxin of Staphylococcus aureus.
+alpha_hemolysin,Alpha-hemolysin (Hla),gene_family,alpha-toxin,Heptameric beta-barrel pore-forming toxin of Staphylococcus aureus and its sister species in the S. aureus complex.
 aerolysin_alp,Aerolysin-like beta-PFT,gene_family,ALP,"Beta-pore-forming fold found across bacteria, fungi, plants and animals."
 biomphalysin,Biomphalysin,gene_family,,Aerolysin-family pore-forming protein used by a snail against its trematode parasite.
 cdc_cytolysin,Cholesterol-dependent cytolysin,gene_family,"CDC; listeriolysin O, pneumolysin",Sterol-dependent MACPF/CDC pore former.
@@ -51,5 +51,5 @@ pago_short,Short prokaryotic Argonaute,gene_family,short pAgo,Nucleic-acid-guide
 thoeris,Thoeris (ThsA/ThsB),gene_family,,TIR-domain sensor plus SIR2 NADase; aborts phage infection by NAD+ depletion.
 sarm1,SARM1 TIR NADase,gene_family,,Animal TIR NADase executing axon degeneration; same chemistry as bacterial TIR defense.
 halocin,Halocin,gene_family,archaeocin,Proteinaceous antimicrobial of haloarchaea active against other haloarchaea.
-sulfolobicin,Sulfolobicin,gene_family,,Membrane-vesicle-associated proteinaceous toxin of Sulfolobus.
+sulfolobicin,Sulfolobicin,gene_family,,"Membrane-vesicle-associated proteinaceous toxin of the Sulfolobaceae (Sulfolobus, Saccharolobus)."
 aminoglycoside,Aminoglycoside (kanamycin class),bgc,,Aminocyclitol antibiotic binding the 16S rRNA decoding site.

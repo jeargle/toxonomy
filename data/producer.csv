@@ -41,8 +41,7 @@ biomphalysin,Biomphalaria glabrata,6526,Eukaryota,Gastropoda,de_novo,galinier201
 cdc_cytolysin,Listeria monocytogenes,1639,Bacteria,Bacillota; listeriolysin O,de_novo,anderluh2014
 cdc_cytolysin,Streptococcus pneumoniae,1313,Bacteria,Bacillota; pneumolysin,de_novo,gilbert2014
 macpf_mpeg1,Homo sapiens,9606,Eukaryota,Mammalia,de_novo,mccormack2015
-gasdermin_bact,Bacteria,2,Bacteria,domain-level record; species not fixed here,de_novo,wein2025
-pla2_venom,Protobothrops flavoviridis,88087,Eukaryota,Viperidae,de_novo,jeyaseelan2000
+pla2_venom,Protobothrops flavoviridis,88087,Eukaryota,Viperidae,de_novo,nakashima1993
 plc_alpha_toxin,Clostridium perfringens,1502,Bacteria,Bacillota,de_novo,oda2015
 tetrodotoxin,Pseudomonas,286,Bacteria,Gammaproteobacteria; newt skin symbiont,de_novo,vaelli2020
 tetrodotoxin,Taricha granulosa,8321,Eukaryota,Amphibia; symbiont-derived,symbiont_derived,vaelli2020
@@ -51,7 +50,6 @@ saxitoxin,Alexandrium,2924,Eukaryota,Dinophyceae,de_novo,orr2013
 saxitoxin,Heteroscytonema crispum,439476,Bacteria,Cyanobacteriota,de_novo,stern2025
 bufadienolide,Rhinella marina,8386,Eukaryota,Amphibia; parotoid gland,de_novo,asrorov2023
 cardenolide,Asclepias syriaca,48545,Eukaryota,Apocynaceae,de_novo,dobler2012
-conotoxin,Conus,6490,Eukaryota,Gastropoda,de_novo,phuong2016
 batrachotoxin,Dendrobatidae,43469,Eukaryota,Amphibia; dietary arthropod source,sequestered,alvarezbuylla2023
 paclitaxel,Taxus,25628,Eukaryota,Pinopsida,de_novo,jiang2024
 alpha_amanitin,Amanita phalloides,67723,Eukaryota,Agaricomycetes,de_novo,johnson1980
@@ -65,3 +63,33 @@ sarm1,Homo sapiens,9606,Eukaryota,Mammalia,de_novo,diantonio2021
 halocin,Haloferax mediterranei,2252,Archaea,Halobacteria,de_novo,kumar2021
 sulfolobicin,Sulfolobus acidocaldarius,2285,Archaea,Thermoproteota,de_novo,ellen2011
 aminoglycoside,Streptoalloteichus tenebrarius,1933,Bacteria,Actinomycetota; KamB producer,de_novo,viducic2025
+thiostrepton,Streptomyces laurentii,39478,Bacteria,Actinomycetota,de_novo,kelly2009
+erythromycin,Aeromicrobium erythreum,2041,Bacteria,Actinomycetota; Propionibacteriales,de_novo,brikun2004
+erythromycin,Actinopolyspora erythraea,414996,Bacteria,Actinomycetota; Actinopolysporales; halophile,de_novo,chen2014
+vancomycin,Amycolatopsis keratiniphila,129921,Bacteria,Actinomycetota; Pseudonocardiaceae,de_novo,hu2023
+nisin,Blautia obeum,40520,Bacteria,Bacillota; Clostridia; Lachnospiraceae; human gut,de_novo,hatziioanou2017
+nisin,Staphylococcus capitis,29388,Bacteria,Bacillota; Staphylococcaceae; human skin,de_novo,osullivan2020
+nisin,Streptococcus hyointestinalis,1337,Bacteria,Bacillota; Streptococcaceae; porcine gut,de_novo,oconnor2015
+aminoglycoside,Streptomyces kanamyceticus,1967,Bacteria,Actinomycetota,de_novo,kharel2004
+aminoglycoside,Micromonospora echinospora,1877,Bacteria,Actinomycetota; Micromonosporales,de_novo,unwin2004
+halocin,Halobacterium salinarum,2242,Archaea,Halobacteria; Halobacteriaceae,de_novo,ghanmi2020
+halocin,Natrinema,88723,Archaea,Halobacteria; Natrialbaceae,de_novo,besse2017
+sulfolobicin,Saccharolobus islandicus,43080,Archaea,Sulfolobaceae; formerly Sulfolobus islandicus,de_novo,prangishvili2000
+alpha_hemolysin,Staphylococcus argenteus,985002,Bacteria,Bacillota; S. aureus-related complex,de_novo,johansson2019
+alpha_hemolysin,Staphylococcus schweitzeri,1654388,Bacteria,Bacillota; S. aureus-related complex,de_novo,johansson2019
+aerolysin_alp,Aeromonas hydrophila,644,Bacteria,Gammaproteobacteria,de_novo,howard1986
+aerolysin_alp,Hydra viridissima,6082,Eukaryota,"Hydrozoa, Cnidaria; paper uses Chlorohydra viridissima",de_novo,sher2005
+aerolysin_alp,Danio rerio,7955,Eukaryota,Actinopterygii,de_novo,jia2016
+macpf_mpeg1,Danio rerio,7955,Eukaryota,Actinopterygii,de_novo,benard2015
+macpf_mpeg1,Suberites domuncula,55567,Eukaryota,"Demospongiae, Porifera",de_novo,wiens2005
+macpf_mpeg1,Magallana gigas,29159,Eukaryota,"Bivalvia, Mollusca; paper uses Crassostrea gigas",de_novo,yang2026
+gasdermin_bact,Lysobacter enzymogenes,69,Bacteria,Gammaproteobacteria,de_novo,johnson2022
+gasdermin_bact,Bradyrhizobium tropiciagri,312253,Bacteria,Alphaproteobacteria,de_novo,johnson2022
+gasdermin_bact,Vitiosangium sp. GDMCC 1.1324,2138576,Bacteria,Myxococcota,de_novo,johnson2024
+pla2_venom,Naja atra,8656,Eukaryota,Elapidae; paper uses Naja naja atra,de_novo,pan1994
+pla2_venom,Laticauda semifasciata,8631,Eukaryota,Elapidae (Laticaudinae),de_novo,fujimi2004
+plc_alpha_toxin,Paraclostridium bifermentans,1490,Bacteria,Clostridia (Peptostreptococcaceae); paper uses Clostridium bifermentans,de_novo,tso1989
+plc_alpha_toxin,Clostridium sardiniense,29369,Bacteria,Clostridia (Clostridiaceae); paper uses heterotypic synonym Clostridium absonum,de_novo,clark2003
+conotoxin,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1984
+conotoxin,Conus magus,6492,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1987
+conotoxin,Conus textile,6494,Eukaryota,"Conidae, Gastropoda",de_novo,woodward1990
