@@ -51,6 +51,16 @@ database is derived, so it never needs migrating during schema development.
 hand when the taxon set changes and commit the regenerated `taxon.csv` and `tree_*.nwk`;
 it is deliberately kept out of CI so pushes do not hit those services.
 
+### Public API etiquette
+
+NCBI, Open Tree and GTDB are free, shared services, and the scripts treat them that way.
+`build_tree.py` identifies itself with a User-Agent, spaces GTDB requests one second apart,
+backs off on 429 and 5xx (honouring `Retry-After`), and gives a service up for the run
+after three failed attempts or on a 401/403. GTDB lineages already stored in `taxon.csv`
+are reused, so a rerun asks only about taxa it has not seen. Any new script that calls a
+public API should do the same: batch where the API allows, cache what the CSVs already hold,
+keep it out of CI, and stop when told to.
+
 ## Website
 
 Browse the catalog at <https://jeargle.github.io/toxonomy/>. Every push to `main` that
