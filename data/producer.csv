@@ -93,3 +93,9 @@ plc_alpha_toxin,Clostridium sardiniense,29369,Bacteria,Clostridia (Clostridiacea
 conotoxin,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1984
 conotoxin,Conus magus,6492,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1987
 conotoxin,Conus textile,6494,Eukaryota,"Conidae, Gastropoda",de_novo,woodward1990
+cinnamycin,Streptomyces cinnamoneus,53446,Bacteria,Actinomycetota; cinnamycin and duramycin producer,de_novo,widdick2003
+cinnamycin,Streptomyces griseoverticillatus,68215,Bacteria,"Actinomycetota; cinnamycin (Ro 09-0198) producer, formerly Streptoverticillium griseoverticillatum",de_novo,kaletta1991
+cinnamycin,Streptomyces griseoluteus,29306,Bacteria,Actinomycetota; duramycin C producer,de_novo,fredenhagen1990
+cinnamycin,Streptomyces longisporoflavus,28044,Bacteria,Actinomycetota; cinnamycin reisolated from DSM 40165,de_novo,fredenhagen1990
+cinnamycin,Streptomyces hachijoensis,66899,Bacteria,"Actinomycetota; duramycin reisolated from DSM 40114, formerly Streptoverticillium hachijoense",de_novo,fredenhagen1990
+cinnamycin,Actinomadura atramentaria,1990,Bacteria,Actinomycetota; cinnamycin B producer,de_novo,kodani2016

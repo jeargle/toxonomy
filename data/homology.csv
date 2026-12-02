@@ -39,3 +39,4 @@ thoeris,SIR2,IPR026590,,ThsA; sirtuin catalytic core entry present on UniProt J8
 sarm1,TIR,IPR035897,,same NADase chemistry as bacterial TIR defense; InterPro entry present on UniProt Q6SZW1 (SARM1 also carries IPR000157)
 halocin,halocin,,,no public fold assignment; No InterPro entry assigned: halocins are unrelated proteins (IPR031033 covers the C8-like halocins only)
 sulfolobicin,sulfolobicin,,,no public fold assignment; No InterPro entry assigned: no UniProt entry found
+cinnamycin,duramycin-type lantibiotic,IPR046016,PF19398,"InterPro entry present on UniProt P29827 (cinnamycin), P36504 (duramycin) and P36502 (duramycin B)"

@@ -425,3 +425,11 @@ aminoglycoside,mb.bgc,kharel2004
 aminoglycoside,dp.restricted,
 colicin_e3,sp.repair,maviza2026
 ribotoxin_fungal,sp.repair,bullen2026
+cinnamycin,cn.ripp,widdick2003
+cinnamycin,mt.pe_headgroup,zhao2011
+cinnamycin,ma.stoich,orourke2017
+cinnamycin,dl.diffusible,
+cinnamycin,sp.target_mod,orourke2017
+cinnamycin,ar.competitor,kodani2016
+cinnamycin,mb.bgc,widdick2003
+cinnamycin,dp.patchy,

@@ -17,11 +17,12 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-54 entities, 94 producer records over 84 taxa (45 Bacteria, 34 Eukaryota, 5 Archaea),
-40 fold assignments (29 with an InterPro accession), 26 self-protection records, 17
-counter-adaptations, 83 vocabulary terms of which 80 are in use, 426 facet assignments,
-103 references. 43 of the 50
-bacterial and archaeal taxa carry a GTDB lineage (see Build).
+55 entities, 100 producer records over 89 taxa (50 Bacteria, 34 Eukaryota, 5 Archaea),
+41 fold assignments (30 with an InterPro accession), 27 self-protection records, 17
+counter-adaptations, 84 vocabulary terms of which 81 are in use, 434 facet assignments,
+110 references. 45 of the 55 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest entity is cinnamycin/duramycin, a natural lantibiotic that binds the
+phosphatidylethanolamine head group, which no earlier entity covered.
 
 ## Layout
 
@@ -96,7 +97,8 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
 
 - **Immunity proteins track how the toxin is encoded, not what it does.** A cognate
   immunity protein appears only for ribosomally encoded toxins — 10 protein entities
-  and one RiPP, nisin with NisI. No non-ribosomal peptide, polyketide, aminoglycoside,
+  and one RiPP, nisin with NisI. (Not every ribosomally encoded toxin has one: the producer of
+  cinnamycin, another RiPP, methylates its own phosphatidylethanolamine instead.) No non-ribosomal peptide, polyketide, aminoglycoside,
   alkaloid or steroid glycoside in the catalog has one; they use target modification,
   target replacement, drug modification, a sequestering binding protein, or need no
   protection at all (penicillin, whose fungal producer has no peptidoglycan). A
@@ -116,7 +118,7 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   support (bacterial gasdermin, short pAgo, SARM1, Thoeris); the site flags each one.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 54 entities: 29 single-record (not assessable), 12 patchy
+- Distribution scores over the 55 entities: 29 single-record (not assessable), 13 patchy
   or HGT signature, 9 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved

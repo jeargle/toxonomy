@@ -53,3 +53,4 @@ sarm1,SARM1 TIR NADase,gene_family,,Animal TIR NADase executing axon degeneratio
 halocin,Halocin,gene_family,archaeocin,Proteinaceous antimicrobial of haloarchaea active against other haloarchaea.
 sulfolobicin,Sulfolobicin,gene_family,,"Membrane-vesicle-associated proteinaceous toxin of the Sulfolobaceae (Sulfolobus, Saccharolobus)."
 aminoglycoside,Aminoglycoside (kanamycin class),bgc,,Aminocyclitol antibiotic binding the 16S rRNA decoding site.
+cinnamycin,Cinnamycin / duramycin (duramycin-type lantibiotics),bgc,Ro 09-0198; PA48009,Tetracyclic lantibiotic RiPP that binds the head group of phosphatidylethanolamine; the producer methylates its own PE before making it.

@@ -64,6 +64,7 @@ dp.unknown,distribution_pattern,unknown,,,local
 mt.membrane,molecular_target,membrane bilayer,Lipid bilayer integrity of the target cell.,,local
 mt.chol_membrane,molecular_target,cholesterol-containing membrane,Membranes bearing cholesterol or related sterols.,,local
 mt.phospholipid,molecular_target,membrane phospholipid,Phospholipid headgroups hydrolysed enzymatically.,,local
+mt.pe_headgroup,molecular_target,phosphatidylethanolamine head group,"The head group of phosphatidylethanolamine, bound specifically and not hydrolysed.",,local
 mt.lipid_ii,molecular_target,lipid II,Peptidoglycan precursor at the membrane face.,,local
 mt.pbp,molecular_target,penicillin-binding protein,Transpeptidases of cell-wall synthesis.,,local
 mt.tubulin,molecular_target,beta-tubulin,Microtubule subunit.,,local
