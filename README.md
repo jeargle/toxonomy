@@ -26,6 +26,8 @@ bacterial and archaeal taxa carry a GTDB lineage (see Build).
 ## Layout
 
     pyproject.toml         dependencies (uv); uv.lock pins them
+    LICENSE                MIT, for the code (scripts/, schema/)
+    LICENSE-DATA           CC BY-SA 4.0, for the catalog (data/, docs/, the website)
     schema/schema.sql      DDL (SQLite; portable to Postgres)
     docs/facets.md         the eight facets, and the axes deliberately excluded
     docs/backbone.md       the species-tree backbone and why it is two trees
@@ -135,6 +137,22 @@ with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
 MIBiG and DefenseFinder/PADLOC with InterPro accessions as the join key; and a second
 thread — membrane-attacking toxins, where the pore-forming folds offer an independent
 test of whether these facets generalize beyond translation.
+
+## License
+
+- **Code** (`scripts/`, `schema/`): MIT, see `LICENSE`.
+- **Catalog** (`data/`, `docs/`, this README and the generated website): CC BY-SA 4.0, see
+  `LICENSE-DATA`. You may reuse it freely, commercially included, if you credit the project
+  and release any adapted version under the same or a compatible license.
+
+To credit it: "toxonomy, copyright (c) 2026 jeargle, https://github.com/jeargle/toxonomy,
+licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)", and say if
+you changed anything.
+
+Third-party data: `taxon.gtdb_lineage` and `data/gtdb_release.txt` come from the GTDB release
+files (https://gtdb.ecogenomic.org/downloads), which GTDB licenses under CC BY-SA 4.0; credit
+GTDB where you use those columns. The share-alike condition is why the catalog as a whole
+carries the same license.
 
 ## Conventions
 

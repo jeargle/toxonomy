@@ -183,7 +183,8 @@ def page(title, body, root, active=""):
 <body><header><a class="brand" href="{root}index.html">toxonomy</a><nav>{nav}</nav></header>
 <main>{body}</main>
 <footer>Generated from the CSVs in <a href="{REPO_URL}">{REPO_URL.removeprefix("https://")}</a>.
-Absence in this catalog means <em>not recorded</em>, never <em>surveyed and absent</em>.</footer>
+Absence in this catalog means <em>not recorded</em>, never <em>surveyed and absent</em>.
+Catalog data <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, code MIT.</footer>
 </body></html>
 """
 
@@ -508,6 +509,12 @@ recorded producer is not assessable.</li>
 <li>The <code>distribution_pattern</code> facet is an assertion from the literature; the
 computed distribution is what the rows support. Where they disagree, the rows win.</li>
 </ul>
+<h2>License</h2>
+<p>The catalog (this website, <code>toxonomy.db</code> and <code>toxonomy.json</code>) is licensed
+under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; the code is MIT.
+Credit it as: toxonomy, copyright (c) 2026 jeargle, <a href="{REPO_URL}">{REPO_URL}</a>. GTDB
+lineages in the catalog come from the <a href="https://gtdb.ecogenomic.org/downloads">GTDB
+release files</a>, also CC BY-SA 4.0; credit GTDB where you use them.</p>
 <h2>Downloads</h2>
 <ul><li><a href="toxonomy.db">toxonomy.db</a> (SQLite)</li>
 <li><a href="toxonomy.json">toxonomy.json</a> (every table, as row lists)</li></ul>
