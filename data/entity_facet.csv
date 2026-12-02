@@ -441,3 +441,14 @@ natamycin,sp.efflux,wang2017
 natamycin,ar.competitor,
 natamycin,mb.bgc,aparicio1999
 natamycin,dp.patchy,
+srna_ago_hijack,cn.nucleic_acid,weiberg2013
+srna_ago_hijack,mt.mrna,weiberg2013
+srna_ago_hijack,ma.rnai,weiberg2013
+srna_ago_hijack,dl.vesicle,he2023
+srna_ago_hijack,ar.host,weiberg2013
+srna_ago_hijack,dp.restricted,
+cuscuta_mirna,cn.nucleic_acid,shahid2018
+cuscuta_mirna,mt.mrna,shahid2018
+cuscuta_mirna,ma.rnai,shahid2018
+cuscuta_mirna,ar.host,shahid2018
+cuscuta_mirna,dp.restricted,

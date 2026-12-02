@@ -103,3 +103,6 @@ natamycin,Streptomyces natalensis,68242,Bacteria,"Actinomycetota; pimaricin (nat
 natamycin,Streptomyces chattanoogensis,66876,Bacteria,"Actinomycetota; natamycin producer, strain L10",de_novo,du2011
 natamycin,Streptomyces gilvosporeus,553510,Bacteria,"Actinomycetota; natamycin producer, strain F607",de_novo,zong2022
 natamycin,Streptomyces lydicus,47763,Bacteria,"Actinomycetota; natamycin producer, strain A02",de_novo,wu2017
+srna_ago_hijack,Botrytis cinerea,40559,Eukaryota,"Sclerotiniaceae, ascomycete; grey mould fungus",de_novo,weiberg2013
+srna_ago_hijack,Hyaloperonospora arabidopsidis,272952,Eukaryota,"Peronosporaceae, oomycete; downy mildew of Arabidopsis",de_novo,dunker2020
+cuscuta_mirna,Cuscuta campestris,132261,Eukaryota,"Convolvulaceae, eudicot; parasitic plant (dodder)",de_novo,shahid2018

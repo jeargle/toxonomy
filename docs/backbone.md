@@ -30,7 +30,7 @@ choose and cross-domain comparisons run against the two trees separately.
 ## Open Tree cannot carry the bacteria
 
 Twelve taxa are "broken" on the Open Tree synthetic tree — the taxon concept is present
-but not as a node of its own — and are flagged `taxon.ott_broken`. Two more are absent
+but not as a node of its own — and are flagged `taxon.ott_broken`. Four more are absent
 from it entirely and are flagged `taxon.ott_absent`. Representative cases:
 
 | Taxon | Why it matters |
@@ -43,16 +43,19 @@ from it entirely and are flagged `taxon.ott_absent`. Representative cases:
 | *Staphylococcus aureus*, *Listeria monocytogenes*, *Streptococcus pneumoniae*, *Clostridium perfringens*, *Bacillus*, *Pseudomonas* | Pore-forming and phospholipase producers added in the second round |
 | *Haloferax mediterranei* (absent) | Archaeal halocin producer |
 | *Heteroscytonema crispum* (absent) | Cyanobacterial saxitoxin producer |
+| *Hyaloperonospora arabidopsidis* (absent) | Oomycete producer of pathogen small RNAs; the one eukaryote that is absent |
 
-Eleven of the twelve broken taxa are Bacteria, and both absent taxa go to the
-cladogram anyway. This is the empirical argument for the split above rather than a
+Eleven of the twelve broken taxa are Bacteria, and the three absent bacterial and
+archaeal taxa go to the cladogram anyway. This is the empirical argument for the split above rather than a
 preference: the eukaryote side of Open Tree is usable at species level and the
 bacterial side is not.
 
-The one broken eukaryote is *Alexandrium*, the saxitoxin-producing dinoflagellate. It
-has no cladogram fallback, so it is the catalog's only genuinely unplaceable taxon and
-`check.py` reports it as such rather than failing. Protists are where the Open Tree
-synthesis is thinnest, which is worth knowing before the catalog takes on more of them.
+Two eukaryotes cannot be placed: *Alexandrium*, the saxitoxin-producing dinoflagellate
+(broken), and *Hyaloperonospora arabidopsidis*, an oomycete (absent from the synthetic
+tree). Neither has a cladogram fallback, so `check.py` reports both rather than failing.
+The oomycete is one of two producers of the pathogen-small-RNA entity, but `reconcile.py`
+cannot see it, so that entity scores as a single record. Protists are where the Open
+Tree synthesis is thinnest, which is worth knowing before the catalog takes on more of them.
 
 ## Higher-rank producers are internal nodes
 

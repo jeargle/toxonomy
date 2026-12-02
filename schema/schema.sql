@@ -18,7 +18,7 @@ CREATE TABLE reference (
 
 -- ------------------------------------------------------------------ entities
 -- Three unit types that do not merge cleanly into one row shape:
---   gene_family  a toxin protein family (the molecule is an instance)
+--   gene_family  a toxin gene family, protein or small RNA (the molecule is an instance)
 --   bgc          a biosynthetic gene cluster (the molecule is its product)
 --   compound     a small molecule whose producing genes are unknown or in another taxon
 CREATE TABLE entity (

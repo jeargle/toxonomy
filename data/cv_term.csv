@@ -6,7 +6,7 @@ cn.polyketide,chemical_nature,polyketide,Polyketide synthase product.,CHEBI:2618
 cn.terpenoid,chemical_nature,terpenoid,Isoprenoid-derived small molecule.,CHEBI:26873,ChEBI
 cn.alkaloid,chemical_nature,alkaloid,Nitrogenous small molecule of the alkaloid class.,CHEBI:22315,ChEBI
 cn.aminoglycoside,chemical_nature,aminoglycoside,Aminocyclitol-aminosugar antibiotic.,,local
-cn.nucleic_acid,chemical_nature,nucleic acid,"RNA or DNA effector (retrons, Argonaute guides, noncoding defence RNAs).",,local
+cn.nucleic_acid,chemical_nature,nucleic acid,"RNA or DNA effector (cross-kingdom small RNAs, retrons, Argonaute guides, noncoding defence RNAs).",,local
 mt.srl,molecular_target,sarcin/ricin loop,"Universally conserved loop of large-subunit rRNA (A2660 in E. coli 23S, A4324 in rat 28S).",,local
 mt.decoding,molecular_target,decoding centre (16S/18S),Small-subunit rRNA decoding site.,,local
 mt.h69,molecular_target,helix 69,Central intersubunit bridge of the large subunit.,,local
@@ -17,7 +17,7 @@ mt.eftu,molecular_target,EF-Tu,Bacterial elongation factor Tu.,,local
 mt.ptc,molecular_target,peptidyl transferase centre,Catalytic centre of the large subunit.,,local
 mt.50s,molecular_target,50S subunit (other site),Large ribosomal subunit outside PTC and SRL.,,local
 mt.30s,molecular_target,30S subunit (other site),Small ribosomal subunit outside the decoding centre.,,local
-mt.mrna,molecular_target,mRNA,"Messenger RNA, ribosome-dependent or independent cleavage.",,local
+mt.mrna,molecular_target,mRNA,"Messenger RNA: cleaved ribosome-dependently or independently, or silenced by small-RNA guidance.",,local
 ma.nglyc,mode_of_action,rRNA N-glycosylase,Depurination of a specific adenine; catalytic.,GO:0030598,GO
 ma.rnase,mode_of_action,endoribonuclease,Phosphodiester cleavage of RNA; catalytic.,GO:0004540,GO
 ma.trnase,mode_of_action,tRNA-specific ribonuclease,Site-specific cleavage of tRNA; catalytic.,GO:0004549,GO
@@ -83,5 +83,7 @@ ma.nadase,mode_of_action,NAD+ glycohydrolase,Depletion of the NAD+ pool; catalyt
 ma.channel_block,mode_of_action,ion channel block,Occlusion of an ion channel pore; stoichiometric.,,local
 ma.covalent,mode_of_action,covalent enzyme inactivation,Irreversible acylation or alkylation of the target enzyme.,,local
 ma.microtubule,mode_of_action,microtubule stabilisation,Suppression of microtubule dynamics by subunit binding.,,local
+ma.rnai,mode_of_action,RNA interference,"Small RNA loaded into the target's Argonaute, which silences complementary messenger RNAs.",GO:0035194,GO
 dl.injected,delivery,injected (venom apparatus),"Delivered by fang, stinger, radular tooth or nematocyst.",,local
+dl.vesicle,delivery,extracellular vesicle,Packaged in extracellular vesicles and taken up by the target cell.,,local
 sp.binding_protein,self_protection,sequestering binding protein,A carrier that binds the toxin and keeps it from the producer's own target.,,local
