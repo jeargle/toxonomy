@@ -17,12 +17,13 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-55 entities, 100 producer records over 89 taxa (50 Bacteria, 34 Eukaryota, 5 Archaea),
-41 fold assignments (30 with an InterPro accession), 27 self-protection records, 17
-counter-adaptations, 84 vocabulary terms of which 81 are in use, 434 facet assignments,
-110 references. 45 of the 55 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest entity is cinnamycin/duramycin, a natural lantibiotic that binds the
-phosphatidylethanolamine head group, which no earlier entity covered.
+56 entities, 104 producer records over 93 taxa (54 Bacteria, 34 Eukaryota, 5 Archaea),
+41 fold assignments (30 with an InterPro accession), 28 self-protection records, 17
+counter-adaptations, 86 vocabulary terms of which 83 are in use, 442 facet assignments,
+116 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest entities are cinnamycin/duramycin, a natural lantibiotic that binds the
+phosphatidylethanolamine head group, and natamycin, a polyene macrolide that binds
+ergosterol in fungal membranes; no earlier entity covered either target.
 
 ## Layout
 
@@ -100,10 +101,10 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   and one RiPP, nisin with NisI. (Not every ribosomally encoded toxin has one: the producer of
   cinnamycin, another RiPP, methylates its own phosphatidylethanolamine instead.) No non-ribosomal peptide, polyketide, aminoglycoside,
   alkaloid or steroid glycoside in the catalog has one; they use target modification,
-  target replacement, drug modification, a sequestering binding protein, or need no
-  protection at all (penicillin, whose fungal producer has no peptidoglycan). A
-  polyketide cannot have a cognate immunity gene sitting next to it; a gene-encoded
-  toxin can. This falls out of a two-table join with no clade term in it.
+  target replacement, drug modification, efflux (the natamycin cluster carries two ABC
+  exporters), a sequestering binding protein, or need no protection at all (penicillin,
+  whose fungal producer has no peptidoglycan). A polyketide has no toxin gene for an
+  immunity gene to pair with; a gene-encoded toxin does. This falls out of a two-table join with no clade term in it.
 - **The membrane bilayer is the single most converged-on target**, tied with the tRNA
   anticodon loop at 6 distinct folds each; the sarcin/ricin loop has 5 across 11
   entities and the NAD+ pool 3 across 3. Aggregated by target class the translation
@@ -113,12 +114,13 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
 - One fold in the catalog spans producer domains on the evidence of its own rows:
   MACPF/CDC, covering bacterial cholesterol-dependent cytolysins and animal perforin-2.
   The RIP fold also spans Bacteria and Eukaryota, across 6 entities. The aerolysin-like
-  beta-PFT's `pan-domain` facet is now supported by its own rows. Four entities still
-  carry a `pan-domain` facet that neither their producer rows nor their fold-mates
-  support (bacterial gasdermin, short pAgo, SARM1, Thoeris); the site flags each one.
+  beta-PFT's `pan-domain` facet is now supported by its own rows, and SARM1 and Thoeris
+  are supported at the fold level (a shared TIR fold across Eukaryota and Bacteria). Two
+  entities still carry a `pan-domain` facet that neither their producer rows nor their
+  fold-mates support (bacterial gasdermin, short pAgo); the site flags each one.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 55 entities: 29 single-record (not assessable), 13 patchy
+- Distribution scores over the 56 entities: 29 single-record (not assessable), 14 patchy
   or HGT signature, 9 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved

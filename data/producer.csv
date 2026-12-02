@@ -99,3 +99,7 @@ cinnamycin,Streptomyces griseoluteus,29306,Bacteria,Actinomycetota; duramycin C 
 cinnamycin,Streptomyces longisporoflavus,28044,Bacteria,Actinomycetota; cinnamycin reisolated from DSM 40165,de_novo,fredenhagen1990
 cinnamycin,Streptomyces hachijoensis,66899,Bacteria,"Actinomycetota; duramycin reisolated from DSM 40114, formerly Streptoverticillium hachijoense",de_novo,fredenhagen1990
 cinnamycin,Actinomadura atramentaria,1990,Bacteria,Actinomycetota; cinnamycin B producer,de_novo,kodani2016
+natamycin,Streptomyces natalensis,68242,Bacteria,"Actinomycetota; pimaricin (natamycin) producer, cluster sequenced in this species",de_novo,aparicio1999
+natamycin,Streptomyces chattanoogensis,66876,Bacteria,"Actinomycetota; natamycin producer, strain L10",de_novo,du2011
+natamycin,Streptomyces gilvosporeus,553510,Bacteria,"Actinomycetota; natamycin producer, strain F607",de_novo,zong2022
+natamycin,Streptomyces lydicus,47763,Bacteria,"Actinomycetota; natamycin producer, strain A02",de_novo,wu2017

@@ -37,6 +37,7 @@ sp.immunity,self_protection,immunity protein,Cognate protein that binds and neut
 sp.target_mod,self_protection,target modification,Chemical modification of the producer's own target (e.g. rRNA methylation).,,local
 sp.target_repl,self_protection,target replacement,Intrinsically resistant variant of the target protein or RNA.,,local
 sp.drug_mod,self_protection,drug modification,"Acetylation, phosphorylation or adenylylation of the producer's own product.",,local
+sp.efflux,self_protection,efflux,Dedicated transporters export the agent from the producer.,,local
 sp.ribo_prot,self_protection,ribosomal protection,ABCF-type ATPase that displaces the drug from the ribosome.,,local
 sp.repair,self_protection,repair,"Damage is reversed rather than prevented (RNA ligase, tRNA repair).",,local
 sp.compartment,self_protection,compartmentalisation,Physical or temporal separation of toxin from target.,,local
@@ -63,6 +64,7 @@ dp.pandomain,distribution_pattern,pan-domain,Present across two or three domains
 dp.unknown,distribution_pattern,unknown,,,local
 mt.membrane,molecular_target,membrane bilayer,Lipid bilayer integrity of the target cell.,,local
 mt.chol_membrane,molecular_target,cholesterol-containing membrane,Membranes bearing cholesterol or related sterols.,,local
+mt.ergosterol,molecular_target,ergosterol,"The principal sterol of fungal membranes, bound specifically without permeabilising the membrane.",CHEBI:16933,ChEBI
 mt.phospholipid,molecular_target,membrane phospholipid,Phospholipid headgroups hydrolysed enzymatically.,,local
 mt.pe_headgroup,molecular_target,phosphatidylethanolamine head group,"The head group of phosphatidylethanolamine, bound specifically and not hydrolysed.",,local
 mt.lipid_ii,molecular_target,lipid II,Peptidoglycan precursor at the membrane face.,,local
