@@ -142,6 +142,12 @@ test of whether these facets generalize beyond translation.
   under the two-domain tree eukaryotes nest within Archaea.
 - Source databases that use "prokaryotic" in field names keep the original string in a
   `source_term` column at ingestion, so the mapping back to the literature stays auditable.
+- A `ref_id` on a facet row is a lightly checked citation, not a validation. It is a
+  reference already linked to the entity whose PubMed abstract states or clearly implies the
+  value; full texts were not read. Rows no abstract supports stay uncited, and
+  `distribution_pattern` is left uncited on purpose because `reconcile.py` computes the
+  evidence for it. Where a source contradicts a value, the row stays uncited and the
+  disagreement is raised in review instead of being hidden.
 - Fold labels (`homology.fold`) are the curated join key; InterPro and Pfam accessions are
   evidence under them, not the key, because InterPro entries sit at different levels (a
   superfamily, a family, a domain) and one fold often spans several. An accession is

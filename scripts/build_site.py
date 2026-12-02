@@ -496,7 +496,9 @@ Source and issues: <a href="{REPO_URL}">{REPO_URL}</a>.</p>
 <h2>Reading the pages</h2>
 <ul>
 <li><b>Uncited</b> marks a facet assignment with no reference behind it yet: a defensible
-reading, not a cited finding.</li>
+reading, not a cited finding. A cited one points to a reference already linked to the entity
+whose abstract states or clearly implies the value. That is a light check: full texts were
+not read, and a citation is not a validation.</li>
 <li><b>Made in</b> counts only de novo producers. Organisms that acquired the genes, host a
 symbiont that makes the molecule, or sequester it from the diet carry it without making it.</li>
 <li><b>Distribution</b> is computed by <code>scripts/reconcile.py</code> against two species
