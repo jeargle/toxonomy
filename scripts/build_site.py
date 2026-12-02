@@ -515,6 +515,9 @@ under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
 Credit it as: toxonomy, copyright (c) 2026 jeargle, <a href="{REPO_URL}">{REPO_URL}</a>. GTDB
 lineages in the catalog come from the <a href="https://gtdb.ecogenomic.org/downloads">GTDB
 release files</a>, also CC BY-SA 4.0; credit GTDB where you use them.</p>
+<p>Sources: GTDB (CC BY-SA 4.0), UniProt (CC BY 4.0), InterPro and Pfam (CC0), Open Tree of Life
+(CC0), NCBI Taxonomy, and PubMed and Crossref bibliographic metadata (facts; citation data courtesy
+of the U.S. National Library of Medicine). See the README for what comes from where.</p>
 <h2>Downloads</h2>
 <ul><li><a href="toxonomy.db">toxonomy.db</a> (SQLite)</li>
 <li><a href="toxonomy.json">toxonomy.json</a> (every table, as row lists)</li></ul>

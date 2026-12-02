@@ -149,10 +149,26 @@ To credit it: "toxonomy, copyright (c) 2026 jeargle, https://github.com/jeargle/
 licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)", and say if
 you changed anything.
 
-Third-party data: `taxon.gtdb_lineage` and `data/gtdb_release.txt` come from the GTDB release
-files (https://gtdb.ecogenomic.org/downloads), which GTDB licenses under CC BY-SA 4.0; credit
-GTDB where you use those columns. The share-alike condition is why the catalog as a whole
-carries the same license.
+### Data sources and credits
+
+Every source below is public domain, CC0, CC BY or CC BY-SA, or is bibliographic fact. None
+is non-commercial or no-derivatives, so none conflicts with CC BY-SA. Each asks for credit:
+
+- **GTDB** (CC BY-SA 4.0): `taxon.gtdb_lineage` and `data/gtdb_release.txt`, from the release
+  files at https://gtdb.ecogenomic.org/downloads. This share-alike condition is why the
+  catalog as a whole carries the same license. Credit GTDB.
+- **UniProt** (CC BY 4.0): the protein accessions cited in `homology.note`. Credit the UniProt
+  Consortium.
+- **InterPro and Pfam** (CC0): the accessions and entry names in `homology`. InterPro asks that
+  you cite it.
+- **Open Tree of Life** (CC0, where not limited by pre-existing terms of use): the OTT ids in
+  `taxon.csv` and `data/tree_eukaryota.nwk`. Open Tree credits the source taxonomies behind
+  OTT.
+- **NCBI Taxonomy**: taxids, names and lineages. NCBI places no restrictions on the data, though
+  some original submitters may claim rights in theirs.
+- **PubMed and Crossref**: bibliographic metadata (authors, title, journal, DOI, PMID), which is
+  fact. Abstracts are not stored. Citation data courtesy of the U.S. National Library of
+  Medicine.
 
 ## Conventions
 
