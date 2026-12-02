@@ -1,9 +1,9 @@
 """Rebuild the species-tree backbone from producer.csv.
 
 Eukaryotes: Open Tree of Life induced subtree (a real phylogeny).
-Bacteria/Archaea: NCBI taxonomy cladogram, a PLACEHOLDER. GTDB is the intended
-source; its API was unreachable when this was written, so gtdb_lineage is left
-null and fill_gtdb() is here for when it returns.
+Bacteria/Archaea: NCBI taxonomy cladogram, a PLACEHOLDER until a GTDB-based tree
+replaces it. GTDB lineages are filled separately by scripts/fill_gtdb.py from
+GTDB's release files; this script carries forward whatever taxon.csv already holds.
 
 The two domains are written as SEPARATE trees on purpose. Joining them would
 require asserting a root relationship these sources do not support.
@@ -11,10 +11,8 @@ require asserting a root relationship these sources do not support.
 import csv
 import io
 import re
-import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlparse
 
 import requests
 from Bio import Phylo
@@ -22,59 +20,14 @@ from Bio import Phylo
 ROOT = Path(__file__).resolve().parent.parent
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 OTL = "https://api.opentreeoflife.org/v3/"
-GTDB = "https://api.gtdb.ecogenomic.org"
 DOMAINS = ("Bacteria", "Archaea", "Eukaryota")
 
 # --- Public-API etiquette -----------------------------------------------------
-# These are free, shared services. Identify ourselves, space requests out, back
-# off when told to, stop for the run when a service refuses us, and never re-ask
-# for something already stored in data/taxon.csv.
+# NCBI and Open Tree are free, shared services: identify ourselves, batch what the
+# API allows, and keep this script out of CI.
 USER_AGENT = "toxonomy-catalog-builder (https://github.com/jeargle/toxonomy)"
-GTDB_INTERVAL = 1.0       # seconds between GTDB requests
-RETRY_STATUS = {429, 502, 503, 504}
-MAX_TRIES = 3             # attempts per request before giving the service up
-MAX_MISSES = 5            # consecutive empty GTDB answers before we stop asking
-BLOCKED_STATUS = {401, 403}
-
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = USER_AGENT
-_last_call = {}
-
-
-class Unavailable(Exception):
-    """A service is down, throttling us or refusing us: stop asking it this run."""
-
-
-def retry_delay(resp, attempt):
-    """Seconds to wait before retrying: Retry-After when numeric (capped), else backoff."""
-    after = resp.headers.get("Retry-After", "") if resp is not None else ""
-    if after.isdigit():
-        return min(int(after), 60)
-    return 5 * 2 ** attempt
-
-
-def polite_get(url, interval=0.0, **kwargs):
-    """GET with a minimum gap between calls to one host and backoff on 429/5xx.
-
-    Raises Unavailable after MAX_TRIES failed attempts or on a 401/403.
-    """
-    host = urlparse(url).netloc
-    for attempt in range(MAX_TRIES):
-        wait = _last_call.get(host, 0.0) + interval - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        try:
-            resp = SESSION.get(url, timeout=30, **kwargs)
-        except requests.RequestException:
-            resp = None
-        _last_call[host] = time.monotonic()
-        if resp is not None and resp.status_code in BLOCKED_STATUS:
-            raise Unavailable(f"{host} refused the request ({resp.status_code})")
-        if resp is not None and resp.status_code not in RETRY_STATUS:
-            return resp
-        if attempt < MAX_TRIES - 1:
-            time.sleep(retry_delay(resp, attempt))
-    raise Unavailable(f"{host} unavailable after {MAX_TRIES} tries")
 
 
 def fetch_ncbi(taxids):
@@ -165,24 +118,6 @@ def cladogram(paths, catalog):
     return ("(" + ",".join(roots) + ");") if len(roots) > 1 else roots[0] + ";"
 
 
-def fill_gtdb(name):
-    """GTDB lineage string for one taxon; None when GTDB has no match.
-
-    Raises Unavailable when the service is down, throttling us or refusing us,
-    which is different from "no match" and must not be read as one.
-    """
-    resp = polite_get(f"{GTDB}/taxon/search/{name}", interval=GTDB_INTERVAL,
-                      params={"limit": 1})
-    if resp.status_code == 404:
-        return None
-    resp.raise_for_status()
-    try:
-        rows = resp.json()
-        return rows[0].get("gtdbTaxonomy") if rows else None
-    except (ValueError, KeyError, IndexError, AttributeError):
-        return None
-
-
 def cached_gtdb(path):
     """{scientific_name: gtdb_lineage} already stored in taxon.csv."""
     if not path.exists():
@@ -190,34 +125,6 @@ def cached_gtdb(path):
     with path.open(newline="") as handle:
         return {r["scientific_name"]: r["gtdb_lineage"]
                 for r in csv.DictReader(handle) if r["gtdb_lineage"]}
-
-
-def fill_missing_gtdb(records, cached):
-    """GTDB lineage for each Bacteria/Archaea taxon, asking only for what is missing.
-
-    Cached values are reused. Lookups stop for the run when the service fails or
-    after MAX_MISSES consecutive empty answers (a sign the response shape changed).
-    """
-    out, misses, live = {}, 0, True
-    for name, rec in records.items():
-        if rec["domain"] not in ("Bacteria", "Archaea"):
-            continue
-        if cached.get(name):
-            out[name] = cached[name]
-            continue
-        if not live:
-            continue
-        try:
-            out[name] = fill_gtdb(name)
-        except Unavailable as exc:
-            print(f"GTDB lookups stopped for this run: {exc}")
-            live = False
-            continue
-        misses = 0 if out[name] else misses + 1
-        if misses >= MAX_MISSES:
-            print(f"GTDB lookups stopped: {MAX_MISSES} empty answers in a row")
-            live = False
-    return out
 
 
 def main():
@@ -240,7 +147,7 @@ def main():
     paths = {n: ncbi[n]["lineage"] + [n] for n in pro}
     (data / "tree_bacteria_archaea.nwk").write_text(cladogram(paths, set(pro)) + "\n")
 
-    gtdb = fill_missing_gtdb(ncbi, cached_gtdb(data / "taxon.csv"))
+    gtdb = cached_gtdb(data / "taxon.csv")
     with (data / "taxon.csv").open("w", newline="") as handle:
         out = csv.writer(handle)
         out.writerow(["ncbi_taxid", "scientific_name", "rank", "domain",
@@ -254,7 +161,7 @@ def main():
                           int(ott.get(name) in pruned)])
     print(f"{len(euk)} eukaryote taxa, {len(pro)} bacterial/archaeal nodes, "
           f"{len(broken)} broken and {len(pruned)} absent on the Open Tree backbone, "
-          f"{sum(1 for v in gtdb.values() if v)} with a GTDB lineage")
+          f"{sum(1 for n in names if gtdb.get(n))} GTDB lineages carried forward")
 
 
 if __name__ == "__main__":

@@ -10,14 +10,17 @@ organizing axis.
 
 ## Status
 
-Schema plus a seed catalog covering two rounds. The first round took one thread —
+Schema plus a seed catalog covering two rounds, then a producer round. The first round took one thread —
 molecules that attack the translation apparatus. The second widened it across the facet
 space: membrane and cell-wall attack, ion channels, the cytoskeleton, DNA, the NAD+
-pool, small-molecule chemistry, and the first archaeal entries.
+pool, small-molecule chemistry, and the first archaeal entries. The producer round added
+verified producers to the antibiotic and pore-forming entities; the other groups still
+have one recorded producer each.
 
-54 entities, 66 producer records over 56 taxa (28 Bacteria, 26 Eukaryota, 2 Archaea),
+54 entities, 94 producer records over 84 taxa (45 Bacteria, 34 Eukaryota, 5 Archaea),
 39 fold assignments, 26 self-protection records, 17 counter-adaptations, 85 vocabulary
-terms of which 80 are in use, 426 facet assignments, 74 references.
+terms of which 80 are in use, 426 facet assignments, 103 references. 43 of the 50
+bacterial and archaeal taxa carry a GTDB lineage (see Build).
 
 ## Layout
 
@@ -27,8 +30,10 @@ terms of which 80 are in use, 426 facet assignments, 74 references.
     docs/backbone.md       the species-tree backbone and why it is two trees
     data/*.csv             the catalog, one CSV per table — edit these, not the DB
     data/tree_*.nwk        the backbone: tree_eukaryota.nwk and tree_bacteria_archaea.nwk
+    data/gtdb_release.txt  the GTDB release the lineages in taxon.csv came from
     scripts/build_db.py    rebuild toxonomy.db from schema + data
     scripts/build_tree.py  refetch taxonomy and rebuild the backbone
+    scripts/fill_gtdb.py   fill taxon.gtdb_lineage from GTDB's release files
     scripts/reconcile.py   score each entity's distribution against the backbone
     scripts/build_site.py  render the database as a static website (_site/)
     scripts/check.py       integrity checks beyond what the foreign keys catch
@@ -47,19 +52,29 @@ Dependencies are managed with [uv](https://docs.astral.sh/uv/):
 `build_db.py` rebuilds from scratch each time; the CSVs are the source of truth and the
 database is derived, so it never needs migrating during schema development.
 
-`scripts/build_tree.py` refetches the backbone from NCBI, Open Tree and GTDB. Run it by
-hand when the taxon set changes and commit the regenerated `taxon.csv` and `tree_*.nwk`;
-it is deliberately kept out of CI so pushes do not hit those services.
+`scripts/build_tree.py` refetches the backbone from NCBI and Open Tree. Run it by hand
+when the taxon set changes and commit the regenerated `taxon.csv` and `tree_*.nwk`; it is
+deliberately kept out of CI so pushes do not hit those services. It carries forward any
+GTDB lineages already in `taxon.csv`.
+
+`scripts/fill_gtdb.py` fills `taxon.gtdb_lineage` from GTDB's published release tables
+(`bac120_taxonomy.tsv.gz`, `ar53_taxonomy.tsv.gz`, about 10 MB), not from its API. It
+downloads them once per release, checks them against the release's MD5SUM, caches them
+under `~/.cache/toxonomy/gtdb/`, and records the release in `data/gtdb_release.txt`. It
+writes only unambiguous matches, because GTDB renames and splits taxa (`Bacillus` is 40
+GTDB genera; *Clostridium perfringens* is listed under *Sarcina* there). Taxa it cannot
+match stay null and are listed with the reason. Rerun it after `build_tree.py` when the
+taxon set changes, and commit `taxon.csv` and `gtdb_release.txt`.
 
 ### Public API etiquette
 
 NCBI, Open Tree and GTDB are free, shared services, and the scripts treat them that way.
-`build_tree.py` identifies itself with a User-Agent, spaces GTDB requests one second apart,
-backs off on 429 and 5xx (honouring `Retry-After`), and gives a service up for the run
-after three failed attempts or on a 401/403. GTDB lineages already stored in `taxon.csv`
-are reused, so a rerun asks only about taxa it has not seen. Any new script that calls a
-public API should do the same: batch where the API allows, cache what the CSVs already hold,
-keep it out of CI, and stop when told to.
+`build_tree.py` identifies itself with a User-Agent and batches its NCBI request.
+`fill_gtdb.py` takes a handful of requests per GTDB release instead of one per taxon,
+spaces them a second apart, and reuses its cache. GTDB's API was unreachable when this was
+built, which is one reason the release files are used. Any new script that calls a public
+API should do the same: batch where the API allows, cache what is already held, keep it
+out of CI, and stop when told to.
 
 ## Website
 
@@ -93,15 +108,17 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
 - One fold in the catalog spans producer domains on the evidence of its own rows:
   MACPF/CDC, covering bacterial cholesterol-dependent cytolysins and animal perforin-2.
   The RIP fold also spans Bacteria and Eukaryota, across 6 entities. The aerolysin-like
-  beta-PFT is carried as `pan-domain` on the strength of the literature, but both of its
-  catalog entities — a fungal aerolysin-like protein and a snail anti-trematode toxin —
-  are eukaryotic, so the facet is an assertion the rows do not yet support.
+  beta-PFT's `pan-domain` facet is now supported by its own rows. Four entities still
+  carry a `pan-domain` facet that neither their producer rows nor their fold-mates
+  support (bacterial gasdermin, short pAgo, SARM1, Thoeris); the site flags each one.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 54 entities: 43 single-record (not assessable), 6 patchy
-  or HGT signature, 2 lineage-restricted, 1 pan-domain (saxitoxin, made by both a
-  dinoflagellate and a cyanobacterium), and 2 carrier-only. Breadth improved this round;
-  producers per entity did not, and that is still the binding constraint.
+- Distribution scores over the 54 entities: 29 single-record (not assessable), 12 patchy
+  or HGT signature, 9 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
+  dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
+  Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
+  14 entities out of "not assessable"; producers per entity is still the binding
+  constraint for the rest.
 
 ## Intended direction
 
@@ -112,7 +129,8 @@ tables get a web front end.
 Next steps, roughly in order: more producers per entity — the backbone works but 43 of
 54 entities currently have a single recorded producer, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
-a GTDB lineage fill once the API is reachable; bulk ingestion from Toxinome, UniProt Tox-Prot,
+resolving the 7 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
+with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
 MIBiG and DefenseFinder/PADLOC with InterPro accessions as the join key; and a second
 thread — membrane-attacking toxins, where the pore-forming folds offer an independent
 test of whether these facets generalize beyond translation.

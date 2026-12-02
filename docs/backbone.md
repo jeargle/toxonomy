@@ -10,11 +10,16 @@ producers (plants, fungi, insects, molluscs, amphibians, fish, mammals). A real
 phylogeny synthesised from published studies. 25 of 26 placed; the exception is noted
 below.
 
-`data/tree_bacteria_archaea.nwk` — an NCBI taxonomy cladogram over the 30 bacterial and
+`data/tree_bacteria_archaea.nwk` — an NCBI taxonomy cladogram over the bacterial and
 archaeal nodes.
-**A placeholder, not a phylogeny.** GTDB is the intended source; its API returned 502
-at connect while this was built, so `taxon.gtdb_lineage` is null throughout and
-`scripts/build_tree.py` fills it on a later run.
+**A placeholder, not a phylogeny.** GTDB is the intended source. Its API was unreachable
+(502 from the build sandbox, a connect timeout from the maintainer's machine), so
+`taxon.gtdb_lineage` is filled by `scripts/fill_gtdb.py` from GTDB's release tables
+instead, recorded in `data/gtdb_release.txt`. 43 of the 50 bacterial and archaeal taxa
+match unambiguously. The other 7 stay null: three are genus placeholders that GTDB has
+split (Bacillus, Pseudomonas, Streptomyces), three are species with no GTDB species
+of that name (*Clostridium perfringens*, which GTDB lists under *Sarcina*; *Shigella
+dysenteriae*; *Streptomyces ramocissimus*), and one is an unnamed strain. The cladogram itself is still built from NCBI lineages.
 
 They are not joined. A single rooted tree spanning both would require asserting a
 relationship between the Bacteria clade and the Eukaryota clade, and under the
