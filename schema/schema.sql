@@ -155,15 +155,19 @@ LEFT JOIN entity_facet ef ON ef.entity_id = e.entity_id
 LEFT JOIN cv_term c       ON c.term_id    = ef.term_id
 GROUP BY e.entity_id;
 
--- Convergence candidates: entities sharing a molecular target but no shared fold.
+-- Convergence candidates: entity pairs sharing a molecular target but NO fold in common.
+-- An entity can carry several fold rows (one per domain), so "no shared fold" is tested
+-- across all of them, not row by row. One output row per (target, pair).
 CREATE VIEW v_target_convergence AS
 SELECT t.term AS target, a.entity_id AS entity_a, b.entity_id AS entity_b,
-       ha.fold AS fold_a, hb.fold AS fold_b
+       (SELECT GROUP_CONCAT(fold, '; ') FROM homology WHERE entity_id = a.entity_id) AS folds_a,
+       (SELECT GROUP_CONCAT(fold, '; ') FROM homology WHERE entity_id = b.entity_id) AS folds_b
 FROM entity_facet fa
-JOIN cv_term t      ON t.term_id = fa.term_id AND t.facet = 'molecular_target'
+JOIN cv_term t       ON t.term_id = fa.term_id AND t.facet = 'molecular_target'
 JOIN entity_facet fb ON fb.term_id = fa.term_id AND fb.entity_id > fa.entity_id
-JOIN entity a       ON a.entity_id = fa.entity_id
-JOIN entity b       ON b.entity_id = fb.entity_id
-JOIN homology ha    ON ha.entity_id = a.entity_id
-JOIN homology hb    ON hb.entity_id = b.entity_id
-WHERE ha.fold <> hb.fold;
+JOIN entity a        ON a.entity_id = fa.entity_id
+JOIN entity b        ON b.entity_id = fb.entity_id
+WHERE EXISTS (SELECT 1 FROM homology WHERE entity_id = a.entity_id)
+  AND EXISTS (SELECT 1 FROM homology WHERE entity_id = b.entity_id)
+  AND NOT EXISTS (SELECT 1 FROM homology ha JOIN homology hb ON hb.fold = ha.fold
+                  WHERE ha.entity_id = a.entity_id AND hb.entity_id = b.entity_id);

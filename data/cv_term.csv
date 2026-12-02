@@ -22,7 +22,6 @@ ma.nglyc,mode_of_action,rRNA N-glycosylase,Depurination of a specific adenine; c
 ma.rnase,mode_of_action,endoribonuclease,Phosphodiester cleavage of RNA; catalytic.,GO:0004540,GO
 ma.trnase,mode_of_action,tRNA-specific ribonuclease,Site-specific cleavage of tRNA; catalytic.,GO:0004549,GO
 ma.mart,mode_of_action,mono-ADP-ribosyltransferase,Covalent NAD+-dependent modification of a protein target.,GO:0047286,GO
-ma.pyrophos,mode_of_action,tRNA pyrophosphokinase,Pyrophosphorylation of the tRNA 3' CCA end.,,local
 ma.stoich,mode_of_action,stoichiometric binding,Non-catalytic occupancy of a binding site; most small-molecule antibiotics.,,local
 ma.pore,mode_of_action,pore formation,Membrane permeabilisation.,GO:0035915,GO
 ma.cofactor_hijack,mode_of_action,host-factor-assisted,Requires a conserved host translation factor as cofactor or chaperone for activity.,,local
@@ -58,7 +57,6 @@ mb.ice,mobility_context,ICE / genomic island,,,local
 mb.vle,mobility_context,virus-like element,Cytosolic linear DNA killer plasmid of yeasts.,,local
 mb.bgc,mobility_context,biosynthetic gene cluster,Contiguous cluster encoding a specialized metabolite.,,local
 mb.unknown,mobility_context,unknown,,,local
-dp.vertical,distribution_pattern,vertical,Congruent with the species tree.,,local
 dp.patchy,distribution_pattern,patchy / HGT signature,Sporadic distribution inconsistent with vertical inheritance.,,local
 dp.restricted,distribution_pattern,lineage-restricted,Confined to one clade; apparent innovation.,,local
 dp.pandomain,distribution_pattern,pan-domain,Present across two or three domains of life.,,local

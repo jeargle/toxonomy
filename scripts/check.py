@@ -2,11 +2,13 @@
 
 The database build already enforces foreign keys, so this covers what SQL
 cannot: that the Newick backbones parse, that every producer is addressable on
-the tree for its domain, and that the facet vocabulary has not drifted.
+the tree for its domain, that the facet vocabulary has not drifted, and that fold
+labels and their accessions are consistent.
 
 Exit status is 1 if any check fails, so CI stops on a bad commit.
 """
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -109,6 +111,35 @@ def check_references(problems):
                 problems.append(f"{fname}: unknown ref_id {value!r}")
 
 
+def check_folds(problems):
+    """Fold labels are the join key; accessions are evidence under them.
+
+    A malformed accession, a repeated (entity, fold) pair, or one accession
+    attached to two different labels is a failure. A label that joins two
+    domains with '+' is only a note, since it hides the shared component that
+    a convergence query would need; split it into one row per domain.
+    """
+    if not (DATA / "homology.csv").exists():
+        return
+    patterns = {"interpro_acc": r"IPR\d{6}", "pfam_acc": r"PF\d{5}"}
+    seen, label_of = set(), {}
+    for row in rows("homology.csv"):
+        key = (row["entity_id"], row["fold"])
+        if key in seen:
+            problems.append(f"homology: duplicate row {key}")
+        seen.add(key)
+        for column, pattern in patterns.items():
+            value = row[column]
+            if value and not re.fullmatch(pattern, value):
+                problems.append(f"homology: {row['entity_id']} malformed {column} {value!r}")
+        acc = row["interpro_acc"]
+        if acc and label_of.setdefault(acc, row["fold"]) != row["fold"]:
+            problems.append(f"homology: {acc} is labelled both {label_of[acc]!r} and {row['fold']!r}")
+    composite = sorted({r["entity_id"] for r in rows("homology.csv") if " + " in r["fold"]})
+    if composite:
+        print(f"note: {len(composite)} composite fold label(s) not split by domain: {', '.join(composite)}")
+
+
 def main():
     problems = []
     check_not_empty(problems)
@@ -119,6 +150,7 @@ def main():
     check_vocabulary(problems)
     check_taxa(problems)
     check_references(problems)
+    check_folds(problems)
     for problem in problems:
         print(f"FAIL {problem}")
     if problems:

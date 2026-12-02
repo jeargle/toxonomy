@@ -14,7 +14,17 @@ marks a term minted here because no public one covers it.
 | `self_protection` | How does the producer survive it? | immunity protein, target modification, target replacement, drug modification, ribosomal protection, repair, latency, none required |
 | `antagonist_relation` | Who is it aimed at? | competitor, phage, predator, parasite, host, herbivore, non-specific |
 | `mobility_context` | Where is it encoded? | chromosomal core, defence island, plasmid, prophage, ICE, virus-like element, biosynthetic gene cluster |
-| `distribution_pattern` | How is it distributed on the species tree? | vertical, patchy/HGT signature, lineage-restricted, pan-domain |
+| `distribution_pattern` | How is it distributed on the species tree? | patchy/HGT signature, lineage-restricted, pan-domain |
+
+`distribution_pattern` is an assertion from the literature, not a measurement.
+`scripts/reconcile.py` computes the pattern from the producer rows (single record, patchy,
+lineage-restricted, pan-domain) and the website flags a pan-domain assertion the rows do
+not support. There is no `vertical` term: congruence with the species tree is what
+`lineage-restricted` means here, and nothing computes a separate class for it.
+
+Three terms are defined but no entity uses them yet (`nucleic acid`, `mRNA`, `ribosomal
+protection`). They are kept because they are general categories the scheme plainly needs;
+`scripts/check.py` reports the count as a note.
 
 ## Axes deliberately excluded
 

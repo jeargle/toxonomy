@@ -2,39 +2,40 @@ entity_id,fold,interpro_acc,pfam_acc,note
 rip_plant_t2,RIP (ricin A-chain) fold,IPR036041,,Ribosome-inactivating protein superfamily
 rip_plant_t1,RIP (ricin A-chain) fold,IPR036041,,
 stx,RIP (ricin A-chain) fold,IPR036041,,StxA carries the RIP fold
-rip_spiroplasma,RIP (ricin A-chain) fold,IPR001574,,
-rip_mosquito,RIP (ricin A-chain) fold,IPR001574,,
-rip_whitefly,RIP (ricin A-chain) fold,IPR001574,,
+rip_spiroplasma,RIP (ricin A-chain) fold,IPR001574,PF00161,
+rip_mosquito,RIP (ricin A-chain) fold,IPR001574,PF00161,
+rip_whitefly,RIP (ricin A-chain) fold,IPR001574,PF00161,
 ribotoxin_fungal,RNase T1 / ribotoxin fold,IPR016191,,Ribonuclease/ribotoxin homologous superfamily
 hirsutellin,RNase T1 / ribotoxin fold,IPR004025,,Fungal ribotoxin family
-ageritin,Ageritin fold,IPR062477,,Distinct from the alpha-sarcin ribotoxin family
+ageritin,Ageritin fold,IPR062477,PF29319,Distinct from the alpha-sarcin ribotoxin family
 colicin_e3,Colicin E3 RNase fold,IPR036725,,
 colicin_e5,BECR fold,IPR038233,,Colicin D/E5 nuclease domain superfamily
 colicin_d,BECR fold,IPR036471,,
-cdia_ct_trnase,BECR fold,IPR040998,,Barnase-EndoU-ColicinE5/D-RelE like
-srlase1,BECR-like fold,,,BECR-like superfamily per structure-guided classification
-ribocin,uncharacterised RNase fold,,,Fold not yet assigned
-vapc20,PIN domain,,,
-prrc,ABC-ATPase + anticodon nuclease,,,PrrC NTPase domain with Rad50-like features
-rloc,Rad50-like ABC-ATPase + tRNase,,,
-gamma_toxin,gamma-toxin/Kluyveromyces ACNase fold,,,
-pat_toxin,gamma-toxin-like ACNase fold,,,Dissimilar primary structure to gamma-toxin
+cdia_ct_trnase,BECR fold,IPR040998,PF18814,Barnase-EndoU-ColicinE5/D-RelE like
+srlase1,BECR-like fold,,,BECR-like superfamily per structure-guided classification; No InterPro entry assigned: no UniProt entry found
+ribocin,uncharacterised RNase fold,,,Fold not yet assigned; No InterPro entry assigned: no UniProt entry found
+vapc20,PIN domain,IPR002716,,InterPro entry present on UniProt P95004 (VapC20)
+prrc,ABC-ATPase + anticodon nuclease,,,PrrC NTPase domain with Rad50-like features; No InterPro entry assigned: UniProt P17223 carries only the generic P-loop NTPase superfamily (IPR027417)
+rloc,Rad50-like ABC-ATPase + tRNase,,,No InterPro entry assigned: RloC homologs in UniProt carry only generic P-loop entries (e.g. IPR026866) and none was found for Acinetobacter baylyi
+gamma_toxin,gamma-toxin/Kluyveromyces ACNase fold,,,No InterPro entry assigned: UniProt P09807 (K. lactis gamma subunit) carries none
+pat_toxin,gamma-toxin-like ACNase fold,,,Dissimilar primary structure to gamma-toxin; No InterPro entry assigned: no UniProt entry found for the ACNase (PaOrf2)
 diphtheria_toxin,DT-like mART fold,IPR000512,,
 saip,DT-like mART fold,IPR050800,,ADP-ribosyltransferase diphtheria toxin-like
-exotoxin_a,ExoA mART fold,IPR015099,,Exotoxin A catalytic domain
-t6ss_art_trna,ART fold,,,
-alpha_hemolysin,beta-PFT (alpha-hemolysin fold),,,
-aerolysin_alp,aerolysin-like beta-PFT,,,"fold spans bacteria, fungi, plants and animals"
-biomphalysin,aerolysin-like beta-PFT,,,snail member of the aerolysin family
-cdc_cytolysin,MACPF/CDC,,,
-macpf_mpeg1,MACPF/CDC,,,same superfamily as the bacterial CDCs
-gasdermin_bact,gasdermin,,,homologous to animal pyroptosis gasdermins
-pla2_venom,secreted phospholipase A2,,,recruited from a digestive sPLA2 ancestor
-plc_alpha_toxin,zinc metallophospholipase C,,,
-conotoxin,conotoxin cysteine frameworks,,,
-colicin_e2,HNH/His-Me finger endonuclease,,,
-pago_short,PIWI (Argonaute),,,
-thoeris,TIR + SIR2,,,
-sarm1,TIR,,,same NADase chemistry as bacterial TIR defense
-halocin,halocin,,,no public fold assignment
-sulfolobicin,sulfolobicin,,,no public fold assignment
+exotoxin_a,ExoA mART fold,IPR015099,PF09009,Exotoxin A catalytic domain
+t6ss_art_trna,ART fold,,,No InterPro entry assigned: no UniProt entry found
+alpha_hemolysin,beta-PFT (alpha-hemolysin fold),IPR003963,,InterPro entry present on UniProt P09616 (Hla)
+aerolysin_alp,aerolysin-like beta-PFT,IPR055267,PF01117,"fold spans bacteria, fungi, plants and animals; InterPro entry present on UniProt P09167 (Aeromonas hydrophila aerolysin)"
+biomphalysin,aerolysin-like beta-PFT,IPR055267,PF01117,snail member of the aerolysin family; InterPro entry present on UniProt A0AAV4BJA1 (biomphalysin of Plakobranchus ocellatus); the Biomphalaria glabrata entry itself was not checked
+cdc_cytolysin,MACPF/CDC,IPR001869,PF01289,InterPro entry present on UniProt Q04IN8 (pneumolysin) and P13128 (listeriolysin O)
+macpf_mpeg1,MACPF/CDC,IPR020864,PF01823,same superfamily as the bacterial CDCs; InterPro entry present on UniProt Q2M385 (MPEG1)
+gasdermin_bact,gasdermin,IPR058978,PF26164,homologous to animal pyroptosis gasdermins; InterPro entry present on UniProt P0DV46 (Bradyrhizobium tropiciagri) and A0A2T4VDM4 (Vitiosangium)
+pla2_venom,secreted phospholipase A2,IPR001211,,recruited from a digestive sPLA2 ancestor; InterPro entry present on UniProt P06859 (Protobothrops flavoviridis PLA2)
+plc_alpha_toxin,zinc metallophospholipase C,IPR001531,,InterPro entry present on UniProt P0C216 (C. perfringens PLC)
+conotoxin,conotoxin cysteine frameworks,,,No InterPro entry assigned: conotoxins span many unrelated superfamilies and no single entry covers them (IPR004214 is one family)
+colicin_e2,HNH/His-Me finger endonuclease,IPR003615,,InterPro entry present on UniProt P04419 (colicin E2)
+pago_short,PIWI (Argonaute),,,"No InterPro entry assigned: no short-pAgo entry checked (UniProt O28951, a long Argonaute, carries the Piwi domain IPR003165)"
+thoeris,TIR,IPR035897,,"ThsB; generic TIR superfamily present on UniProt J8CSK2; InterPro also lists a Thoeris-specific TIR-like entry (IPR015032), so ThsB is a divergent TIR"
+thoeris,SIR2,IPR026590,,ThsA; sirtuin catalytic core entry present on UniProt J8G6Z1; ThsA also carries the SIR2-associated SLOG domain (IPR041486)
+sarm1,TIR,IPR035897,,same NADase chemistry as bacterial TIR defense; InterPro entry present on UniProt Q6SZW1 (SARM1 also carries IPR000157)
+halocin,halocin,,,no public fold assignment; No InterPro entry assigned: halocins are unrelated proteins (IPR031033 covers the C8-like halocins only)
+sulfolobicin,sulfolobicin,,,no public fold assignment; No InterPro entry assigned: no UniProt entry found

@@ -18,8 +18,9 @@ verified producers to the antibiotic and pore-forming entities; the other groups
 have one recorded producer each.
 
 54 entities, 94 producer records over 84 taxa (45 Bacteria, 34 Eukaryota, 5 Archaea),
-39 fold assignments, 26 self-protection records, 17 counter-adaptations, 85 vocabulary
-terms of which 80 are in use, 426 facet assignments, 103 references. 43 of the 50
+40 fold assignments (29 with an InterPro accession), 26 self-protection records, 17
+counter-adaptations, 83 vocabulary terms of which 80 are in use, 426 facet assignments,
+103 references. 43 of the 50
 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 
 ## Layout
@@ -141,5 +142,14 @@ test of whether these facets generalize beyond translation.
   under the two-domain tree eukaryotes nest within Archaea.
 - Source databases that use "prokaryotic" in field names keep the original string in a
   `source_term` column at ingestion, so the mapping back to the literature stays auditable.
+- Fold labels (`homology.fold`) are the curated join key; InterPro and Pfam accessions are
+  evidence under them, not the key, because InterPro entries sit at different levels (a
+  superfamily, a family, a domain) and one fold often spans several. An accession is
+  recorded only after it is confirmed on a real UniProt protein of the entity, and the
+  `note` says which. A row with no accession says why. An entity with several domains
+  gets one row per domain, so a shared domain is visible to a convergence query (Thoeris
+  is `TIR` and `SIR2`, not `TIR + SIR2`). `scripts/check.py` fails on a malformed
+  accession, a repeated (entity, fold) pair, or one accession under two labels, and notes
+  any composite `+` label still unsplit.
 - Every catalog row is anchored to a published source: `data/reference.csv` carries the
   citation, DOI and PMID for each `ref_id`, and the other tables cite it by key.
