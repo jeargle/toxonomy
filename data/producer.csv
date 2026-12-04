@@ -90,9 +90,6 @@ pla2_venom,Naja atra,8656,Eukaryota,Elapidae; paper uses Naja naja atra,de_novo,
 pla2_venom,Laticauda semifasciata,8631,Eukaryota,Elapidae (Laticaudinae),de_novo,fujimi2004
 plc_alpha_toxin,Paraclostridium bifermentans,1490,Bacteria,Clostridia (Peptostreptococcaceae); paper uses Clostridium bifermentans,de_novo,tso1989
 plc_alpha_toxin,Clostridium sardiniense,29369,Bacteria,Clostridia (Clostridiaceae); paper uses heterotypic synonym Clostridium absonum,de_novo,clark2003
-conotoxin,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1984
-conotoxin,Conus magus,6492,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1987
-conotoxin,Conus textile,6494,Eukaryota,"Conidae, Gastropoda",de_novo,woodward1990
 cinnamycin,Streptomyces cinnamoneus,53446,Bacteria,Actinomycetota; cinnamycin and duramycin producer,de_novo,widdick2003
 cinnamycin,Streptomyces griseoverticillatus,68215,Bacteria,"Actinomycetota; cinnamycin (Ro 09-0198) producer, formerly Streptoverticillium griseoverticillatum",de_novo,kaletta1991
 cinnamycin,Streptomyces griseoluteus,29306,Bacteria,Actinomycetota; duramycin C producer,de_novo,fredenhagen1990
@@ -113,3 +110,24 @@ mustard_oil_bomb,Arabidopsis thaliana,3702,Eukaryota,"Brassicaceae, eudicot; mod
 mustard_oil_bomb,Armoracia rusticana,3704,Eukaryota,"Brassicaceae, eudicot; horseradish",de_novo,szucs2018
 mustard_oil_bomb,Eutrema japonicum,75806,Eukaryota,"Brassicaceae, eudicot; wasabi (Wasabia japonica in older sources)",de_novo,yu2001
 mustard_oil_bomb,Sinapis alba,3728,Eukaryota,"Brassicaceae, eudicot; white mustard",de_novo,burmeister1997
+conotoxin_a,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,gray1981
+conotoxin_a,Conus imperialis,35631,Eukaryota,"Conidae, Gastropoda",de_novo,mcintosh1994
+conotoxin_a,Conus magus,6492,Eukaryota,"Conidae, Gastropoda",de_novo,mcintosh1982
+conotoxin_m,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,cruz1985
+conotoxin_m,Conus textile,6494,Eukaryota,"Conidae, Gastropoda",de_novo,corpuz2005
+conotoxin_m,Conus marmoreus,42752,Eukaryota,"Conidae, Gastropoda",de_novo,corpuz2005
+conotoxin_o1,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1984
+conotoxin_o1,Conus magus,6492,Eukaryota,"Conidae, Gastropoda",de_novo,olivera1987
+conotoxin_o1,Conus textile,6494,Eukaryota,"Conidae, Gastropoda",de_novo,hasson1993
+conotoxin_o1,Conus purpurascens,41690,Eukaryota,"Conidae, Gastropoda",de_novo,shon1995
+conotoxin_o1,Conus marmoreus,42752,Eukaryota,"Conidae, Gastropoda",de_novo,mcintosh1995
+conantokin,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,mcintosh1984
+conantokin,Conus tulipa,6495,Eukaryota,"Conidae, Gastropoda",de_novo,haack1990
+conantokin,Conus radiatus,61198,Eukaryota,"Conidae, Gastropoda",de_novo,white2000
+conotoxin_t,Conus marmoreus,42752,Eukaryota,"Conidae, Gastropoda",de_novo,mcintosh2000
+conotoxin_t,Conus consors,101297,Eukaryota,"Conidae, Gastropoda",de_novo,petrel2013
+conotoxin_s,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,christensen2015
+conotoxin_s,Conus radiatus,61198,Eukaryota,"Conidae, Gastropoda",de_novo,teichert2005
+conotoxin_i1,Conus radiatus,61198,Eukaryota,"Conidae, Gastropoda",de_novo,jimenez2003
+conotoxin_i2,Conus virgo,89427,Eukaryota,"Conidae, Gastropoda",de_novo,kauferstein2003
+con_ikot_ikot,Conus striatus,6493,Eukaryota,"Conidae, Gastropoda",de_novo,walker2009

@@ -31,7 +31,6 @@ macpf_mpeg1,MACPF/CDC,IPR020864,PF01823,same superfamily as the bacterial CDCs; 
 gasdermin_bact,gasdermin,IPR058978,PF26164,homologous to animal pyroptosis gasdermins; InterPro entry present on UniProt P0DV46 (Bradyrhizobium tropiciagri) and A0A2T4VDM4 (Vitiosangium)
 pla2_venom,secreted phospholipase A2,IPR001211,,recruited from a digestive sPLA2 ancestor; InterPro entry present on UniProt P06859 (Protobothrops flavoviridis PLA2)
 plc_alpha_toxin,zinc metallophospholipase C,IPR001531,,InterPro entry present on UniProt P0C216 (C. perfringens PLC)
-conotoxin,conotoxin cysteine frameworks,,,No InterPro entry assigned: conotoxins span many unrelated superfamilies and no single entry covers them (IPR004214 is one family)
 colicin_e2,HNH/His-Me finger endonuclease,IPR003615,,InterPro entry present on UniProt P04419 (colicin E2)
 pago_short,PIWI (Argonaute),,,"No InterPro entry assigned: no short-pAgo entry checked (UniProt O28951, a long Argonaute, carries the Piwi domain IPR003165)"
 thoeris,TIR,IPR035897,,"ThsB; generic TIR superfamily present on UniProt J8CSK2; InterPro also lists a Thoeris-specific TIR-like entry (IPR015032), so ThsB is a divergent TIR"
@@ -41,3 +40,13 @@ halocin,halocin,,,no public fold assignment; No InterPro entry assigned: halocin
 sulfolobicin,sulfolobicin,,,no public fold assignment; No InterPro entry assigned: no UniProt entry found
 cinnamycin,duramycin-type lantibiotic,IPR046016,PF19398,"InterPro entry present on UniProt P29827 (cinnamycin), P36504 (duramycin) and P36502 (duramycin B)"
 mustard_oil_bomb,glycoside hydrolase family 1 (myrosinase),IPR001360,PF00232,"Myrosinase, the activating enzyme; the toxic agent itself is a small molecule. InterPro entry present on UniProt P37702 and Q9C5C2 (Arabidopsis myrosinases 1 and 2) and P29736 (Sinapis alba myrosinase MA1)"
+conotoxin_a,alpha-conotoxin (A-superfamily),IPR009958,PF07365,InterPro entry present on UniProt X5I9Y2 (alpha-GI) and P50982 (alpha-EI)
+conotoxin_m,mu-conotoxin (M-superfamily),IPR008036,PF05374,InterPro entry present on UniProt P01523 (mu-GIIIA) and P58925 (mu-PIIIA)
+conotoxin_m,conotoxin family (PF02950),IPR004214,PF02950,Family-level entry present on UniProt P58925 (mu-PIIIA); shared with the O1 superfamily
+conotoxin_o1,conotoxin family (PF02950),IPR004214,PF02950,"Family-level entry present on UniProt P05484 (omega-MVIIA), P01522 (omega-GVIA), Q9U655 (delta-TxVIA), P56633 (kappa-PVIIA) and Q26443 (mu-MrVIB); also present on some M-superfamily entries"
+conantokin,conantokin,IPR005918,PF10550,Conserved-site entry present on UniProt P07231 (conantokin-G) and P17684 (conantokin-T)
+conotoxin_t,T-superfamily conotoxin,IPR031565,PF16981,InterPro entry present on UniProt P58808 (chi-MrIA) and P58809 (CMrX)
+conotoxin_s,S-superfamily conotoxin,,,No InterPro entry on UniProt P58924 (sigma-GVIIIA)
+conotoxin_i1,I-superfamily conotoxin,IPR012624,PF08088,InterPro entry present on UniProt Q7Z094 (iota-RXIA); the conserved-site entry IPR013141 is shared with the I2 superfamily
+conotoxin_i2,I2-superfamily conotoxin,IPR020242,PF17557,InterPro entry present on UniProt Q7YZS9 (kappa-ViTx); the conserved-site entry IPR013141 is shared with the I1 superfamily
+con_ikot_ikot,Con-ikot-ikot,,,No InterPro entry on UniProt P0CB20; the review describes a four-helix-bundle subunit in a covalent homodimer

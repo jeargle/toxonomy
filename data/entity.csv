@@ -39,7 +39,6 @@ tetrodotoxin,Tetrodotoxin,compound,TTX,"Guanidinium alkaloid Nav blocker; bacter
 saxitoxin,Saxitoxin,bgc,STX; paralytic shellfish toxin,Alkaloid Nav blocker made by cyanobacteria and dinoflagellates.
 bufadienolide,Bufadienolide,compound,bufotoxin,Toad steroid glycoside inhibiting the Na+/K+-ATPase.
 cardenolide,Cardenolide,compound,cardiac glycoside,Plant steroid glycoside inhibiting the Na+/K+-ATPase.
-conotoxin,Conotoxin,gene_family,,Disulfide-rich injected peptides of cone snails targeting ion channels and receptors.
 batrachotoxin,Batrachotoxin,compound,BTX,Steroidal alkaloid Nav agonist sequestered by poison frogs from dietary arthropods.
 paclitaxel,Paclitaxel,bgc,taxol,Diterpenoid that stabilises microtubules by binding beta-tubulin.
 alpha_amanitin,Alpha-amanitin,bgc,amatoxin,Bicyclic RiPP of Amanita that inhibits RNA polymerase II.
@@ -59,3 +58,12 @@ srna_ago_hijack,Pathogen small RNAs that hijack host Argonaute,gene_family,Bc-sR
 cuscuta_mirna,Cuscuta campestris miRNAs that target host mRNAs,gene_family,,"MicroRNAs, many of them 22 nucleotides long, that accumulate in the haustoria of the parasitic plant Cuscuta campestris and cleave host messenger RNAs, amplifying the silencing through secondary siRNAs."
 capsaicin,Capsaicin (capsaicinoids),compound,capsaicinoids,Pungent alkaloid of chili peppers that activates the TRPV1 heat- and pain-sensing channel of mammalian sensory neurons; capsaicinoid synthesis is restricted to the genus Capsicum.
 mustard_oil_bomb,Glucosinolate-myrosinase system (mustard oil bomb),gene_family,mustard oil bomb; mustard oils,"Two-component plant defence in which myrosinase hydrolyses stored glucosinolates when tissue is damaged, releasing isothiocyanates that are toxic to herbivores and pathogens and activate the TRPA1 channel of sensory neurons."
+conotoxin_a,Alpha-conotoxins (A-superfamily),gene_family,alpha-conotoxins,"Small disulfide-bonded cone-snail peptides of the A gene superfamily, best known as competitive antagonists of nicotinic acetylcholine receptors; some members act on other targets."
+conotoxin_m,M-superfamily conotoxins (mu-conotoxins and relatives),gene_family,mu-conotoxins,"Cone-snail peptides of the M gene superfamily with the CC-C-C-CC cysteine pattern; the mu-conotoxins block voltage-gated sodium channels, and other members act on potassium channels and nicotinic receptors."
+conotoxin_o1,"O1-superfamily conotoxins (omega, delta, kappa and muO)",gene_family,omega-conotoxins; delta-conotoxins,"Largest conotoxin superfamily: omega-conotoxins block voltage-gated calcium channels, delta-conotoxins alter sodium-channel inactivation, kappa-conotoxins block potassium channels and muO-conotoxins block sodium channels."
+conantokin,Conantokins (B/conantokin superfamily),gene_family,conantokins; sleeper peptides,Cysteine-free cone-snail peptides rich in gamma-carboxyglutamate that antagonise the NMDA receptor.
+conotoxin_t,T-superfamily conotoxins (chi and tau),gene_family,chi-conotoxins,Cone-snail peptides of the T superfamily: chi-conotoxins inhibit the norepinephrine transporter and tau-conotoxins antagonise the somatostatin 3 receptor; most members are uncharacterised.
+conotoxin_s,S-superfamily conotoxins (sigma and alphaS),gene_family,sigma-conotoxins,"Larger, cysteine-rich cone-snail peptides: sigma-conotoxin GVIIIA inhibits the 5-HT3 receptor and alphaS-conotoxins block nicotinic acetylcholine receptors."
+conotoxin_i1,I1-superfamily conotoxins (iota),gene_family,iota-conotoxins,Excitatory cone-snail peptides with an inhibitor-cystine-knot-like fold; iota-RXIA activates voltage-gated sodium channels.
+conotoxin_i2,I2-superfamily conotoxins (kappa-ViTx and relatives),gene_family,,Cone-snail peptides of the I2 superfamily that modulate potassium channels; kappa-ViTx inhibits vertebrate voltage-sensitive potassium channels.
+con_ikot_ikot,Con-ikot-ikots,gene_family,,Large disulfide-linked homodimeric cone-snail toxins that block desensitisation of AMPA-type glutamate receptors.

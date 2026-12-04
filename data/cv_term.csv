@@ -50,6 +50,7 @@ ar.parasite,antagonist_relation,parasite / parasitoid,Organism that parasitises 
 ar.host,antagonist_relation,host,Organism the producer infects or colonises.,,local
 ar.herbivore,antagonist_relation,herbivore,Organism that eats the producing tissue.,,local
 ar.nonspecific,antagonist_relation,non-specific,No identified antagonist; broad-spectrum.,,local
+ar.prey,antagonist_relation,prey,Organism the producer captures and eats.,,local
 mb.core,mobility_context,chromosomal core,Vertically maintained chromosomal locus.,,local
 mb.island,mobility_context,defence island,Clustered with other defence systems.,,local
 mb.plasmid,mobility_context,plasmid,,,local
@@ -77,6 +78,14 @@ mt.trpa1,molecular_target,TRPA1 channel,"Transient receptor potential ankyrin 1 
 mt.dna,molecular_target,double-stranded DNA,Genomic DNA of the target cell.,,local
 mt.rnapii,molecular_target,RNA polymerase II,Eukaryotic nuclear RNA polymerase II.,,local
 mt.nad,molecular_target,NAD+ pool,"Cellular NAD+, depleted rather than bound.",,local
+mt.nachr,molecular_target,nicotinic acetylcholine receptor,Pentameric acetylcholine-gated cation channel of muscle and neurons.,,local
+mt.cav,molecular_target,voltage-gated calcium channel,"Cav channel, notably the N-type CaV2.2 channel of nerve terminals.",,local
+mt.kv,molecular_target,voltage-gated potassium channel,Kv channel pore.,,local
+mt.nmda,molecular_target,NMDA receptor,"N-methyl-D-aspartate-type glutamate receptor, a ligand-gated cation channel.",,local
+mt.5ht3,molecular_target,5-HT3 receptor,Serotonin-gated cation channel.,,local
+mt.ampa,molecular_target,AMPA receptor,AMPA-type ionotropic glutamate receptor.,,local
+mt.net,molecular_target,norepinephrine transporter,Plasma-membrane transporter that clears norepinephrine from the synapse.,,local
+mt.sst3,molecular_target,somatostatin receptor 3,G protein-coupled somatostatin receptor subtype 3 (sst3).,,local
 cn.steroid_glycoside,chemical_nature,steroid glycoside,Cardenolides and bufadienolides.,,local
 cn.disulfide_peptide,chemical_nature,disulfide-rich peptide,Short ribosomal peptide stabilised by disulfide bonds.,,local
 cn.isothiocyanate,chemical_nature,isothiocyanate,Mustard-oil class of compound released from glucosinolates by myrosinase.,CHEBI:52221,ChEBI
@@ -88,6 +97,7 @@ ma.channel_open,mode_of_action,ion channel activation,Binding that opens an ion 
 ma.covalent,mode_of_action,covalent enzyme inactivation,Irreversible acylation or alkylation of the target enzyme.,,local
 ma.microtubule,mode_of_action,microtubule stabilisation,Suppression of microtubule dynamics by subunit binding.,,local
 ma.rnai,mode_of_action,RNA interference,"Small RNA loaded into the target's Argonaute, which silences complementary messenger RNAs.",GO:0035194,GO
+ma.gating,mode_of_action,gating modification,"Binding that alters channel opening, inactivation or desensitisation without occluding the pore.",,local
 dl.injected,delivery,injected (venom apparatus),"Delivered by fang, stinger, radular tooth or nematocyst.",,local
 dl.vesicle,delivery,extracellular vesicle,Packaged in extracellular vesicles and taken up by the target cell.,,local
 sp.binding_protein,self_protection,sequestering binding protein,A carrier that binds the toxin and keeps it from the producer's own target.,,local
