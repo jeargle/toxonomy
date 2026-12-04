@@ -120,7 +120,7 @@ CREATE TABLE counter_adaptation (
     taxon_name TEXT NOT NULL,
     mechanism  TEXT CHECK (mechanism IN
                    ('target_site_substitution','target_modification','repair',
-                    'binding_protein','metabolic_detox','surveillance_response',
+                    'binding_protein','metabolic_detox','sequestration','surveillance_response',
                     'evasion_of_recognition','behavioural','unknown')),
     note       TEXT,
     ref_id     TEXT REFERENCES reference(ref_id)

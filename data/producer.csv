@@ -109,3 +109,7 @@ cuscuta_mirna,Cuscuta campestris,132261,Eukaryota,"Convolvulaceae, eudicot; para
 capsaicin,Capsicum annuum,4072,Eukaryota,"Solanaceae, eudicot; hot pepper",de_novo,kim2014
 capsaicin,Capsicum chinense,80379,Eukaryota,"Solanaceae, eudicot; pungency controlled by the Pun1 locus",de_novo,stewart2007
 capsaicin,Capsicum chacoense,107817,Eukaryota,"Solanaceae, eudicot; wild chili polymorphic for capsaicinoid production",de_novo,tewksbury2008
+mustard_oil_bomb,Arabidopsis thaliana,3702,Eukaryota,"Brassicaceae, eudicot; model crucifer",de_novo,barth2006
+mustard_oil_bomb,Armoracia rusticana,3704,Eukaryota,"Brassicaceae, eudicot; horseradish",de_novo,szucs2018
+mustard_oil_bomb,Eutrema japonicum,75806,Eukaryota,"Brassicaceae, eudicot; wasabi (Wasabia japonica in older sources)",de_novo,yu2001
+mustard_oil_bomb,Sinapis alba,3728,Eukaryota,"Brassicaceae, eudicot; white mustard",de_novo,burmeister1997

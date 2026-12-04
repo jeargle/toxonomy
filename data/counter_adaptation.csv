@@ -17,3 +17,6 @@ vancomycin,Enterococcus,target_modification,vanHAX clusters mobilised from soil 
 batrachotoxin,Dendrobatidae,binding_protein,Plasma globulin binds and sequesters dietary alkaloids,alvarezbuylla2023
 saxitoxin,dinoflagellates,target_site_substitution,sxt acquisition and loss across lineages,orr2013
 capsaicin,birds,target_site_substitution,Chicken TRPV1 is insensitive to capsaicin; a receptor domain accounts for the difference,jordt2002
+mustard_oil_bomb,Plutella xylostella,metabolic_detox,A glucosinolate sulfatase largely prevents formation of the toxic hydrolysis products,ratzka2002
+mustard_oil_bomb,Pieris rapae,metabolic_detox,"A larval gut nitrile-specifier protein redirects hydrolysis to nitriles, which are excreted",wittstock2004
+mustard_oil_bomb,Phyllotreta armoraciae,sequestration,Beetle accumulates glucosinolates and partly avoids plant myrosinase; plant myrosinase still cuts sequestration by up to 50%,sporer2021

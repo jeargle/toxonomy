@@ -40,3 +40,4 @@ sarm1,TIR,IPR035897,,same NADase chemistry as bacterial TIR defense; InterPro en
 halocin,halocin,,,no public fold assignment; No InterPro entry assigned: halocins are unrelated proteins (IPR031033 covers the C8-like halocins only)
 sulfolobicin,sulfolobicin,,,no public fold assignment; No InterPro entry assigned: no UniProt entry found
 cinnamycin,duramycin-type lantibiotic,IPR046016,PF19398,"InterPro entry present on UniProt P29827 (cinnamycin), P36504 (duramycin) and P36502 (duramycin B)"
+mustard_oil_bomb,glycoside hydrolase family 1 (myrosinase),IPR001360,PF00232,"Myrosinase, the activating enzyme; the toxic agent itself is a small molecule. InterPro entry present on UniProt P37702 and Q9C5C2 (Arabidopsis myrosinases 1 and 2) and P29736 (Sinapis alba myrosinase MA1)"

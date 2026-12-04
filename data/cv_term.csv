@@ -73,11 +73,13 @@ mt.tubulin,molecular_target,beta-tubulin,Microtubule subunit.,,local
 mt.nav,molecular_target,voltage-gated sodium channel,Nav channel pore.,,local
 mt.nka,molecular_target,Na+/K+-ATPase,Sodium-potassium pump.,,local
 mt.trpv1,molecular_target,TRPV1 channel,"Transient receptor potential vanilloid 1, the capsaicin- and heat-activated cation channel of sensory neurons.",,local
+mt.trpa1,molecular_target,TRPA1 channel,"Transient receptor potential ankyrin 1 (ANKTM1), the pungent-compound- and noxious-cold-sensing cation channel of sensory neurons.",,local
 mt.dna,molecular_target,double-stranded DNA,Genomic DNA of the target cell.,,local
 mt.rnapii,molecular_target,RNA polymerase II,Eukaryotic nuclear RNA polymerase II.,,local
 mt.nad,molecular_target,NAD+ pool,"Cellular NAD+, depleted rather than bound.",,local
 cn.steroid_glycoside,chemical_nature,steroid glycoside,Cardenolides and bufadienolides.,,local
 cn.disulfide_peptide,chemical_nature,disulfide-rich peptide,Short ribosomal peptide stabilised by disulfide bonds.,,local
+cn.isothiocyanate,chemical_nature,isothiocyanate,Mustard-oil class of compound released from glucosinolates by myrosinase.,CHEBI:52221,ChEBI
 ma.phospholipase,mode_of_action,phospholipase,Enzymatic hydrolysis of membrane phospholipid; catalytic.,,local
 ma.dnase,mode_of_action,DNA endonuclease,Cleavage of double-stranded DNA; catalytic.,,local
 ma.nadase,mode_of_action,NAD+ glycohydrolase,Depletion of the NAD+ pool; catalytic.,GO:0061809,GO
