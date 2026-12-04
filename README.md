@@ -17,10 +17,10 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-68 entities, 132 producer records over 111 taxa (54 Bacteria, 52 Eukaryota, 5 Archaea),
-51 fold assignments (39 with an InterPro accession), 28 self-protection records, 21
-counter-adaptations, 102 vocabulary terms of which 101 are in use, 530 facet assignments,
-162 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+72 entities, 139 producer records over 111 taxa (54 Bacteria, 52 Eukaryota, 5 Archaea),
+56 fold assignments (43 with an InterPro accession), 28 self-protection records, 21
+counter-adaptations, 104 vocabulary terms of which 103 are in use, 556 facet assignments,
+168 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest entities are cinnamycin/duramycin, a natural lantibiotic that binds the
 phosphatidylethanolamine head group; natamycin, a polyene macrolide that binds
 ergosterol in fungal membranes; and two RNA effectors, the first entries with a
@@ -32,8 +32,10 @@ the Brassicaceae, a two-component defence whose isothiocyanates activate the TRP
 channel and which three specialist insects are recorded as defeating; and nine conotoxin
 superfamilies, which replaced the single conotoxin entity and add nicotinic, calcium-channel,
 potassium-channel, NMDA, AMPA, 5-HT3, norepinephrine-transporter and somatostatin-receptor
-targets. No earlier entity covered any of these targets, and none had a nucleic acid
-chemical nature.
+targets. Four more cone-snail groups (conkunitzins, conodipines, contulakins and
+conopressins) look recruited from other protein families. Apart from the phospholipid
+target of the conodipines, no earlier entity covered any of these targets, and none had a
+nucleic acid chemical nature.
 
 ## Layout
 
@@ -132,15 +134,17 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   review by Robinson and Norton (2014) lists 34 superfamilies and groups, 20 cysteine
   frameworks and 11 pharmacological families, and neither framework nor pharmacology tracks
   descent, so the catalog now has one entity per superfamily with characterised activity
-  (nine of them). Inside this one genus the convergence view lists four pairs aimed at the
-  same target with no InterPro family in common: nicotinic receptors (A and S), potassium
-  channels (I2 and O1) and sodium channels (I1 against M and O1). That records only the
-  absence of a shared family; the review does not decide how the superfamilies are related.
-  Six of the nine score "patchy" only because cone snails are thinly sampled, which
+  (nine of them), plus four groups the review compares to other protein families (Kunitz
+  inhibitors, phospholipase A2, neurotensin and vasopressin). Inside this one genus the
+  convergence view lists six pairs aimed at the same target with no InterPro family in
+  common: nicotinic receptors (A and S), potassium channels (conkunitzin, I2 and O1, in all
+  three pairings) and sodium channels (I1 against M and O1). That records only the absence
+  of a shared family; the review does not decide how the superfamilies are related. Eight
+  of the thirteen score "patchy" only because cone snails are thinly sampled, which
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 68 entities: 34 single-record (not assessable), 20 patchy
+- Distribution scores over the 72 entities: 36 single-record (not assessable), 22 patchy
   or HGT signature, 10 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved

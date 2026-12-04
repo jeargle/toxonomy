@@ -50,3 +50,8 @@ conotoxin_s,S-superfamily conotoxin,,,No InterPro entry on UniProt P58924 (sigma
 conotoxin_i1,I-superfamily conotoxin,IPR012624,PF08088,InterPro entry present on UniProt Q7Z094 (iota-RXIA); the conserved-site entry IPR013141 is shared with the I2 superfamily
 conotoxin_i2,I2-superfamily conotoxin,IPR020242,PF17557,InterPro entry present on UniProt Q7YZS9 (kappa-ViTx); the conserved-site entry IPR013141 is shared with the I1 superfamily
 con_ikot_ikot,Con-ikot-ikot,,,No InterPro entry on UniProt P0CB20; the review describes a four-helix-bundle subunit in a covalent homodimer
+conkunitzin,Kunitz-type domain,IPR002223,PF00014,InterPro entry present on UniProt P0C1X2 (conkunitzin-S1); a Kunitz fold is present although one of the three conserved disulfides is missing
+conodipine,secreted phospholipase A2,IPR036444,,Superfamily-level entry shared with the snake PLA2 of pla2_venom (UniProt P06859); present on UniProt Q9TWL9 (conodipine-M alpha chain) and A0A5C2A2T2 (conodipine-P1)
+conodipine,conodipine-like phospholipase A2 (group IX),IPR038875,,Family entry present on UniProt Q9TWL9 and A0A5C2A2T2; conodipine-M shows little sequence identity to other PLA2s
+contulakin,neurotensin family,,,No InterPro entry on UniProt Q9XYR5 (contulakin-G); the C-terminal sequence resembles neurotensin
+conopressin,neurohypophysial hormone (vasopressin/oxytocin),IPR000981,PF00184,"InterPro entry present on UniProt P05486 (conopressin-conophysin of C. geographus); the peptide itself carries the conserved-site entry IPR022423 (UniProt P05487, conopressin-S)"

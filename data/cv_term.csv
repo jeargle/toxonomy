@@ -86,6 +86,8 @@ mt.5ht3,molecular_target,5-HT3 receptor,Serotonin-gated cation channel.,,local
 mt.ampa,molecular_target,AMPA receptor,AMPA-type ionotropic glutamate receptor.,,local
 mt.net,molecular_target,norepinephrine transporter,Plasma-membrane transporter that clears norepinephrine from the synapse.,,local
 mt.sst3,molecular_target,somatostatin receptor 3,G protein-coupled somatostatin receptor subtype 3 (sst3).,,local
+mt.ntsr,molecular_target,neurotensin receptor,"Receptors for the neuropeptide neurotensin (types 1, 2 and 3).",,local
+mt.avpr,molecular_target,vasopressin/oxytocin receptor,"Receptors for the neurohypophysial peptides vasopressin and oxytocin (V1a, V2 and oxytocin receptors).",,local
 cn.steroid_glycoside,chemical_nature,steroid glycoside,Cardenolides and bufadienolides.,,local
 cn.disulfide_peptide,chemical_nature,disulfide-rich peptide,Short ribosomal peptide stabilised by disulfide bonds.,,local
 cn.isothiocyanate,chemical_nature,isothiocyanate,Mustard-oil class of compound released from glucosinolates by myrosinase.,CHEBI:52221,ChEBI

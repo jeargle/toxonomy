@@ -6,6 +6,7 @@ aparicio1999,Aparicio et al. 1999,The biosynthetic gene cluster for the 26-membe
 asrorov2023,Asrorov et al. 2023,Toad venom bufadienolides and bufotoxins: An updated review.,2023,Drug Dev Res,10.1002/ddr.22072,37154099,0
 ballinger2017,Ballinger et al. 2017,Generality of toxins in defensive symbiosis: Ribosome-inactivating proteins and defense against parasitic wasps in Drosophila.,2017,PLoS Pathog,10.1371/journal.ppat.1006431,28683136,0
 barth2006,Barth & Jander 2006,Arabidopsis myrosinases TGG1 and TGG2 have redundant function in glucosinolate breakdown and insect defense.,2006,Plant J,10.1111/j.1365-313X.2006.02716.x,16640593,0
+bayrhuber2005,Bayrhuber et al. 2005,Conkunitzin-S1 is the first member of a new Kunitz-type neurotoxin family. Structural and functional characterization.,2005,J Biol Chem,10.1074/jbc.C500064200,15833744,0
 benard2015,Benard et al. 2015,Macrophage-expressed perforins mpeg1 and mpeg1.2 have an anti-bacterial function in zebrafish.,2015,Journal of innate immunity,10.1159/000366103,25247677,0
 besse2017,Besse et al. 2017,"Halocin C8: an antimicrobial peptide distributed among four halophilic archaeal genera: Natrinema, Haloterrigena, Haloferax, and Halobacterium.",2017,Extremophiles,10.1007/s00792-017-0931-5,28386790,0
 brakhage2005,Brakhage et al. 2005,Evolution of beta-lactam biosynthesis genes and recruitment of trans-acting factors.,2005,Phytochemistry,10.1016/j.phytochem.2005.02.030,15950251,0
@@ -21,13 +22,16 @@ chen2014,Chen et al. 2014,"Identification and characterization of a new erythrom
 christensen2015,Christensen et al. 2015,αS-conotoxin GVIIIB potently and selectively blocks α9α10 nicotinic acetylcholine receptors.,2015,Biochem Pharmacol,10.1016/j.bcp.2015.06.007,26074268,0
 clark2003,Clark et al. 2003,Clostridium absonum alpha-toxin: new insights into clostridial phospholipase C substrate binding and specificity.,2003,Journal of molecular biology,10.1016/j.jmb.2003.07.016,14568535,0
 corpuz2005,Corpuz et al. 2005,Definition of the M-conotoxin superfamily: characterization of novel peptides from molluscivorous Conus venoms.,2005,Biochemistry,10.1021/bi047541b,15924437,0
+craig1999,Craig et al. 1999,"Contulakin-G, an O-glycosylated invertebrate neurotensin.",1999,J Biol Chem,10.1074/jbc.274.20.13752,10318778,0
 cruz1985,Cruz et al. 1985,Conus geographus toxins that discriminate between neuronal and muscle sodium channels.,1985,J Biol Chem,10.1016/s0021-9258(17)39364-x,2410412,0
+cruz1987,Cruz et al. 1987,Invertebrate vasopressin/oxytocin homologs. Characterization of peptides from Conus geographus and Conus straitus venoms.,1987,J Biol Chem,10.1016/s0021-9258(18)47661-2,3680228,0
 cundliffe1978,Cundliffe 1978,Mechanism of resistance to thiostrepton in the producing-organism Streptomyces azureus.,1978,Nature,10.1038/272792a0,643068,0
 dhillon1990,Dhillon et al. 1990,A repeated decapeptide motif in the C-terminal domain of the ribosomal RNA methyltransferase from the erythromycin producer Saccharopolyspora erythraea.,1990,FEBS Lett,10.1016/0014-5793(90)80186-m,2335200,0
 diantonio2021,DiAntonio et al. 2021,The SARM1 TIR NADase: Mechanistic Similarities to Bacterial Phage Defense and Toxin-Antitoxin Systems.,2021,Front Immunol,10.3389/fimmu.2021.752898,34630431,0
 dobler2012,Dobler et al. 2012,"Community-wide convergent evolution in insect adaptation to toxic cardenolides by substitutions in the Na,K-ATPase.",2012,Proc Natl Acad Sci U S A,10.1073/pnas.1202111109,22826239,0
 du2011,Du et al. 2011,The pleitropic regulator AdpAch is required for natamycin biosynthesis and morphological differentiation in Streptomyces chattanoogensis.,2011,Microbiology (Reading),10.1099/mic.0.046607-0,21330439,0
 dunker2020,Dunker et al. 2020,Oomycete small RNAs bind to the plant RNA-induced silencing complex for virulence.,2020,Elife,10.7554/eLife.56096,32441255,0
+dutertre2008,Dutertre et al. 2008,Conopressin-T from Conus tulipa reveals an antagonist switch in vasopressin-like peptides.,2008,J Biol Chem,10.1074/jbc.M706477200,18174156,0
 dutertre2014,Dutertre et al. 2014,Evolution of separate predation- and defence-evoked venoms in carnivorous cone snails.,2014,Nat Commun,10.1038/ncomms4521,24662800,0
 ellen2011,Ellen et al. 2011,The sulfolobicin genes of Sulfolobus acidocaldarius encode novel antimicrobial proteins.,2011,J Bacteriol,10.1128/JB.05028-11,21725003,0
 elramly2026,El-Ramly et al. 2026,Ribosome-inactivating proteins in bacteria.,2026,Microb Genom,10.1099/mgen.0.001839,42766344,0
@@ -98,10 +102,12 @@ mcintosh1982,McIntosh et al. 1982,Isolation and structure of a peptide toxin fro
 mcintosh1984,McIntosh et al. 1984,Gamma-carboxyglutamate in a neuroactive toxin.,1984,J Biol Chem,10.1016/s0021-9258(17)42601-9,6501296,0
 mcintosh1994,McIntosh et al. 1994,"A nicotinic acetylcholine receptor ligand of unique specificity, alpha-conotoxin ImI.",1994,J Biol Chem,10.1016/s0021-9258(19)89452-8,8206995,0
 mcintosh1995,McIntosh et al. 1995,A new family of conotoxins that blocks voltage-gated sodium channels.,1995,J Biol Chem,10.1074/jbc.270.28.16796,7622492,0
+mcintosh1995b,McIntosh et al. 1995,"Conodipine-M, a novel phospholipase A2 isolated from the venom of the marine snail Conus magus.",1995,J Biol Chem,10.1074/jbc.270.8.3518,7876086,0
 mcintosh2000,McIntosh et al. 2000,Isolation and characterization of a novel conus peptide with apparent antinociceptive activity.,2000,J Biol Chem,10.1074/jbc.M003619200,10900201,0
 meineke2012pat,Meineke et al. 2012,A fungal anticodon nuclease ribotoxin exploits a secondary cleavage site to evade tRNA repair.,2012,RNA,10.1261/rna.034132.112,22836353,0
 meyhack1973,Meyhack et al. 1973,Colicin E3: a unique endoribonuclease.,1973,Proc Natl Acad Sci U S A,10.1073/pnas.70.1.156,4567332,0
 mohammadi2017,Mohammadi et al. 2017,Toad toxin-resistant snake (Thamnophis elegans) expresses high levels of mutant Na^+^/K^+^-ATPase mRNA in cardiac muscle.,2017,Gene,10.1016/j.gene.2017.02.028,28249773,0
+moller2019,Möller et al. 2019,"Conodipine-P1-3, the First Phospholipases A(2) Characterized from Injected Cone Snail Venom.",2019,Mol Cell Proteomics,10.1074/mcp.RA118.000972,30765458,0
 nakashima1993,Nakashima et al. 1993,Accelerated evolution of Trimeresurus flavoviridis venom gland phospholipase A2 isozymes.,1993,Proceedings of the National Academy of Sciences of the United States of America,10.1073/pnas.90.13.5964,8327468,0
 nishida2025,Nishida et al. 2025,Structure of Ribosome-Inactivating Protein from Mirabilis jalapa and Its L12-Stalk-Dependent Inhibition of Escherichia coli Ribosome.,2025,Toxins (Basel),10.3390/toxins17120575,41441611,0
 oconnor2015,O'Connor et al. 2015,Nisin H Is a New Nisin Variant Produced by the Gut-Derived Strain Streptococcus hyointestinalis DPC6484.,2015,Appl Environ Microbiol,10.1128/AEM.00212-15,25841003,0
