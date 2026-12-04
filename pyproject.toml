@@ -1,7 +1,7 @@
 [project]
 name = "toxonomy"
 version = "0.1.0"
-description = "A clade-neutral catalog of biological molecules that attack other biological systems"
+description = "A catalog of biological molecules that attack other biological systems, traced to the organisms that make them"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

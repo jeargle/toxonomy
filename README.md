@@ -1,12 +1,23 @@
 # toxonomy
 
-A clade-neutral catalog of biological molecules that attack other biological systems —
-protein toxins, specialized metabolites including antibiotics, and the defense systems
-that deploy them. Organized by what a molecule is, what it attacks, and how its producer
-survives it, never by which branch of the tree the producer sits on.
+A catalog of biological molecules that attack other biological systems — protein toxins,
+specialized metabolites including antibiotics, and the defense systems that deploy them —
+traced to the organisms that actually make them.
 
-The name is a deliberate pun: a taxonomy of toxins that refuses producer taxonomy as the
-organizing axis.
+Each molecule is classified by what it is, what it attacks, how it acts and how its
+producer survives it. Producers are recorded separately, each marked as a de novo producer
+or as a carrier that sequesters the molecule from its diet, hosts a symbiont that makes it,
+or acquired the genes horizontally. Tetrodotoxin is the standard cautionary case: it is
+best known from pufferfish and newts, but here the pufferfish accumulates it from its diet,
+the newt's comes from symbionts, and the de novo producer recorded is a skin-symbiont
+*Pseudomonas*. Each molecule's distribution on the species tree is then computed from those
+rows (`scripts/reconcile.py`), not assumed.
+
+The producer's lineage is deliberately not a classification axis. In phylogenetic terms a
+toxin is a character to be mapped onto the species tree; grouping toxins by the taxa that
+carry them would presuppose the answer to the question the catalog is built to ask —
+whether a molecule's history follows its producers' history or cuts across it by
+horizontal transfer, symbiosis or convergence.
 
 ## Status
 
@@ -18,7 +29,7 @@ verified producers to the antibiotic and pore-forming entities; the other groups
 have one recorded producer each.
 
 72 entities, 139 producer records over 111 taxa (54 Bacteria, 52 Eukaryota, 5 Archaea),
-56 fold assignments (43 with an InterPro accession), 28 self-protection records, 21
+56 protein family or fold assignments (43 with an InterPro accession), 28 self-protection records, 21
 counter-adaptations, 104 vocabulary terms of which 103 are in use, 556 facet assignments,
 168 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest entities are cinnamycin/duramycin, a natural lantibiotic that binds the
@@ -98,7 +109,7 @@ out of CI, and stop when told to.
 Browse the catalog at <https://jeargle.github.io/toxonomy/>. Every push to `main` that
 passes the checks rebuilds the database, renders it with `scripts/build_site.py` and
 publishes it to GitHub Pages. The site is static: one page per entity, vocabulary term,
-fold, taxon and reference, a filterable entity index, and `toxonomy.db` / `toxonomy.json`
+protein family or fold, taxon and reference, a filterable entity index, and `toxonomy.db` / `toxonomy.json`
 downloads. Links are relative, so `_site/index.html` also works opened straight from disk.
 
 Facet assignments with no `ref_id` are shown as *uncited*, and a `pan-domain` facet that the
@@ -118,18 +129,18 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   whose fungal producer has no peptidoglycan). A polyketide has no toxin gene for an
   immunity gene to pair with; a gene-encoded toxin does. This falls out of a two-table join with no clade term in it.
 - **The membrane bilayer is the single most converged-on target**, tied with the tRNA
-  anticodon loop at 6 distinct folds each; the sarcin/ricin loop has 5 across 11
+  anticodon loop at 6 distinct protein families or folds each; the sarcin/ricin loop has 5 across 11
   entities and the NAD+ pool 3 across 3. Aggregated by target class the translation
-  apparatus is still far ahead — 15 folds across 24 entities, against 8 across 10 for
+  apparatus is still far ahead — 15 protein families or folds across 24 entities, against 8 across 10 for
   membrane targets — which reflects the catalog's history rather than biology, since
   the first round was translation-only.
-- One fold in the catalog spans producer domains on the evidence of its own rows:
+- One protein family or fold in the catalog spans producer domains on the evidence of its own rows:
   MACPF/CDC, covering bacterial cholesterol-dependent cytolysins and animal perforin-2.
   The RIP fold also spans Bacteria and Eukaryota, across 6 entities. The aerolysin-like
   beta-PFT's `pan-domain` facet is now supported by its own rows, and SARM1 and Thoeris
-  are supported at the fold level (a shared TIR fold across Eukaryota and Bacteria). Two
-  entities still carry a `pan-domain` facet that neither their producer rows nor their
-  fold-mates support (bacterial gasdermin, short pAgo); the site flags each one.
+  are supported at the protein-family level (a shared TIR domain across Eukaryota and Bacteria). Two
+  entities still carry a `pan-domain` facet that neither their producer rows nor the
+  entities sharing their protein family or fold support (bacterial gasdermin, short pAgo); the site flags each one.
 - **Conotoxins are not one thing.** The first seed catalog held them as a single entity. The
   review by Robinson and Norton (2014) lists 34 superfamilies and groups, 20 cysteine
   frameworks and 11 pharmacological families, and neither framework nor pharmacology tracks
@@ -163,7 +174,7 @@ yet assessable for them, and that is the binding constraint rather than entity c
 resolving the 7 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
 MIBiG and DefenseFinder/PADLOC with InterPro accessions as the join key; and a second
-thread — membrane-attacking toxins, where the pore-forming folds offer an independent
+thread — membrane-attacking toxins, where the pore-forming protein folds offer an independent
 test of whether these facets generalize beyond translation.
 
 ## License
@@ -210,9 +221,9 @@ is non-commercial or no-derivatives, so none conflicts with CC BY-SA. Each asks 
   `distribution_pattern` is left uncited on purpose because `reconcile.py` computes the
   evidence for it. Where a source contradicts a value, the row stays uncited and the
   disagreement is raised in review instead of being hidden.
-- Fold labels (`homology.fold`) are the curated join key; InterPro and Pfam accessions are
+- Protein family or fold labels (`homology.fold`) are the curated join key; InterPro and Pfam accessions are
   evidence under them, not the key, because InterPro entries sit at different levels (a
-  superfamily, a family, a domain) and one fold often spans several. An accession is
+  superfamily, a family, a domain) and one label often spans several. An accession is
   recorded only after it is confirmed on a real UniProt protein of the entity, and the
   `note` says which. A row with no accession says why. An entity with several domains
   gets one row per domain, so a shared domain is visible to a convergence query (Thoeris

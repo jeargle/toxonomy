@@ -23,7 +23,7 @@ JOIN immunity i ON i.entity_id = h.entity_id AND i.mechanism = 'immunity_protein
 WHERE h.fold IN (SELECT fold FROM homology GROUP BY fold HAVING COUNT(*) > 1)
 ORDER BY h.fold, e.name;
 
--- Q3. Clade neutrality audit: entity counts per producer domain per target.
+-- Q3. Producer-domain audit: entity counts per producer domain per target.
 SELECT c.term AS target, p.domain, COUNT(DISTINCT e.entity_id) AS n
 FROM entity e
 JOIN entity_facet ef ON ef.entity_id = e.entity_id

@@ -1,6 +1,7 @@
 # Facets
 
-Eight axes. None is producer taxonomy. Every entity may take more than one value on
+Eight axes, all describing the molecule; producer lineage is recorded separately (see
+below). Every entity may take more than one value on
 any axis, so all of them are many-to-many (`entity_facet`). Terms carry a GO, ChEBI
 or InterPro accession wherever a public term exists; `external_source = 'local'`
 marks a term minted here because no public one covers it.
@@ -28,10 +29,13 @@ protection`). They are kept because they are general categories the scheme plain
 
 ## Axes deliberately excluded
 
-**Producer taxonomy.** Recorded in full on `producer` — NCBI taxid, domain, lineage
-note — and joined wherever it is needed, but never a partition. The reason is visible
-in the seed data: partitioning the sarcin/ricin-loop attackers by producer separates
-ricin from Shiga toxin, which share a fold, and groups ricin with unrelated plant
+**Producer lineage.** Recorded in full on `producer` — NCBI taxid, domain, lineage
+note, and whether the organism makes the molecule de novo or only carries it
+(sequestered, symbiont-derived, horizontally acquired) — and compared against the species
+tree by `scripts/reconcile.py`, but never used to group entities. A toxin is treated as a
+character to be mapped onto the species tree; grouping by producer would presuppose what
+the catalog sets out to test. The cost is visible in the seed data: partitioning the sarcin/ricin-loop attackers by producer separates
+ricin from Shiga toxin, which share a protein fold, and groups ricin with unrelated plant
 lectins, which do not.
 
 **Defense versus offense.** The same molecule is defensive for the producer and
@@ -41,7 +45,7 @@ distinction was reaching for without the contradiction.
 
 ## Why homology and immunity are separate tables
 
-`homology.fold` records what the toxin *is*; the facets record what it *does*. Rows
+`homology.fold` records what the toxin *is* (its protein family or fold); the facets record what it *does*. Rows
 where these disagree are the convergence catalog. `immunity.immunity_fold` is recorded
 separately again so that the toxin fold and the immunity fold can be compared: since
 toxin and immunity genes evolve as a linked pair, similar toxin folds flanked by

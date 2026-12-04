@@ -9,7 +9,7 @@ and opened straight from disk. The page set:
     entity/<id>.html      one page per entity
     term/<term_id>.html   one page per vocabulary term
     facets.html           the eight facets and their terms
-    folds.html            folds, with the entities and producer domains under each
+    folds.html            protein families and folds, with the entities and producer domains under each
     taxa.html             producer taxa by domain, made versus carried
     references.html       every reference, with the entities that cite it
     about.html            conventions and how to read the pages
@@ -35,7 +35,31 @@ FACETS = ["chemical_nature", "molecular_target", "mode_of_action", "delivery",
           "self_protection", "antagonist_relation", "mobility_context",
           "distribution_pattern"]
 DOMAINS = ["Bacteria", "Archaea", "Eukaryota", "Virus"]
-NAV = [("index.html", "Entities"), ("facets.html", "Facets"), ("folds.html", "Folds"),
+FACET_QUESTIONS = {
+    "chemical_nature": "What kind of molecule is it?",
+    "molecular_target": "What does it attack?",
+    "mode_of_action": "How does it act?",
+    "delivery": "How does it reach the target?",
+    "self_protection": "How does the producer survive it?",
+    "antagonist_relation": "Who is it aimed at?",
+    "mobility_context": "Where is it encoded?",
+    "distribution_pattern": "How is it distributed on the species tree?",
+}
+FACETS_INTRO = """<p>A <b>facet</b> is one independent way of describing a molecule: what it is made
+of, what it attacks, how it acts, and so on. A traditional classification is a single tree, which
+forces a choice of what to split on first (producer, chemistry or target) and makes every later
+question depend on that choice. A faceted scheme makes no such choice. Each entity takes values on
+all eight facets independently, and may take several values on one facet (a toxin can have two
+targets). Facets can then be combined freely, as in &ldquo;pore-forming toxins that attack
+membranes, made in both Bacteria and Eukaryota&rdquo;, which is what the filters on the
+<a href="index.html">Entities</a> page do.</p>
+<p>Each facet uses a <b>controlled vocabulary</b>: a fixed list of terms, so that two entities
+with the same target are labelled identically. Where a public ontology has a term (Gene Ontology,
+ChEBI, InterPro), the term carries its accession; terms marked <i>local</i> were defined here
+because no public term fits. Producer lineage is not a facet: it is recorded on every producer row,
+with whether that organism makes the molecule de novo or only carries it, and the computed
+distribution compares the two.</p>"""
+NAV = [("index.html", "Entities"), ("facets.html", "Facets"), ("folds.html", "Protein families &amp; folds"),
        ("taxa.html", "Taxa"), ("references.html", "References"), ("about.html", "About")]
 CARRIED = {"horizontally_acquired", "sequestered", "symbiont_derived"}
 
@@ -226,11 +250,12 @@ def assertion_note(d, entity_id):
     if "pan-domain" not in asserted or len(made_domains(d, entity_id)) > 1:
         return ""
     if len(fold_domains(d, entity_id)) > 1:
-        return ('<p class="meta">The <code>pan-domain</code> facet is supported at the fold '
-                "level: entities sharing this fold are made in more than one domain.</p>")
+        return ('<p class="meta">The <code>pan-domain</code> facet is supported at the level of '
+                "its protein family or fold: entities sharing it are made in more than one "
+                "domain.</p>")
     return ('<p class="uncited">The <code>pan-domain</code> facet is asserted from the '
-            "literature; neither this entity's producer rows nor its fold-mates in the "
-            "catalog span more than one domain.</p>")
+            "literature; neither this entity's producer rows nor the entities sharing its "
+            "protein family or fold span more than one domain.</p>")
 
 
 def facets_section(d, entity_id, root):
@@ -257,14 +282,14 @@ def folds_section(d, entity_id, root):
     body = [[f'<a href="{root}folds.html#{slug(h["fold"])}">{esc(h["fold"])}</a>',
              fold_links(h), esc(h["note"])]
             for h in d["by_entity"]["homology"].get(entity_id, [])]
-    return table(["Fold", "Accessions", "Note"], body)
+    return table(["Protein family or fold", "Accessions", "Note"], body)
 
 
 def immunity_section(d, entity_id, root):
     body = [[esc(i["immunity_name"]), esc(i["immunity_fold"]),
              esc((i["mechanism"] or "").replace("_", " ")), ref_link(d, i["ref_id"], root)]
             for i in d["by_entity"]["immunity"].get(entity_id, [])]
-    return table(["Name", "Fold", "Mechanism", "Source"], body)
+    return table(["Name", "Protein family or fold", "Mechanism", "Source"], body)
 
 
 def counter_section(d, entity_id, root):
@@ -288,7 +313,7 @@ def entity_page(d, e):
     eid = e["entity_id"]
     aka = f'<p class="aka">Also: {esc(e["aka"])}</p>' if e["aka"] else ""
     sections = [("Facets", facets_section), ("Producers", producers_section),
-                ("Folds", folds_section), ("Self-protection", immunity_section),
+                ("Protein family or fold", folds_section), ("Self-protection", immunity_section),
                 ("Counter-adaptations", counter_section), ("References", refs_section)]
     body = [f'<h1>{esc(e["name"])}</h1>', aka,
             f'<p class="meta"><code>{esc(eid)}</code> · {esc(e["unit_type"].replace("_", " "))}</p>',
@@ -339,10 +364,14 @@ def index_page(d, counts):
         select("pattern", "Distribution", patterns)])
     stats = " · ".join(f"{n} {k}" for k, n in counts.items())
     rows_html = "".join(index_row(d, e) for e in d["entities"])
-    body = f"""<h1>A clade-neutral catalog of biological antagonists</h1>
+    body = f"""<h1>Biological antagonists: what they are, what they attack, and who really makes them</h1>
 <p class="lede">Protein toxins, specialized metabolites including antibiotics, and the defense
-systems that deploy them, organized by what a molecule is, what it attacks, and how its
-producer survives it. Producer taxonomy is metadata on every row and a partition key on none.</p>
+systems that deploy them. Each entry is classified by the molecule itself: what it is, what it
+attacks, how it acts and how its producer survives it. Each is then traced to the organisms that
+make it de novo, kept apart from those that only carry it because they sequester it from their
+diet, host a symbiont that makes it, or acquired the genes horizontally. The producer's lineage is
+recorded on every row but kept out of the classification, so that each molecule's distribution can
+be tested against the species tree instead of assumed from it.</p>
 <p class="meta">{stats}</p>
 <div class="filters">{filters}</div>
 <p class="meta"><span id="shown"></span></p>
@@ -375,8 +404,9 @@ def term_page(d, t):
 
 
 def facets_page(d):
-    body = ['<h1>Facets</h1><p>Eight facets, one controlled vocabulary each. '
-            'Terms with no entity yet are listed in grey.</p>']
+    rows = [[f'<a href="#{f}">{label(f)}</a>', esc(FACET_QUESTIONS[f])] for f in FACETS]
+    body = ['<h1>Facets</h1>', FACETS_INTRO, table(["Facet", "Question it answers"], rows),
+            '<p class="meta">Terms with no entity yet are listed in grey.</p>']
     for facet in FACETS:
         terms = sorted((t for t in d["terms"].values() if t["facet"] == facet),
                        key=lambda t: t["term"].lower())
@@ -395,8 +425,14 @@ def folds_page(d):
     for eid, hs in d["by_entity"]["homology"].items():
         for h in hs:
             by_fold[h["fold"]].append((eid, h))
-    body = ["<h1>Folds</h1><p>Each fold with the entities that carry it and the domains "
-            "their de novo producers sit in. A fold spanning domains on its own rows is "
+    body = ["<h1>Protein families and folds</h1><p>Each heading is a unit of documented common "
+            "ancestry among the catalog's proteins: a structural fold (the RIP fold), a domain "
+            "(TIR, Kunitz) or a gene family or superfamily (the conotoxin superfamilies, "
+            "secreted phospholipase A2), whichever is the most specific unit the evidence "
+            "supports. Under each are the entities that carry it and the domains their de novo "
+            "producers sit in. Molecules that are not gene-encoded proteins or peptides, such as "
+            "polyketides and alkaloids, have no entry here. A protein family or fold spanning "
+            "domains on its own rows is "
             "the evidence the catalog can offer; a facet asserting it is not.</p>"]
     for fold in sorted(by_fold, key=str.lower):
         members = sorted(by_fold[fold], key=lambda p: d["names"][p[0]].lower())
@@ -407,7 +443,7 @@ def folds_page(d):
         body.append(f'<h2 id="{slug(fold)}">{esc(fold)} <span class="n">{len(members)}</span> '
                     f'{" ".join(domain_tag(x) for x in doms)}</h2>'
                     + table(["Entity", "Accessions", "Made in"], rows_html))
-    return page("Folds", "\n".join(body), "", "folds.html")
+    return page("Protein families and folds", "\n".join(body), "", "folds.html")
 
 
 def taxon_entities(d):
@@ -492,7 +528,8 @@ def references_page(d):
 def about_page(counts):
     stats = "".join(f"<li>{n} {k}</li>" for k, n in counts.items())
     body = f"""<h1>About</h1>
-<p>toxonomy is a taxonomy of toxins that refuses producer taxonomy as its organizing axis.
+<p>toxonomy is a taxonomy of toxins, kept separate from the taxonomy of the organisms that
+make them so that the two can be compared.
 Source and issues: <a href="{REPO_URL}">{REPO_URL}</a>.</p>
 <h2>Reading the pages</h2>
 <ul>

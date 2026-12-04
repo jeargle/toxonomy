@@ -1,5 +1,6 @@
--- toxonomy: a clade-neutral catalog of biological molecules that attack other biological systems.
--- Producer taxonomy is metadata on every row and a partition key on none.
+-- toxonomy: a catalog of biological molecules that attack other biological systems,
+-- traced to their de novo producers. Producer lineage is recorded on every producer row
+-- and compared against the species tree, but is never a classification axis.
 -- SQLite dialect; portable to Postgres by swapping INTEGER PRIMARY KEY for SERIAL/IDENTITY.
 
 PRAGMA foreign_keys = ON;
