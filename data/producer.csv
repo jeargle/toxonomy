@@ -106,3 +106,6 @@ natamycin,Streptomyces lydicus,47763,Bacteria,"Actinomycetota; natamycin produce
 srna_ago_hijack,Botrytis cinerea,40559,Eukaryota,"Sclerotiniaceae, ascomycete; grey mould fungus",de_novo,weiberg2013
 srna_ago_hijack,Hyaloperonospora arabidopsidis,272952,Eukaryota,"Peronosporaceae, oomycete; downy mildew of Arabidopsis",de_novo,dunker2020
 cuscuta_mirna,Cuscuta campestris,132261,Eukaryota,"Convolvulaceae, eudicot; parasitic plant (dodder)",de_novo,shahid2018
+capsaicin,Capsicum annuum,4072,Eukaryota,"Solanaceae, eudicot; hot pepper",de_novo,kim2014
+capsaicin,Capsicum chinense,80379,Eukaryota,"Solanaceae, eudicot; pungency controlled by the Pun1 locus",de_novo,stewart2007
+capsaicin,Capsicum chacoense,107817,Eukaryota,"Solanaceae, eudicot; wild chili polymorphic for capsaicinoid production",de_novo,tewksbury2008

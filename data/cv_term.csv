@@ -72,6 +72,7 @@ mt.pbp,molecular_target,penicillin-binding protein,Transpeptidases of cell-wall 
 mt.tubulin,molecular_target,beta-tubulin,Microtubule subunit.,,local
 mt.nav,molecular_target,voltage-gated sodium channel,Nav channel pore.,,local
 mt.nka,molecular_target,Na+/K+-ATPase,Sodium-potassium pump.,,local
+mt.trpv1,molecular_target,TRPV1 channel,"Transient receptor potential vanilloid 1, the capsaicin- and heat-activated cation channel of sensory neurons.",,local
 mt.dna,molecular_target,double-stranded DNA,Genomic DNA of the target cell.,,local
 mt.rnapii,molecular_target,RNA polymerase II,Eukaryotic nuclear RNA polymerase II.,,local
 mt.nad,molecular_target,NAD+ pool,"Cellular NAD+, depleted rather than bound.",,local
@@ -81,6 +82,7 @@ ma.phospholipase,mode_of_action,phospholipase,Enzymatic hydrolysis of membrane p
 ma.dnase,mode_of_action,DNA endonuclease,Cleavage of double-stranded DNA; catalytic.,,local
 ma.nadase,mode_of_action,NAD+ glycohydrolase,Depletion of the NAD+ pool; catalytic.,GO:0061809,GO
 ma.channel_block,mode_of_action,ion channel block,Occlusion of an ion channel pore; stoichiometric.,,local
+ma.channel_open,mode_of_action,ion channel activation,Binding that opens an ion channel; stoichiometric.,,local
 ma.covalent,mode_of_action,covalent enzyme inactivation,Irreversible acylation or alkylation of the target enzyme.,,local
 ma.microtubule,mode_of_action,microtubule stabilisation,Suppression of microtubule dynamics by subunit binding.,,local
 ma.rnai,mode_of_action,RNA interference,"Small RNA loaded into the target's Argonaute, which silences complementary messenger RNAs.",GO:0035194,GO

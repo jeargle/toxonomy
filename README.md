@@ -17,16 +17,18 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-58 entities, 107 producer records over 96 taxa (54 Bacteria, 37 Eukaryota, 5 Archaea),
-41 fold assignments (30 with an InterPro accession), 28 self-protection records, 17
-counter-adaptations, 88 vocabulary terms of which 87 are in use, 453 facet assignments,
-121 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+59 entities, 110 producer records over 99 taxa (54 Bacteria, 40 Eukaryota, 5 Archaea),
+41 fold assignments (30 with an InterPro accession), 28 self-protection records, 18
+counter-adaptations, 90 vocabulary terms of which 89 are in use, 460 facet assignments,
+128 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest entities are cinnamycin/duramycin, a natural lantibiotic that binds the
 phosphatidylethanolamine head group; natamycin, a polyene macrolide that binds
 ergosterol in fungal membranes; and two RNA effectors, the first entries with a
 `nucleic acid` chemical nature or a messenger-RNA target: pathogen small RNAs that
-hijack the host's Argonaute 1, and *Cuscuta campestris* microRNAs that cleave host mRNAs.
-No earlier entity covered any of these targets or that chemical nature.
+hijack the host's Argonaute 1, and *Cuscuta campestris* microRNAs that cleave host mRNAs;
+and capsaicin, an irritant that activates the TRPV1 pain channel of mammals and so deters
+them, while birds are insensitive. No earlier entity covered any of these targets, and
+none had a nucleic acid chemical nature.
 
 ## Layout
 
@@ -123,8 +125,8 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   fold-mates support (bacterial gasdermin, short pAgo); the site flags each one.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 58 entities: 31 single-record (not assessable), 14 patchy
-  or HGT signature, 9 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
+- Distribution scores over the 59 entities: 31 single-record (not assessable), 14 patchy
+  or HGT signature, 10 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
   14 entities out of "not assessable"; producers per entity is still the binding

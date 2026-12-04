@@ -452,3 +452,10 @@ cuscuta_mirna,mt.mrna,shahid2018
 cuscuta_mirna,ma.rnai,shahid2018
 cuscuta_mirna,ar.host,shahid2018
 cuscuta_mirna,dp.restricted,
+capsaicin,cn.alkaloid,stewart2005
+capsaicin,mt.trpv1,caterina1997
+capsaicin,ma.channel_open,caterina1997
+capsaicin,dl.tissue,stewart2007
+capsaicin,ar.herbivore,stewart2007
+capsaicin,ar.parasite,tewksbury2008
+capsaicin,dp.restricted,

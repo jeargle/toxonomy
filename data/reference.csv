@@ -12,6 +12,7 @@ brikun2004,Brikun et al. 2004,The erythromycin biosynthetic gene cluster of Aero
 bullen2026,Bullen et al. 2026,Homologs of the Major Vault Protein defend bacteria against ribotoxins,2026,bioRxiv,10.64898/2026.11.20.768214,,1
 cappellano1997,Cappellano et al. 1997,Natural kirromycin resistance of elongation factor Tu from the kirrothricin producer Streptomyces cinnamoneus.,1997,Microbiology (Reading),10.1099/00221287-143-2-617,9043138,0
 carr2000,Carr et al. 2000,Inhibition of a ribosome-inactivating ribonuclease: the crystal structure of the cytotoxic domain of colicin E3 in complex with its immunity protein.,2000,Structure,10.1016/s0969-2126(00)00186-6,10986462,0
+caterina1997,Caterina et al. 1997,The capsaicin receptor: a heat-activated ion channel in the pain pathway.,1997,Nature,10.1038/39807,9349813,0
 chabalier2026,Chabalier et al. 2026,A type VI secretion ADP-ribosyltransferase Rhs toxin selectively modifies charged tRNAThr(GGU) anticodon loops to block ACC codon decoding.,2026,Nucleic Acids Res,10.1093/nar/gkag922,42803188,0
 chau2011,Chau et al. 2011,On the origins and biosynthesis of tetrodotoxin.,2011,Aquat Toxicol,10.1016/j.aquatox.2011.04.001,21543051,0
 chen2014,Chen et al. 2014,"Identification and characterization of a new erythromycin biosynthetic gene cluster in Actinopolyspora erythraea YIM90600, a novel erythronolide-producing halophilic actinomycete isolated from salt field.",2014,PLoS One,10.1371/journal.pone.0108129,25250723,0
@@ -51,6 +52,7 @@ johansson2019,Johansson et al. 2019,Staphylococcus argenteus and Staphylococcus 
 johnson1980,Johnson et al. 1980,alpha-Amanitin-resistant RNA polymerase II from carpophores of Amanita species accumulating amatoxins.,1980,Biochim Biophys Acta,10.1016/0005-2787(80)90224-5,7189412,0
 johnson2022,Johnson et al. 2022,Bacterial gasdermins reveal an ancient mechanism of cell death.,2022,"Science (New York, N.Y.)",10.1126/science.abj8432,35025633,0
 johnson2024,Johnson et al. 2024,Structure and assembly of a bacterial gasdermin pore.,2024,Nature,10.1038/s41586-024-07216-3,38509367,0
+jordt2002,Jordt & Julius 2002,"Molecular basis for species-specific sensitivity to ""hot"" chili peppers.",2002,Cell,10.1016/s0092-8674(02)00637-2,11853675,0
 jorgensen2005,Jørgensen et al. 2005,Exotoxin A-eEF2 complex structure indicates ADP ribosylation by ribosome mimicry.,2005,Nature,10.1038/nature03871,16107839,0
 ka2020,Ka et al. 2020,Structural and functional evidence of bacterial antiphage protection by Thoeris defense system via NAD^+^ degradation.,2020,Nat Commun,10.1038/s41467-020-16703-w,32499527,0
 kaletta1991,Kaletta et al. 1991,Prepeptide sequence of cinnamycin (Ro 09-0198): the first structural gene of a duramycin-type lantibiotic.,1991,Eur J Biochem,10.1111/j.1432-1033.1991.tb16138.x,2070795,0
@@ -58,6 +60,7 @@ keeble2006,Keeble et al. 2006,Calorimetric dissection of colicin DNase--immunity
 kelly2009,Kelly et al. 2009,Thiostrepton biosynthesis: prototype for a new family of bacteriocins.,2009,J Am Chem Soc,10.1021/ja807890a,19265401,0
 kharel2004,Kharel et al. 2004,A gene cluster for biosynthesis of kanamycin from Streptomyces kanamyceticus: comparison with gentamicin biosynthetic gene cluster.,2004,Arch Biochem Biophys,10.1016/j.abb.2004.06.009,15313224,0
 khosa2016,Khosa et al. 2016,Protein Defense Systems against the Lantibiotic Nisin: Function of the Immunity Protein NisI and the Resistance Protein NSR.,2016,Front Microbiol,10.3389/fmicb.2016.00504,27148193,0
+kim2014,Kim et al. 2014,Genome sequence of the hot pepper provides insights into the evolution of pungency in Capsicum species.,2014,Nat Genet,10.1038/ng.2877,24441736,0
 klaiman2014,Klaiman et al. 2014,A DNA break inducer activates the anticodon nuclease RloC and the adaptive immunity in Acinetobacter baylyi ADP1.,2014,Nucleic Acids Res,10.1093/nar/gkt851,24062157,0
 kodani2016,Kodani et al. 2016,Isolation and structure determination of a new lantibiotic cinnamycin B from Actinomadura atramentaria based on genome mining.,2016,J Ind Microbiol Biotechnol,10.1007/s10295-016-1788-9,27255974,0
 kumar2021,Kumar et al. 2021,"Halocins, natural antimicrobials of Archaea: Exotic or special or both?",2021,Biotechnol Adv,10.1016/j.biotechadv.2021.107834,34509601,0
@@ -98,8 +101,12 @@ shahid2018,Shahid et al. 2018,MicroRNAs from the parasitic plant Cuscuta campest
 sher2005,Sher et al. 2005,"Hydralysins, a new category of beta-pore-forming toxins in cnidaria.",2005,The Journal of biological chemistry,10.1074/jbc.M503242200,15824108,0
 song1996,Song et al. 1996,"Structure of staphylococcal alpha-hemolysin, a heptameric transmembrane pore.",1996,Science,10.1126/science.274.5294.1859,8943190,0
 stern2025,Stern et al. 2025,Novel Toxin Biosynthetic Gene Cluster in Harmful Algal Bloom-Causing Heteroscytonema crispum: Insights into the Origins of Paralytic Shellfish Toxins.,2025,Genome Biol Evol,10.1093/gbe/evae248,39545400,0
+stewart2005,Stewart et al. 2005,The Pun1 gene for pungency in pepper encodes a putative acyltransferase.,2005,Plant J,10.1111/j.1365-313X.2005.02410.x,15918882,0
+stewart2007,Stewart et al. 2007,Genetic control of pungency in C. chinense via the Pun1 locus.,2007,J Exp Bot,10.1093/jxb/erl243,17339653,0
 tayyrov2019,Tayyrov et al. 2019,"Heterologous Production and Functional Characterization of Ageritin, a Novel Type of Ribotoxin Highly Expressed during Fruiting of the Edible Mushroom Agrocybe aegerita.",2019,Appl Environ Microbiol,10.1128/AEM.01549-19,31444206,0
 tewelscher2008,te Welscher et al. 2008,Natamycin blocks fungal growth by binding specifically to ergosterol without permeabilizing the membrane.,2008,J Biol Chem,10.1074/jbc.M707821200,18165687,0
+tewksbury2001,Tewksbury & Nabhan 2001,Seed dispersal. Directed deterrence by capsaicin in chilies.,2001,Nature,10.1038/35086653,11473305,0
+tewksbury2008,Tewksbury et al. 2008,Evolutionary ecology of pungency in wild chilies.,2008,Proc Natl Acad Sci U S A,10.1073/pnas.0802691105,18695236,0
 titball1993,Titball 1993,Bacterial phospholipases C.,1993,Microbiol Rev,10.1128/mr.57.2.347-366.1993,8336671,0
 tso1989,Tso & Siebel 1989,Cloning and expression of the phospholipase C gene from Clostridium perfringens and Clostridium bifermentans.,1989,Infection and immunity,10.1128/iai.57.2.468-476.1989,2536356,0
 unwin2004,Unwin et al. 2004,Gene cluster in Micromonospora echinospora ATCC15835 for the biosynthesis of the gentamicin C complex.,2004,J Antibiot (Tokyo),10.7164/antibiotics.57.436,15376556,0
