@@ -1,0 +1,9 @@
+term_id,ncbi_taxid,presence,note,ref_id
+mt.srl,131567,present,The sarcin/ricin dodecamer is nearly universal in large-subunit rRNA; the bacterial equivalent of the eukaryotic ricin site is A-2600 of 23S rRNA.,correll1998
+mt.nav,33208,present,"Sodium-channel homologs are retained in most animal lineages, including Placozoa, which have no nervous system.",liebeskind2011
+mt.nav,28009,present,"A choanoflagellate homolog has a selectivity filter intermediate between calcium and sodium channels, so the family predates animals.",liebeskind2011
+mt.nka,33208,present,"The animal Na,K-ATPase alpha subunit; its P-type IIC family is older and reaches fungi, algae and protozoans, and the pre-metazoan ancestor already had two IIC proteins.",saez2009
+mt.lipid_ii,2,present,"Lipid II is the lipid-linked peptidoglycan precursor, made in the inner leaflet of the cytoplasmic membrane and flipped outward.",kumar2022
+mt.lipid_ii,2759,absent,Peptidoglycan is a bacterial cell-wall polymer; eukaryotes have no lipid II.,kumar2022
+mt.trpv1,7776,present,TRPV1 has been retained in every gnathostome examined; the TRPV family itself dates to the cnidarian-bilaterian ancestor.,morini2022
+mt.rnapii,2759,present,"One of three nuclear RNA polymerases, all apparently derived from the single enzyme of the common ancestor with Archaea.",barbaaliaga2021

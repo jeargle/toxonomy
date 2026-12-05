@@ -127,6 +127,52 @@ CREATE TABLE counter_adaptation (
     ref_id     TEXT REFERENCES reference(ref_id)
 );
 
+-- ------------------------------------------------- target provenance (two layers)
+-- Clades used by the target layers. Kept apart from `taxon`, which holds producer
+-- organisms and feeds distribution scoring: these are mostly high-rank clades and
+-- must not be counted as sampled producer taxa. `ncbi_lineage` is the ancestor path
+-- excluding the clade itself, so a common ancestor is a shared lineage prefix.
+CREATE TABLE clade (
+    ncbi_taxid      INTEGER PRIMARY KEY,
+    scientific_name TEXT NOT NULL UNIQUE,
+    rank            TEXT,
+    ncbi_lineage    TEXT
+);
+
+-- Layer 1: where the target itself exists, keyed on the vocabulary term, so one
+-- fill serves every entity that attacks that target. `absent` rows record a
+-- documented loss or exception inside an otherwise covered clade.
+CREATE TABLE target_range (
+    tr_id      INTEGER PRIMARY KEY,
+    term_id    TEXT NOT NULL REFERENCES cv_term(term_id) ON DELETE CASCADE,
+    ncbi_taxid INTEGER NOT NULL REFERENCES clade(ncbi_taxid),
+    presence   TEXT NOT NULL CHECK (presence IN ('present','absent')),
+    note       TEXT,
+    ref_id     TEXT REFERENCES reference(ref_id),
+    UNIQUE (term_id, ncbi_taxid)
+);
+
+-- Layer 2: which clades one entity actually affects through one target. A target
+-- can be present and the toxin still inactive, so this is recorded per entity and
+-- per target, never inherited from layer 1.
+--   susceptible  demonstrated or well-supported effect
+--   insensitive  target present, this entity does not act on it
+--   no_target    clade lacks the target altogether
+-- `evidence` says what kind of observation stands behind the row, from a purified
+-- target assay down to an inference from sequence.
+CREATE TABLE susceptibility (
+    sus_id     INTEGER PRIMARY KEY,
+    entity_id  TEXT NOT NULL REFERENCES entity(entity_id) ON DELETE CASCADE,
+    term_id    TEXT NOT NULL REFERENCES cv_term(term_id),
+    ncbi_taxid INTEGER NOT NULL REFERENCES clade(ncbi_taxid),
+    status     TEXT NOT NULL CHECK (status IN ('susceptible','insensitive','no_target')),
+    evidence   TEXT NOT NULL CHECK (evidence IN
+                   ('purified_target','cell_or_organism','observational','sequence_inference')),
+    note       TEXT,
+    ref_id     TEXT REFERENCES reference(ref_id),
+    UNIQUE (entity_id, term_id, ncbi_taxid)
+);
+
 CREATE TABLE entity_reference (
     entity_id TEXT NOT NULL REFERENCES entity(entity_id) ON DELETE CASCADE,
     ref_id    TEXT NOT NULL REFERENCES reference(ref_id),
@@ -140,8 +186,36 @@ CREATE INDEX idx_producer_domain  ON producer(domain);
 CREATE INDEX idx_facet_term       ON entity_facet(term_id);
 CREATE INDEX idx_homology_fold    ON homology(fold);
 CREATE INDEX idx_immunity_fold    ON immunity(immunity_fold);
+CREATE INDEX idx_target_range_term ON target_range(term_id);
+CREATE INDEX idx_suscept_entity    ON susceptibility(entity_id);
+CREATE INDEX idx_suscept_term      ON susceptibility(term_id);
 
 -- --------------------------------------------------------------------- views
+-- Insensitive clades with no counter-adaptation mechanism recorded: leads for the
+-- counter_adaptation table, not findings.
+CREATE VIEW v_insensitivity_leads AS
+SELECT s.entity_id, t.term AS target, c.scientific_name AS clade,
+       s.evidence, s.note, s.ref_id
+FROM susceptibility s
+JOIN cv_term t ON t.term_id = s.term_id
+JOIN clade c   ON c.ncbi_taxid = s.ncbi_taxid
+WHERE s.status = 'insensitive'
+  AND NOT EXISTS (SELECT 1 FROM counter_adaptation ca
+                  WHERE ca.entity_id = s.entity_id
+                    AND ca.taxon_name = c.scientific_name);
+
+-- Entities whose target is present in a clade they do not reach, next to the
+-- entities that do reach it: the convergence question asked target-side.
+CREATE VIEW v_susceptibility_gap AS
+SELECT t.term AS target, c.scientific_name AS clade,
+       GROUP_CONCAT(CASE WHEN s.status = 'susceptible'  THEN s.entity_id END, '; ') AS affected,
+       GROUP_CONCAT(CASE WHEN s.status = 'insensitive'  THEN s.entity_id END, '; ') AS unaffected
+FROM susceptibility s
+JOIN cv_term t ON t.term_id = s.term_id
+JOIN clade c   ON c.ncbi_taxid = s.ncbi_taxid
+GROUP BY s.term_id, s.ncbi_taxid
+HAVING affected IS NOT NULL AND unaffected IS NOT NULL;
+
 -- Wide view: one row per entity with its facet values pivoted into columns.
 CREATE VIEW v_entity_facets AS
 SELECT e.entity_id, e.name, e.unit_type,

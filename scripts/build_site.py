@@ -7,7 +7,8 @@ and opened straight from disk. The page set:
 
     index.html            filterable entity table
     entity/<id>.html      one page per entity
-    term/<term_id>.html   one page per vocabulary term
+    term/<term_id>.html   one page per vocabulary term; a target also gets its range
+                          and the entities recorded as reaching or missing it
     facets.html           the eight facets and their terms
     folds.html            protein families and folds, with the entities and producer domains under each
     taxa.html             producer taxa by domain, made versus carried
@@ -120,7 +121,10 @@ def load(conn):
          "taxa": {t["scientific_name"]: t for t in rows(conn, "SELECT * FROM taxon")}}
     d["by_entity"] = {name: group(rows(conn, f"SELECT * FROM {name}"))
                       for name in ["entity_facet", "producer", "homology", "immunity",
-                                   "counter_adaptation", "entity_reference"]}
+                                   "counter_adaptation", "entity_reference",
+                                   "susceptibility"]}
+    d["clades"] = {str(c["ncbi_taxid"]): c for c in rows(conn, "SELECT * FROM clade")}
+    d["target_range"] = rows(conn, "SELECT * FROM target_range")
     d["scores"] = {s["entity_id"]: s for s in reconcile.score_all()}
     d["names"] = {e["entity_id"]: e["name"] for e in d["entities"]}
     return d
@@ -308,11 +312,99 @@ def refs_section(d, entity_id, root):
     return table(["Role", "Citation", "Title", "Links"], body)
 
 
+STATUS_LABEL = {"susceptible": "susceptible", "insensitive": "insensitive",
+                "no_target": "target absent"}
+EVIDENCE_LABEL = {"purified_target": "purified target assay",
+                  "cell_or_organism": "cell or organism assay",
+                  "observational": "observational",
+                  "sequence_inference": "inferred from sequence"}
+
+
+def clade_path(d, taxid):
+    """Ancestor path of a clade, ending in the clade itself."""
+    c = d["clades"].get(str(taxid)) or d["clades"].get(taxid)
+    if not c:
+        return []
+    lineage = [p for p in (c["ncbi_lineage"] or "").split("; ") if p]
+    return lineage + [c["scientific_name"]]
+
+
+def common_ancestor(d, taxids):
+    """Deepest clade every taxid sits in: the shared prefix of their paths."""
+    paths = [clade_path(d, t) for t in taxids]
+    if not paths or not all(paths):
+        return ""
+    shared = []
+    for step in zip(*paths):
+        if len(set(step)) > 1:
+            break
+        shared.append(step[0])
+    return shared[-1] if shared else ""
+
+
+def clade_name(d, taxid):
+    c = d["clades"].get(str(taxid)) or d["clades"].get(taxid)
+    return c["scientific_name"] if c else str(taxid)
+
+
+def range_section(d, term_id, root):
+    """Layer 1 for one target term: where the target itself exists."""
+    rng = [r for r in d["target_range"] if r["term_id"] == term_id]
+    if not rng:
+        return '<p class="none">Not recorded.</p>'
+    present = [r["ncbi_taxid"] for r in rng if r["presence"] == "present"]
+    mrca = common_ancestor(d, present) if present else ""
+    body = [[esc(clade_name(d, r["ncbi_taxid"])), esc(r["presence"]),
+             esc(r["note"] or ""), ref_link(d, r["ref_id"], root)] for r in rng]
+    out = table(["Clade", "Target", "Note", "Source"], body)
+    if mrca and len(present) > 1:
+        out += (f'<p class="meta">Shared ancestor of the clades recorded as carrying it: '
+                f'<b>{esc(mrca)}</b>. That is a lower bound over the clades this catalog '
+                f'records, not a dated origin.</p>')
+    return out
+
+
+def susceptibility_section(d, entity_id, root):
+    """Layer 2 for one entity: which clades it actually affects, per target."""
+    rows_ = d["by_entity"]["susceptibility"].get(entity_id, [])
+    if not rows_:
+        return '<p class="none">None recorded.</p>'
+    body = []
+    for r in sorted(rows_, key=lambda r: (r["term_id"], clade_name(d, r["ncbi_taxid"]))):
+        term = d["terms"].get(r["term_id"])
+        target = term_link(term, root) if term else esc(r["term_id"])
+        body.append([target, esc(clade_name(d, r["ncbi_taxid"])),
+                     f'<span class="st st-{esc(r["status"])}">'
+                     f'{esc(STATUS_LABEL.get(r["status"], r["status"]))}</span>',
+                     esc(EVIDENCE_LABEL.get(r["evidence"], r["evidence"])),
+                     esc(r["note"] or ""), ref_link(d, r["ref_id"], root)])
+    return (table(["Target", "Clade", "Effect", "Evidence", "Note", "Source"], body)
+            + '<p class="meta">Recorded clades only. An absent clade means nothing has been '
+              'recorded for it, not that the entity has no effect there.</p>')
+
+
+def target_susceptibility(d, term_id, root):
+    """Layer 2 seen from the target: who each entity reaches through this target."""
+    rows_ = [r for rs in d["by_entity"]["susceptibility"].values() for r in rs
+             if r["term_id"] == term_id]
+    if not rows_:
+        return '<p class="none">None recorded.</p>'
+    body = [[entity_link(d, r["entity_id"], root), esc(clade_name(d, r["ncbi_taxid"])),
+             f'<span class="st st-{esc(r["status"])}">'
+             f'{esc(STATUS_LABEL.get(r["status"], r["status"]))}</span>',
+             esc(EVIDENCE_LABEL.get(r["evidence"], r["evidence"])),
+             ref_link(d, r["ref_id"], root)]
+            for r in sorted(rows_, key=lambda r: (d["names"].get(r["entity_id"], ""),
+                                                  clade_name(d, r["ncbi_taxid"])))]
+    return table(["Entity", "Clade", "Effect", "Evidence", "Source"], body)
+
+
 def entity_page(d, e):
     root = "../"
     eid = e["entity_id"]
     aka = f'<p class="aka">Also: {esc(e["aka"])}</p>' if e["aka"] else ""
     sections = [("Facets", facets_section), ("Producers", producers_section),
+                ("Susceptibility", susceptibility_section),
                 ("Protein family or fold", folds_section), ("Self-protection", immunity_section),
                 ("Counter-adaptations", counter_section), ("References", refs_section)]
     body = [f'<h1>{esc(e["name"])}</h1>', aka,
@@ -400,6 +492,9 @@ def term_page(d, t):
             table(["Entity", "Made in"],
                   [[entity_link(d, x, root), " ".join(domain_tag(y) for y in made_domains(d, x))]
                    for x in ents])]
+    if t["facet"] == "molecular_target":
+        body += ["<h2>Where the target exists</h2>", range_section(d, t["term_id"], root),
+                 "<h2>What is affected through it</h2>", target_susceptibility(d, t["term_id"], root)]
     return page(t["term"], "\n".join(body), root)
 
 
@@ -545,6 +640,10 @@ Bacteria and Archaea. Counts are lower bounds over the taxa the catalog samples.
 recorded producer is not assessable.</li>
 <li>The <code>distribution_pattern</code> facet is an assertion from the literature; the
 computed distribution is what the rows support. Where they disagree, the rows win.</li>
+<li><b>Susceptibility</b> is recorded in two layers. A target page says where the target
+itself exists; an entity's susceptibility table says which clades that entity actually
+reaches through it, which is usually narrower. A clade with no row is a clade nothing has
+been recorded for, not one the entity leaves alone.</li>
 </ul>
 <h2>License</h2>
 <p>The catalog (this website, <code>toxonomy.db</code> and <code>toxonomy.json</code>) is licensed
@@ -579,6 +678,8 @@ th{font-weight:600;background:#f6f8f9;position:sticky;top:0}
 .sortable th{cursor:pointer;user-select:none}.sortable th:hover{color:var(--accent)}
 .dom{display:inline-block;padding:0 .4rem;border-radius:.6rem;font-size:.8rem;margin-right:.2rem}
 .dom-bacteria{background:var(--bac)}.dom-archaea{background:var(--arc)}.dom-eukaryota{background:var(--euk)}.dom-virus{background:var(--vir)}
+.st{display:inline-block;padding:0 .4rem;border-radius:.6rem;font-size:.8rem;white-space:nowrap}
+.st-susceptible{background:#fde2e1}.st-insensitive{background:#dff0e4}.st-no_target{background:#eceff1;color:#555}
 .uncited{color:#9a6b00;font-size:.85em}
 .filters{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1rem 0 .3rem}
 .filters label{font-size:.9rem;color:var(--mute)}.filters input,.filters select{font:inherit;padding:.2rem .3rem;max-width:16rem}

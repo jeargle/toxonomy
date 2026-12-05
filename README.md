@@ -31,7 +31,8 @@ have one recorded producer each.
 72 entities, 139 producer records over 111 taxa (54 Bacteria, 52 Eukaryota, 5 Archaea),
 56 protein family or fold assignments (43 with an InterPro accession), 28 self-protection records, 21
 counter-adaptations, 104 vocabulary terms of which 103 are in use, 556 facet assignments,
-168 references. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+179 references. Target provenance has just started: 8 range rows over 6 of the 36 target
+terms, and 15 susceptibility rows over 6 entities, against 19 clades. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest entities are cinnamycin/duramycin, a natural lantibiotic that binds the
 phosphatidylethanolamine head group; natamycin, a polyene macrolide that binds
 ergosterol in fungal membranes; and two RNA effectors, the first entries with a
@@ -56,6 +57,7 @@ nucleic acid chemical nature.
     schema/schema.sql      DDL (SQLite; portable to Postgres)
     docs/facets.md         the eight facets, and the axes deliberately excluded
     docs/backbone.md       the species-tree backbone and why it is two trees
+    docs/targets.md        the two target-provenance layers: range and susceptibility
     data/*.csv             the catalog, one CSV per table — edit these, not the DB
     data/tree_*.nwk        the backbone: tree_eukaryota.nwk and tree_bacteria_archaea.nwk
     data/gtdb_release.txt  the GTDB release the lineages in taxon.csv came from
@@ -109,7 +111,7 @@ out of CI, and stop when told to.
 Browse the catalog at <https://jeargle.github.io/toxonomy/>. Every push to `main` that
 passes the checks rebuilds the database, renders it with `scripts/build_site.py` and
 publishes it to GitHub Pages. The site is static: one page per entity, vocabulary term,
-protein family or fold, taxon and reference, a filterable entity index, and `toxonomy.db` / `toxonomy.json`
+protein family or protein family or fold, taxon and reference, a filterable entity index, and `toxonomy.db` / `toxonomy.json`
 downloads. Links are relative, so `_site/index.html` also works opened straight from disk.
 
 Facet assignments with no `ref_id` are shown as *uncited*, and a `pan-domain` facet that the
@@ -221,6 +223,13 @@ is non-commercial or no-derivatives, so none conflicts with CC BY-SA. Each asks 
   `distribution_pattern` is left uncited on purpose because `reconcile.py` computes the
   evidence for it. Where a source contradicts a value, the row stays uncited and the
   disagreement is raised in review instead of being hidden.
+- Target provenance is two layers, never one (`docs/targets.md`). `target_range` records
+  where a target exists, once per vocabulary term; `susceptibility` records which clades
+  one entity actually reaches through that target, with an `evidence` value saying what
+  kind of observation stands behind the row. A toxin is not assumed to affect everything
+  that carries its target, and a missing row means nothing was recorded. Both layers use
+  `data/clade.csv`, keyed on NCBI taxid and storing the lineage path, and kept out of
+  `taxon.csv` so that producer distribution scoring is unaffected.
 - Protein family or fold labels (`homology.fold`) are the curated join key; InterPro and Pfam accessions are
   evidence under them, not the key, because InterPro entries sit at different levels (a
   superfamily, a family, a domain) and one label often spans several. An accession is

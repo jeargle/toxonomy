@@ -2,8 +2,9 @@
 
 The database build already enforces foreign keys, so this covers what SQL
 cannot: that the Newick backbones parse, that every producer is addressable on
-the tree for its domain, that the facet vocabulary has not drifted, and that fold
-labels and their accessions are consistent.
+the tree for its domain, that the facet vocabulary has not drifted, that protein
+family or fold labels and their accessions are consistent, and that the target
+range and susceptibility layers agree with each other.
 
 Exit status is 1 if any check fails, so CI stops on a bad commit.
 """
@@ -101,7 +102,8 @@ def check_references(problems):
     known = {r["ref_id"] for r in rows("reference.csv")}
     sources = {"producer.csv": "ref_id", "immunity.csv": "ref_id",
                "counter_adaptation.csv": "ref_id", "entity_reference.csv": "ref_id",
-               "entity_facet.csv": "ref_id"}
+               "entity_facet.csv": "ref_id", "target_range.csv": "ref_id",
+               "susceptibility.csv": "ref_id"}
     for fname, column in sources.items():
         if not (DATA / fname).exists():
             continue
@@ -140,6 +142,80 @@ def check_folds(problems):
         print(f"note: {len(composite)} composite fold label(s) not split by domain: {', '.join(composite)}")
 
 
+def clade_registry(problems):
+    """data/clade.csv keyed by taxid, with its lineage path including the clade."""
+    registry = {}
+    for row in rows("clade.csv"):
+        registry[row["ncbi_taxid"]] = row
+        lineage = (row["ncbi_lineage"] or "").split("; ") if row["ncbi_lineage"] else []
+        row["path"] = [p for p in lineage if p] + [row["scientific_name"]]
+    names = [r["scientific_name"] for r in registry.values()]
+    if len(set(names)) != len(names):
+        problems.append("clade: duplicate scientific_name")
+    return registry
+
+
+def check_target_layers(problems):
+    """The two target layers: range rows per target term, susceptibility per entity.
+
+    Both reference clades in data/clade.csv rather than taxon.csv, which holds
+    producer organisms and feeds distribution scoring. A susceptibility row must
+    belong to a target the entity actually carries, and must not contradict the
+    range rows for that target.
+    """
+    if not (DATA / "susceptibility.csv").exists():
+        return
+    clades = clade_registry(problems)
+    targets = {t["term_id"] for t in rows("cv_term.csv") if t["facet"] == "molecular_target"}
+    facets = {(f["entity_id"], f["term_id"]) for f in rows("entity_facet.csv")}
+    entities = {e["entity_id"] for e in rows("entity.csv")}
+    presence = {}
+    for row in rows("target_range.csv"):
+        if row["term_id"] not in targets:
+            problems.append(f"target_range: {row['term_id']!r} is not a molecular_target term")
+        if row["ncbi_taxid"] not in clades:
+            problems.append(f"target_range: taxid {row['ncbi_taxid']} has no clade row")
+        presence[(row["term_id"], row["ncbi_taxid"])] = row["presence"]
+    uncovered = set()
+    for row in rows("susceptibility.csv"):
+        key = (row["entity_id"], row["term_id"])
+        if row["entity_id"] not in entities:
+            problems.append(f"susceptibility: unknown entity {row['entity_id']!r}")
+        elif key not in facets:
+            problems.append(f"susceptibility: {row['entity_id']!r} has no "
+                            f"{row['term_id']!r} facet row to be susceptible through")
+        if row["term_id"] not in targets:
+            problems.append(f"susceptibility: {row['term_id']!r} is not a molecular_target term")
+        if row["ncbi_taxid"] not in clades:
+            problems.append(f"susceptibility: taxid {row['ncbi_taxid']} has no clade row")
+            continue
+        recorded = presence.get((row["term_id"], row["ncbi_taxid"]))
+        name = clades[row["ncbi_taxid"]]["scientific_name"]
+        if row["status"] == "no_target" and recorded == "present":
+            problems.append(f"susceptibility: {row['entity_id']} says {row['term_id']} is absent "
+                            f"from {name}, target_range says present")
+        if row["status"] in ("susceptible", "insensitive") and recorded == "absent":
+            problems.append(f"susceptibility: {row['entity_id']} acts on {row['term_id']} in "
+                            f"{name}, target_range says the target is absent there")
+        if row["term_id"] not in presence_terms(presence):
+            uncovered.add(row["term_id"])
+    if uncovered:
+        print(f"note: {len(uncovered)} target(s) with susceptibility rows but no range rows: "
+              f"{', '.join(sorted(uncovered))}")
+    leads = [r for r in rows("susceptibility.csv") if r["status"] == "insensitive"]
+    known = {(c["entity_id"], c["taxon_name"]) for c in rows("counter_adaptation.csv")}
+    open_leads = [r for r in leads
+                  if (r["entity_id"], clades.get(r["ncbi_taxid"], {}).get("scientific_name")) not in known]
+    if open_leads:
+        print(f"note: {len(open_leads)} insensitive clade(s) with no counter-adaptation "
+              "mechanism recorded")
+
+
+def presence_terms(presence):
+    """Target terms that have at least one range row."""
+    return {term for term, _ in presence}
+
+
 def main():
     problems = []
     check_not_empty(problems)
@@ -151,6 +227,7 @@ def main():
     check_taxa(problems)
     check_references(problems)
     check_folds(problems)
+    check_target_layers(problems)
     for problem in problems:
         print(f"FAIL {problem}")
     if problems:
