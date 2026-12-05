@@ -31,8 +31,8 @@ have one recorded producer each.
 76 entities, 150 producer records over 122 taxa (60 Bacteria, 57 Eukaryota, 5 Archaea),
 58 protein family or fold assignments (43 with an InterPro accession), 28 self-protection records, 22
 counter-adaptations, 106 vocabulary terms of which 105 are in use, 585 facet assignments,
-200 references. Target provenance has just started: 8 range rows over 6 of the 37 target
-terms, and 15 susceptibility rows over 6 entities, against 19 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+236 references. Target provenance covers 36 of the 37 target terms with 43 range rows,
+and 87 susceptibility rows over 58 entities and 62 of the 82 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest entities are the ionophores, which carry an ion across the bilayer instead of
 binding a protein: valinomycin, whose ester carbonyls enclose a dehydrated K+ ion and
 shield its charge from the membrane interior; the fungal cyclohexadepsipeptides

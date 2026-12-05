@@ -14,3 +14,75 @@ capsaicin,mt.trpv1,8782,insensitive,purified_target,The chicken ortholog respond
 alpha_amanitin,mt.rnapii,10116,susceptible,purified_target,"Rat liver polymerase II is inhibited, with polymerases I and III unaffected; the same holds for calf thymus and sea urchin.",lindell1970
 alpha_amanitin,mt.rnapii,41955,insensitive,purified_target,RNA polymerase II from carpophores of amatoxin-accumulating Amanita species is amanitin-resistant.,johnson1980
 alpha_amanitin,mt.rnapii,6239,susceptible,cell_or_organism,Wild-type AMA-1/RPB-1 is amanitin-sensitive; twelve substitutions in the large subunit confer resistance.,bowman2011
+rip_spiroplasma,mt.srl,63436,susceptible,cell_or_organism,"Wasp 28S rRNA shows abundant site-specific depurination in Spiroplasma-carrying flies, soon after the eggs hatch in the larva.",ballinger2017
+rip_spiroplasma,mt.srl,63433,susceptible,cell_or_organism,"Depurination of the wasp's 28S rRNA in Spiroplasma-carrying Drosophila, as for L. heterotoma.",ballinger2017
+rip_spiroplasma,mt.srl,632107,insensitive,cell_or_organism,This pupal ectoparasitic wasp escapes Spiroplasma protection and its ribosomes are not highly depurinated.,ballinger2017
+rip_spiroplasma,mt.srl,7215,insensitive,cell_or_organism,"The host fly's own ribosomes show little evidence of being targeted, which is what makes the symbiosis defensive rather than lethal.",ballinger2017
+vapc20,mt.srl,1773,susceptible,cell_or_organism,VapC20 cleaves the sarcin/ricin loop of its own organism's 23S rRNA and so inhibits growth: a toxin-antitoxin module acting on the producer.,winther2013
+srlase1,mt.srl,2,susceptible,cell_or_organism,"An antibacterial toxin that cleaves the sarcin/ricin loop of 23S rRNA, using the target cell's own EF-Tu to reach it; homologs are widespread across bacterial phyla.",hespanhol2026
+ageritin,mt.srl,2,insensitive,cell_or_organism,No effect on intact bacterial cells despite cleaving the loop in rRNA; the protein's selectivity tracks membrane interaction rather than the target.,lampitella2021
+hirsutellin,mt.srl,50557,susceptible,observational,Reported strong insecticidal activity for the ribotoxin of this entomopathogenic fungus.,li2018
+ribotoxin_fungal,mt.srl,2759,susceptible,cell_or_organism,"Ribotoxins enter cells and cleave the loop, killing them; cells with altered membrane permeability, such as virus-infected or transformed cells, are killed preferentially.",lacadena2007
+colicin_d,mt.trna_anticodon,562,susceptible,purified_target,"Cleaves the anticodon loop of E. coli tRNA-Arg in vivo and in vitro, depleting the tRNA and stopping protein synthesis.",masaki2002
+colicin_e5,mt.trna_anticodon,562,susceptible,purified_target,"Cleaves the anticodon loops of the queuine-containing tRNAs for Tyr, His, Asn and Asp in vivo and in vitro.",ogawa1999
+gamma_toxin,mt.trna_anticodon,4932,susceptible,cell_or_organism,Zymocin causes irreversible growth arrest of sensitive yeast cells by cleaving three tRNA species.,lu2005
+pat_toxin,mt.trna_anticodon,4932,susceptible,cell_or_organism,The secreted ribotoxin is taken up by S. cerevisiae and arrests growth by depleting specific tRNAs.,meineke2012pat
+prrc,mt.trna_anticodon,562,susceptible,cell_or_organism,Host tRNA-Lys is cleaved near the anticodon in T4-infected prr strains: the nuclease disables its own cell's translation to abort the infection.,amitsur1987
+t6ss_art_trna,mt.trna_anticodon,2,susceptible,cell_or_organism,An Rhs toxin delivered by the type VI secretion system into neighbouring bacterial cells.,chabalier2026
+aminoglycoside,mt.decoding,2,susceptible,purified_target,"Aminoglycosides bind the 16S rRNA A site of the small subunit, where position 1408 is an adenosine.",recht1999
+aminoglycoside,mt.decoding,2759,insensitive,purified_target,"Most aminoglycosides are inactive or only weakly active against eukaryotic ribosomes, whose equivalent position 1408 is a guanosine; the A1408G substitution in E. coli confers resistance.",recht1999
+colicin_e3,mt.decoding,562,susceptible,purified_target,"Cleaves 16S rRNA between bases 1493 and 1494 in the decoding centre, abolishing protein synthesis.",carr2000
+erythromycin,mt.ptc,2,susceptible,observational,Macrolides bind reversibly to the bacterial 50S subunit and block the nascent chain's exit tunnel.,jelic2016
+ribocin,mt.h69,6239,susceptible,cell_or_organism,Pseudomonas aeruginosa induces cleavage of C. elegans large-subunit rRNA at helix 69.,vasquezrifo2026
+thiostrepton,mt.50s,1239,susceptible,observational,"Thiostrepton is essentially active against Gram-positive bacteria, blocking elongation-factor binding to the 70S ribosome through the rRNA-L11 complex.",bailly2022
+thiostrepton,mt.50s,5820,susceptible,observational,Antimalarial activity through disruption of protein synthesis in the parasite.,bailly2022
+odilorhabdin,mt.30s,91347,susceptible,cell_or_organism,The odilorhabdin NOSO-502 was active against a 360-isolate panel of clinical Enterobacterales.,attwood2025
+diphtheria_toxin,mt.eef2,9534,susceptible,cell_or_organism,Vero cells are highly toxin-sensitive; the receptor is the precursor of heparin-binding EGF-like growth factor.,naglich1992
+diphtheria_toxin,mt.eef2,10090,insensitive,cell_or_organism,"Mouse cells are naturally resistant because they lack a functional surface receptor, not because their eEF2 differs; transfecting the receptor makes them highly sensitive.",naglich1992
+saip,mt.eef2,50557,susceptible,cell_or_organism,A diphtheria toxin-like Streptomyces exotoxin that targets insects.,xu2026
+kirromycin,mt.eftu,2,susceptible,observational,Kirromycin inhibits prokaryotic protein synthesis by immobilising EF-Tu on the elongating ribosome.,olsthoorn2007
+kirromycin,mt.eftu,53446,insensitive,purified_target,A producer of kirromycin-class antibiotics whose single EF-Tu is naturally kirromycin-resistant.,cappellano1997
+cdia_ct_trnase,mt.trna_acceptor,2,susceptible,cell_or_organism,Delivered into neighbouring bacteria by the CdiB-CdiA two-partner secretion system; a cognate immunity protein prevents self-inhibition.,gucinski2019
+rip_plant_t1,mt.srl,5693,insensitive,purified_target,"Trypanosoma cruzi ribosomes are remarkably resistant to trichosanthin; the sarcin/ricin loop sits on a separate 28S-delta RNA and the ribosomal stalk proteins differ. Some type 1 RIPs act on prokaryotic and eukaryotic ribosomes alike, so breadth varies within the group.",ayub2008
+natamycin,mt.ergosterol,4751,susceptible,purified_target,"Natamycin blocks fungal growth by binding specifically to ergosterol, with a broad spectrum across fungi and no resistance development reported.",tewelscher2008
+cinnamycin,mt.pe_headgroup,1239,susceptible,observational,Cinnamycin and the duramycins have high affinity for phosphatidylethanolamine and act on Gram-positive organisms such as Bacillus.,phoenix2015
+cinnamycin,mt.pe_headgroup,40674,insensitive,cell_or_organism,"In a viable mammalian cell, PE sits mainly in the inner leaflet of the bilayer, so the head group is present but not exposed; PE externalisation during particular biological events is what makes these cells bindable.",zhao2011
+halocin,mt.membrane,183963,susceptible,observational,"Halocins kill competing haloarchaea, giving the producer an advantage in the competition for nutrients and niches.",kumar2021
+sulfolobicin,mt.membrane,2284,susceptible,cell_or_organism,Sulfolobicins inhibit the growth of species closely related to the producer.,ellen2011
+macpf_mpeg1,mt.membrane,2,susceptible,cell_or_organism,Macrophage-expressed perforin-2 (mpeg1) has an antibacterial function in zebrafish.,benard2015
+biomphalysin,mt.membrane,6183,susceptible,purified_target,Recombinant biomphalysin with snail plasma is highly toxic to S. mansoni sporocysts and binds parasite membranes.,galinier2013
+beauvericin,mt.ion_gradient,50557,susceptible,observational,"Beauvericin shows insecticidal activity in vitro, alongside antibiotic and antifungal activity.",xu2008
+beauvericin,mt.ion_gradient,4751,susceptible,observational,Antifungal activity reported in vitro for this cyclohexadepsipeptide ionophore.,xu2008
+polyether_ionophore,mt.ion_gradient,2,susceptible,observational,Salinomycin is used as a feed additive for its antibacterial activity.,jiang2012
+polyether_ionophore,mt.ion_gradient,5800,susceptible,observational,The anticoccidial use of salinomycin in animal husbandry.,jiang2012
+plc_alpha_toxin,mt.phospholipid,40674,susceptible,observational,"Alpha-toxin is the key mediator of gas gangrene, with myonecrosis, oedema and pain in the infected host.",oda2015
+nisin,mt.membrane,1239,susceptible,observational,"Nisin's broad activity against Gram-positive bacteria, used to control Clostridium botulinum outgrowth in cheese spreads.",stevens1991
+vancomycin,mt.lipid_ii,1239,susceptible,observational,Vancomycin is effective against Gram-positive bacterial infections by blocking cell-wall biosynthesis; the Gram-negative outer membrane keeps the glycopeptide away from lipid II.,tabarzad2025
+conantokin,mt.nmda,10090,susceptible,cell_or_organism,The 'sleeper' peptide induces a sleep-like state in young mice on intracerebral injection.,haack1990
+conotoxin_a,mt.nachr,7742,susceptible,cell_or_organism,The alpha-conotoxins cause postsynaptic inhibition at the vertebrate neuromuscular junction.,gray1981
+conotoxin_i1,mt.nav,10090,susceptible,cell_or_organism,iota-RXIA causes seizures on intracranial injection and shifts Nav1.6 activation to more hyperpolarised potentials; it also fires frog motor axons.,fiedler2008
+conotoxin_i2,mt.kv,7742,susceptible,purified_target,Inhibits vertebrate voltage-sensitive potassium channels.,kauferstein2003
+conotoxin_o1,mt.nav,6447,susceptible,cell_or_organism,TxIA and TxIB from the mollusc-hunting Conus textile are strongly paralytic in molluscs.,hasson1993
+conotoxin_o1,mt.nav,6656,insensitive,cell_or_organism,The same peptides have no paralytic effect on arthropods.,hasson1993
+conotoxin_o1,mt.nav,7742,insensitive,cell_or_organism,"No paralytic effect on vertebrates, in contrast to the omega-conotoxins of fish-hunting species.",hasson1993
+conotoxin_o1,mt.cav,7742,susceptible,purified_target,The omega-conotoxins MVIIA and MVIIB are high-affinity ligands for vertebrate neuronal calcium channels.,olivera1987
+conotoxin_o1,mt.kv,7215,susceptible,purified_target,kappa-conotoxin PVIIA inhibits the Shaker potassium channel.,shon1998b
+conotoxin_s,mt.nachr,7742,susceptible,purified_target,alphaS-conotoxin GVIIIB potently and selectively blocks the alpha9alpha10 nicotinic subtype of vertebrates.,christensen2015
+conotoxin_t,mt.net,9606,susceptible,purified_target,"chi-MrIA inhibits inhibitor binding to expressed human NET, with no effect on the dopamine or serotonin transporters.",sharpe2003
+conotoxin_t,mt.net,10116,susceptible,purified_target,"The same assay on expressed rat NET, which the peptide prefers slightly over the human isoform.",sharpe2003
+conopressin,mt.avpr,9606,susceptible,purified_target,Conopressin-T is a selective antagonist at the human V1a receptor; the prey's endogenous analogue is teleost vasotocin.,dutertre2008
+mustard_oil_bomb,mt.trpa1,40674,susceptible,cell_or_organism,"Mustard oils excite sensory nerve endings through TRPA1, producing pain, inflammation and thermal and mechanical hypersensitivity.",jordt2004
+saxitoxin,mt.nav,9606,susceptible,observational,Paralytic shellfish toxins kill by blocking sodium conductance in nerve fibres.,bricelj2005
+saxitoxin,mt.nav,6604,insensitive,cell_or_organism,"Softshell clams from red-tide areas are more resistant in whole-nerve assays and accumulate toxin faster than clams from unexposed areas, a sodium-channel difference within one species.",bricelj2005
+taxine,mt.nav,10141,susceptible,purified_target,Taxine inhibits sodium currents in isolated guinea-pig ventricular myocytes under voltage clamp.,tekol1987
+taxine,mt.cav,10141,susceptible,purified_target,The same preparation shows inhibition of calcium currents.,tekol1987
+taxine,mt.nav,40674,susceptible,observational,Taxine alkaloids are implicated in animal and human yew poisonings.,wilson2001
+batrachotoxin,mt.nav,43469,insensitive,cell_or_organism,"Poison frogs bioaccumulate dietary alkaloids without self-harm; a plasma globulin binds and sequesters them, a resistance route separate from any change at the channel.",alvarezbuylla2023
+srna_ago_hijack,mt.mrna,3702,susceptible,cell_or_organism,Botrytis cinerea small RNAs silence Arabidopsis immunity genes by loading into host Argonaute 1.,weiberg2013
+srna_ago_hijack,mt.mrna,4081,susceptible,cell_or_organism,The same small RNAs silence tomato immunity genes.,weiberg2013
+cuscuta_mirna,mt.mrna,3702,susceptible,cell_or_organism,Cuscuta campestris microRNAs delivered through the haustorium target and cleave host messenger RNAs.,shahid2018
+thoeris,mt.nad,2,susceptible,cell_or_organism,"The system depletes NAD in its own cell to abort phage infection, so the affected cell is the producer's.",ofir2021
+pago_short,mt.nad,2,susceptible,cell_or_organism,Nucleic-acid-triggered NADase activity of the short prokaryotic Argonaute depletes NAD in the host cell as an abortive-infection response.,gao2024
+sarm1,mt.nad,40674,susceptible,cell_or_organism,"The SARM1 TIR NADase destroys NAD in the neuron that expresses it, driving axon degeneration.",diantonio2021
+colicin_e2,mt.dna,562,susceptible,cell_or_organism,The colicin DNase kills target E. coli cells unless neutralised by its cognate immunity protein.,keeble2006
+paclitaxel,mt.tubulin,9606,susceptible,purified_target,"Paclitaxel binds and stabilises human tubulin, but efficacy depends on the isotype: human beta3-tubulin is relatively resistant through a conserved allosteric network.",luo2026

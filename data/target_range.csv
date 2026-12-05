@@ -7,3 +7,38 @@ mt.lipid_ii,2,present,"Lipid II is the lipid-linked peptidoglycan precursor, mad
 mt.lipid_ii,2759,absent,Peptidoglycan is a bacterial cell-wall polymer; eukaryotes have no lipid II.,kumar2022
 mt.trpv1,7776,present,TRPV1 has been retained in every gnathostome examined; the TRPV family itself dates to the cnidarian-bilaterian ancestor.,morini2022
 mt.rnapii,2759,present,"One of three nuclear RNA polymerases, all apparently derived from the single enzyme of the common ancestor with Archaea.",barbaaliaga2021
+mt.trna_anticodon,131567,present,The anticodon loop is part of the universal tRNA architecture; its residues are principal identity elements for aminoacylation in all three domains.,giege2023
+mt.trna_acceptor,131567,present,"Acceptor-stem residues are the other principal tRNA identity set, equally universal.",giege2023
+mt.decoding,2,present,"The A site of 16S rRNA, with adenosine at position 1408 (E. coli numbering).",recht1999
+mt.decoding,2759,present,"The equivalent 18S rRNA site carries guanosine at position 1408, the main difference from the bacterial site.",recht1999
+mt.ptc,131567,present,The ribosomal catalytic centre is highly conserved; sparsomycin inhibits elongation in all three domains.,paranjpe2026
+mt.h69,2,present,A 19-nucleotide stem-loop of 23S rRNA whose three clustered pseudouridines are conserved across phylogeny.,jiang2014
+mt.h69,2759,present,The equivalent large-subunit helix carries conserved pseudouridines in eukaryotes.,chen2025
+mt.50s,2,present,The large subunit of the bacterial 70S ribosome.,opron2018
+mt.30s,2,present,The small subunit of the bacterial 70S ribosome.,opron2018
+mt.eef2,2759,present,Diphthamide is a conserved modification of eEF2.,schaffrath2024
+mt.eef2,2157,present,Diphthamide and its synthesis enzymes are conserved in archaea as well as eukaryotes.,schaffrath2024
+mt.eftu,2,present,"The bacterial elongation factor; the archaeal and eukaryotic orthologues are a/eEF-1A, the family having diversified before the last universal common ancestor.",fer2022
+mt.membrane,131567,present,"A phospholipid bilayer is universal, but the lipid divide separates archaeal ether-linked isoprenoid chains on one glycerophosphate enantiomer from the ester-linked fatty acyl chains of Bacteria and Eukaryota, so a pore-former tuned to one chemistry need not act on the other.",koga2014
+mt.phospholipid,131567,present,Glycerophospholipids are universal; the biosynthetic enzymes are shared between Archaea and Bacteria and act on enantiomeric backbones.,koga2014
+mt.chol_membrane,2759,present,"Sterols are an essential feature of eukaryotic membranes, but which sterol differs by lineage - cholesterol in vertebrates, ergosterol in fungi, phytosterols in land plants - so a cholesterol-dependent toxin does not reach every eukaryote. A few bacteria carry sterol-pathway homologs.",desmond2009
+mt.ergosterol,4751,present,Ergosterol is the principal sterol of fungal membranes.,liu2019
+mt.pe_headgroup,2,present,Phosphatidylethanolamine is the receptor cinnamycin and the duramycins bind in the membranes of Gram-positive competitors.,phoenix2015
+mt.pe_headgroup,2759,present,"PE-binding peptides are used for tumour imaging and detection, which relies on phosphatidylethanolamine in mammalian membranes.",phoenix2015
+mt.pbp,2,present,Penicillin-binding proteins are the transpeptidases of the last stages of peptidoglycan biosynthesis.,sauvage2008
+mt.ion_gradient,131567,present,Chemiosmotic coupling across a membrane is required for carbon and energy metabolism in all free-living chemotrophs.,lane2010
+mt.kv,131567,present,The ion conduction pore is conserved among potassium channels; the bacterial channel structure is representative of the family.,lu2001
+mt.cav,2759,present,Cav alpha subunits have roots as deep as the split between plants and opisthokonts; the auxiliary subunits are later additions in animals and bilaterians.,moran2014
+mt.nachr,33208,present,The subunit family traces back to a common ancestor that appeared in the nervous system.,tsunoyama1998
+mt.nmda,33208,present,Glutamate-gated receptor channels are documented across vertebrates and invertebrates.,tikhonov2009
+mt.ampa,33208,present,Glutamate-gated receptor channels are documented across vertebrates and invertebrates.,tikhonov2009
+mt.5ht3,33208,present,"Subunit homologs were identified in 11 phyla, from Cnidaria to Chordata.",rao2023
+mt.trpa1,33208,present,"Planarian, fly and human TRPA1 are interchangeable in noxious-heat responses, so the channel's nociceptive role is ancient.",arenas2017
+mt.sst3,7742,present,"Five somatostatin receptors in mammals, forming two families from distinct paralogons across vertebrates.",ocampodaza2012
+mt.ntsr,7742,present,Fish carry a single NTSR orthologous to the amphibian and mammalian receptors.,hwang2009
+mt.avpr,33213,present,Oxytocin- and vasopressin-type nonapeptides and their receptors occur in invertebrates as well as vertebrates.,gruber2014
+mt.dna,131567,present,"A double-stranded DNA genome is common to all cellular life, although the replication machineries of Bacteria on one side and Archaea and Eukaryota on the other are largely non-homologous.",leipe1999
+mt.mrna,131567,present,"Messenger RNA is part of the universal information-processing core, coevolved with the ribosome, tRNA and the aminoacyl-tRNA synthetases.",opron2018
+mt.nad,2,present,NAD is an essential metabolite whose depletion by TIR-domain NADases is used in bacterial immunity.,chakravarti2025
+mt.nad,2759,present,The same TIR-domain NADase chemistry depletes NAD in eukaryotic immune signalling.,chakravarti2025
+mt.tubulin,2759,present,"Beta-tubulin is eukaryotic, but it belongs to the near-universal tubulin superfamily, which includes archaeal CetZ proteins and bacterial FtsZ.",brown2026
