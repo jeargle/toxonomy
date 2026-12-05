@@ -10,6 +10,7 @@ Exit status is 1 if any check fails, so CI stops on a bad commit.
 """
 import csv
 import re
+from collections import defaultdict
 import sys
 from pathlib import Path
 
@@ -216,6 +217,53 @@ def presence_terms(presence):
     return {term for term, _ in presence}
 
 
+def check_self_protection(problems):
+    """'None required' claims the producer lacks the target: test that against the ranges.
+
+    A producer sits inside a clade when that clade appears on its NCBI lineage, so
+    the test is a prefix match on taxon.ncbi_lineage, with no tree needed. Reported
+    as a note, not a failure: a target can be present in a clade and still absent
+    from one species in it, which is exactly what a susceptibility row is for.
+    """
+    if not (DATA / "target_range.csv").exists():
+        return
+    none_term = {t["term_id"] for t in rows("cv_term.csv")
+                 if t["facet"] == "self_protection" and t["term"] == "none required"}
+    if not none_term:
+        return
+    claims = {f["entity_id"] for f in rows("entity_facet.csv") if f["term_id"] in none_term}
+    if not claims:
+        return
+    clades = clade_registry(problems)
+    present = defaultdict(set)
+    for row in rows("target_range.csv"):
+        if row["presence"] == "present" and row["ncbi_taxid"] in clades:
+            present[row["term_id"]].add(clades[row["ncbi_taxid"]]["scientific_name"])
+    targets = defaultdict(set)
+    for f in rows("entity_facet.csv"):
+        if f["entity_id"] in claims and f["term_id"] in present:
+            targets[f["entity_id"]].add(f["term_id"])
+    taxa = {t["scientific_name"]: t for t in rows("taxon.csv")}
+    exempt = {"sequestered", "symbiont_derived"}
+    flagged = []
+    for row in rows("producer.csv"):
+        if row["entity_id"] not in targets or row.get("provenance") in exempt:
+            continue
+        record = taxa.get(row["taxon_name"])
+        if not record:
+            continue
+        lineage = {p for p in (record["ncbi_lineage"] or "").split("; ") if p}
+        lineage.add(row["taxon_name"])
+        for term in sorted(targets[row["entity_id"]]):
+            inside = sorted(present[term] & lineage)
+            if inside:
+                flagged.append(f"{row['entity_id']}/{row['taxon_name']} inside {inside[0]} "
+                               f"for {term}")
+    if flagged:
+        print(f"note: {len(flagged)} 'none required' claim(s) whose producer sits inside the "
+              f"target's recorded range: {'; '.join(sorted(set(flagged)))}")
+
+
 def main():
     problems = []
     check_not_empty(problems)
@@ -228,6 +276,7 @@ def main():
     check_references(problems)
     check_folds(problems)
     check_target_layers(problems)
+    check_self_protection(problems)
     for problem in problems:
         print(f"FAIL {problem}")
     if problems:

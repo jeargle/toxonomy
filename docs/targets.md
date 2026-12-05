@@ -40,7 +40,9 @@ killing assay:
 
 Absence of a row means nothing has been recorded, never that the entity has no effect
 there. Coverage is deliberately partial: a half-filled table of cited rows is worth
-more than a complete one of guesses.
+more than a complete one of guesses. `check.py` also notes any target that has
+susceptibility rows but no range rows, which is currently only the norepinephrine
+transporter.
 
 ## Why clades live in their own table
 
@@ -59,7 +61,10 @@ test, with no tree needed. NCBI scientific names are homonymous across kingdoms 
    biology is: an outer membrane nisin cannot cross, a ribosomal protein that shields
    the sarcin/ricin loop, a substituted residue in a sodium channel.
 2. **A check on self-protection.** `self_protection = none required` claims the producer
-   lacks the target. With ranges recorded, that claim can be tested instead of trusted.
+   lacks the target. `check_self_protection` in `scripts/check.py` tests that against the
+   range rows by prefix-matching the producer's NCBI lineage, and reports a note rather
+   than failing: a target present in a clade can still be absent from, or unreachable in,
+   one species of it. Seven claims currently sit inside their target's recorded range.
 3. **Leads for `counter_adaptation`.** An `insensitive` row with no mechanism recorded is
    a lead, surfaced by the `v_insensitivity_leads` view and counted by `check.py`.
    Matching is by name, so a counter-adaptation row reading `birds` does not yet match a
