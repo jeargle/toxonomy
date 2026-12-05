@@ -38,7 +38,7 @@ plc_alpha_toxin,Clostridial alpha-toxin (PLC),gene_family,,Zinc metallophospholi
 tetrodotoxin,Tetrodotoxin,compound,TTX,"Guanidinium alkaloid Nav blocker; bacterial in origin, sequestered by animals."
 saxitoxin,Saxitoxin,bgc,STX; paralytic shellfish toxin,Alkaloid Nav blocker made by cyanobacteria and dinoflagellates.
 bufadienolide,Bufadienolide,compound,bufotoxin,Toad steroid glycoside inhibiting the Na+/K+-ATPase.
-cardenolide,Cardenolide,compound,cardiac glycoside,Plant steroid glycoside inhibiting the Na+/K+-ATPase.
+cardenolide,Cardenolide,compound,"cardiac glycoside, digitoxin, digoxin","Plant steroid glycoside inhibiting the Na+/K+-ATPase; made independently in the Apocynaceae (Asclepias) and the Plantaginaceae (Digitalis, the source of digitoxin and digoxin)."
 batrachotoxin,Batrachotoxin,compound,BTX,Steroidal alkaloid Nav agonist sequestered by poison frogs from dietary arthropods.
 paclitaxel,Paclitaxel,bgc,taxol,Diterpenoid that stabilises microtubules by binding beta-tubulin.
 alpha_amanitin,Alpha-amanitin,bgc,amatoxin,Bicyclic RiPP of Amanita that inhibits RNA polymerase II.
@@ -71,3 +71,7 @@ conkunitzin,Conkunitzins (Kunitz-type conotoxins),gene_family,,Kunitz-fold cone-
 conodipine,Conodipines (group IX phospholipases A2),gene_family,,Two-chain phospholipases A2 of cone-snail venom; conodipine-P1 to P3 are the first PLA2s characterised from injected cone-snail venom.
 contulakin,Contulakins (C-superfamily),gene_family,contulakin-G,"C-superfamily cone-snail peptides: contulakin-G is a 16-residue O-glycosylated peptide related to neurotensin that binds neurotensin receptors, while alphaC-PrXA, another member, inhibits neuromuscular nicotinic receptors."
 conopressin,Conopressins (vasopressin/oxytocin-like conotoxins),gene_family,,"Nonapeptides of the vasopressin/oxytocin family made from a precursor shared with a neurophysin-like conophysin; conopressin-T is a selective antagonist of the human V1a receptor, and the role of the family in the venom is not established."
+taxine,Taxine alkaloids,compound,"taxine A, taxine B",Diterpenoid alkaloids of yew foliage and seed; inhibit the sodium and calcium currents of cardiac myocytes.
+valinomycin,Valinomycin,bgc,K+ ionophore,"Cyclododecadepsipeptide whose ester carbonyls enclose a dehydrated K+ ion, shielding its charge from the bilayer and carrying it across the membrane; dissipates the potassium gradient."
+beauvericin,Beauvericin and enniatins,bgc,cyclohexadepsipeptide ionophores,"Cyclic trimeric depsipeptides assembled iteratively by one non-ribosomal peptide synthetase family (BbBEAS, ESYN1); cation carriers that collapse membrane ion gradients in insect and plant hosts."
+polyether_ionophore,"Polyether ionophores (monensin, nigericin, salinomycin)",bgc,carboxylic ionophores,Modular polyketides carrying a carboxylate and a chain of ether oxygens that wrap a cation; electroneutral cation/H+ antiporters that collapse ion gradients across cell and organelle membranes.

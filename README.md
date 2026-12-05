@@ -28,12 +28,21 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-72 entities, 139 producer records over 111 taxa (54 Bacteria, 52 Eukaryota, 5 Archaea),
-56 protein family or fold assignments (43 with an InterPro accession), 28 self-protection records, 21
-counter-adaptations, 104 vocabulary terms of which 103 are in use, 556 facet assignments,
-179 references. Target provenance has just started: 8 range rows over 6 of the 36 target
-terms, and 15 susceptibility rows over 6 entities, against 19 clades. 49 of the 59 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest entities are cinnamycin/duramycin, a natural lantibiotic that binds the
+76 entities, 150 producer records over 122 taxa (60 Bacteria, 57 Eukaryota, 5 Archaea),
+58 protein family or fold assignments (43 with an InterPro accession), 28 self-protection records, 22
+counter-adaptations, 106 vocabulary terms of which 105 are in use, 585 facet assignments,
+200 references. Target provenance has just started: 8 range rows over 6 of the 37 target
+terms, and 15 susceptibility rows over 6 entities, against 19 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest entities are the ionophores, which carry an ion across the bilayer instead of
+binding a protein: valinomycin, whose ester carbonyls enclose a dehydrated K+ ion and
+shield its charge from the membrane interior; the fungal cyclohexadepsipeptides
+beauvericin and the enniatins, both made by one iterative synthetase; and the
+modular-polyketide polyethers monensin, nigericin and salinomycin. They are the first
+entries whose target is a `transmembrane ion gradient` rather than a molecule, and the
+first to use the `ionophore` mode of action. With them come the taxine alkaloids of yew,
+which inhibit the sodium and calcium currents of cardiac myocytes, and two *Digitalis*
+producers for the existing cardenolide entity, which until now rested on *Asclepias*
+alone. Before them came cinnamycin/duramycin, a natural lantibiotic that binds the
 phosphatidylethanolamine head group; natamycin, a polyene macrolide that binds
 ergosterol in fungal membranes; and two RNA effectors, the first entries with a
 `nucleic acid` chemical nature or a messenger-RNA target: pathogen small RNAs that
@@ -157,12 +166,18 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 72 entities: 36 single-record (not assessable), 22 patchy
+- Distribution scores over the 76 entities: 36 single-record (not assessable), 26 patchy
   or HGT signature, 10 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
   14 entities out of "not assessable"; producers per entity is still the binding
   constraint for the rest.
+- **A computed label can contradict its own sources.** `reconcile.py` scores valinomycin
+  "patchy / HGT signature" on three *Streptomyces* producers thinly spread through a
+  well-sampled genus, while Matter et al. (2009), sequencing the `vlm1` and `vlm2` genes
+  in eight environmental strains, found the cluster's trees congruent with 16S and `trpB`
+  and no sign of horizontal transfer. The facet is left uncited, as computed labels are,
+  but the disagreement is the sampling artefact showing through rather than a finding.
 
 ## Intended direction
 
@@ -170,10 +185,10 @@ A DB-backed web service. The CSV-plus-rebuild arrangement is for the period whil
 facets are still moving; once they settle, the loader becomes a migration path and the
 tables get a web front end.
 
-Next steps, roughly in order: more producers per entity — the backbone works but 43 of
-54 entities currently have a single recorded producer, so `distribution_pattern` is not
+Next steps, roughly in order: more producers per entity — the backbone works but 37 of
+76 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
-resolving the 7 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
+resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
 MIBiG and DefenseFinder/PADLOC with InterPro accessions as the join key; and a second
 thread — membrane-attacking toxins, where the pore-forming protein folds offer an independent

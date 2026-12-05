@@ -103,3 +103,5 @@ ma.gating,mode_of_action,gating modification,"Binding that alters channel openin
 dl.injected,delivery,injected (venom apparatus),"Delivered by fang, stinger, radular tooth or nematocyst.",,local
 dl.vesicle,delivery,extracellular vesicle,Packaged in extracellular vesicles and taken up by the target cell.,,local
 sp.binding_protein,self_protection,sequestering binding protein,A carrier that binds the toxin and keeps it from the producer's own target.,,local
+mt.ion_gradient,molecular_target,transmembrane ion gradient,"The K+, Na+ or H+ gradient and membrane potential the target cell maintains across its membranes, dissipated by carrier-mediated transport rather than bound as a molecular target.",,local
+ma.ionophore,mode_of_action,ionophore (mobile ion carrier),"A lipid-soluble carrier encloses a dehydrated cation, shielding its charge from the bilayer interior, and shuttles it across the membrane; catalytic, since one carrier moves many ions.",,local

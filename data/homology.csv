@@ -55,3 +55,5 @@ conodipine,secreted phospholipase A2,IPR036444,,Superfamily-level entry shared w
 conodipine,conodipine-like phospholipase A2 (group IX),IPR038875,,Family entry present on UniProt Q9TWL9 and A0A5C2A2T2; conodipine-M shows little sequence identity to other PLA2s
 contulakin,neurotensin family,,,No InterPro entry on UniProt Q9XYR5 (contulakin-G); the C-terminal sequence resembles neurotensin
 conopressin,neurohypophysial hormone (vasopressin/oxytocin),IPR000981,PF00184,"InterPro entry present on UniProt P05486 (conopressin-conophysin of C. geographus); the peptide itself carries the conserved-site entry IPR022423 (UniProt P05487, conopressin-S)"
+valinomycin,valinomycin synthetase (Vlm1/Vlm2 NRPS),,,"Heterodimeric non-ribosomal peptide synthetase; no InterPro entry specific to the valinomycin synthetase, and the generic NRPS domain entries would not distinguish it."
+beauvericin,cyclooligomer depsipeptide synthetase (BbBEAS / ESYN1),,,One iterative NRPS family makes beauvericin and the enniatins; Liuzzi 2017 traces both products to ESYN1. No specific InterPro entry.
