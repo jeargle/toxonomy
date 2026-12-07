@@ -40,3 +40,19 @@ JOIN entity_facet f2 ON f2.entity_id = f1.entity_id
 JOIN cv_term sp ON sp.term_id = f2.term_id AND sp.facet = 'self_protection'
 GROUP BY cn.term, sp.term
 ORDER BY cn.term, n DESC;
+
+-- Q5. Where the members of a group reach one product by different routes: pathway steps
+-- at which they use different enzyme families.
+SELECT group_id, pathway_step, n_families, families
+FROM v_step_divergence
+ORDER BY group_id, pathway_step;
+
+-- Q6. Everything known about one step across a group: member, producer, gene, evidence.
+SELECT m.group_id, b.pathway_step, e.name AS entity, t.scientific_name AS producer,
+       b.gene, b.enzyme_family, b.evidence
+FROM entity_group_member m
+JOIN biosynthetic_gene b ON b.entity_id = m.entity_id
+JOIN entity e            ON e.entity_id = b.entity_id
+JOIN taxon t             ON t.ncbi_taxid = b.ncbi_taxid
+WHERE m.group_id = 'cardenolides' AND b.pathway_step = 'sterol side-chain cleavage'
+ORDER BY e.name, t.scientific_name;

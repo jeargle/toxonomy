@@ -28,21 +28,22 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-76 entities, 150 producer records over 122 taxa (60 Bacteria, 57 Eukaryota, 5 Archaea),
+79 entities, 153 producer records over 125 taxa (60 Bacteria, 60 Eukaryota, 5 Archaea),
 58 protein family or fold assignments (43 with an InterPro accession), 28 self-protection records, 22
-counter-adaptations, 106 vocabulary terms of which 105 are in use, 585 facet assignments,
-236 references. Target provenance covers 36 of the 37 target terms with 43 range rows,
-and 87 susceptibility rows over 58 entities and 62 of the 82 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest entities are the ionophores, which carry an ion across the bilayer instead of
+counter-adaptations, 106 vocabulary terms of which 105 are in use, 606 facet assignments,
+243 references, 12 biosynthetic-gene rows and 3 entity groups. Target provenance covers 36 of the 37 target terms with 43 range rows,
+and 87 susceptibility rows over 58 entities and 62 of the 85 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest change is structural. The single cardenolide entity, which lumped milkweed and
+foxglove under one name, is now four entities split by the enzyme that makes the first
+committed step, and the new *groups* hold such families together without asserting common
+descent (see `docs/groups.md`). Before that came the ionophores, which carry an ion across the bilayer instead of
 binding a protein: valinomycin, whose ester carbonyls enclose a dehydrated K+ ion and
 shield its charge from the membrane interior; the fungal cyclohexadepsipeptides
 beauvericin and the enniatins, both made by one iterative synthetase; and the
 modular-polyketide polyethers monensin, nigericin and salinomycin. They are the first
 entries whose target is a `transmembrane ion gradient` rather than a molecule, and the
-first to use the `ionophore` mode of action. With them come the taxine alkaloids of yew,
-which inhibit the sodium and calcium currents of cardiac myocytes, and two *Digitalis*
-producers for the existing cardenolide entity, which until now rested on *Asclepias*
-alone. Before them came cinnamycin/duramycin, a natural lantibiotic that binds the
+first to use the `ionophore` mode of action. With them came the taxine alkaloids of yew,
+which inhibit the sodium and calcium currents of cardiac myocytes. Before them came cinnamycin/duramycin, a natural lantibiotic that binds the
 phosphatidylethanolamine head group; natamycin, a polyene macrolide that binds
 ergosterol in fungal membranes; and two RNA effectors, the first entries with a
 `nucleic acid` chemical nature or a messenger-RNA target: pathogen small RNAs that
@@ -67,6 +68,7 @@ nucleic acid chemical nature.
     docs/facets.md         the eight facets, and the axes deliberately excluded
     docs/backbone.md       the species-tree backbone and why it is two trees
     docs/targets.md        the two target-provenance layers: range and susceptibility
+    docs/groups.md         entity groups, and biosynthetic genes as the evidence for entity boundaries
     data/*.csv             the catalog, one CSV per table — edit these, not the DB
     data/tree_*.nwk        the backbone: tree_eukaryota.nwk and tree_bacteria_archaea.nwk
     data/gtdb_release.txt  the GTDB release the lineages in taxon.csv came from
@@ -120,7 +122,7 @@ out of CI, and stop when told to.
 Browse the catalog at <https://jeargle.github.io/toxonomy/>. Every push to `main` that
 passes the checks rebuilds the database, renders it with `scripts/build_site.py` and
 publishes it to GitHub Pages. The site is static: one page per entity, vocabulary term,
-protein family or protein family or fold, taxon and reference, a filterable entity index, and `toxonomy.db` / `toxonomy.json`
+protein family or fold, group, taxon and reference, a filterable entity index, and `toxonomy.db` / `toxonomy.json`
 downloads. Links are relative, so `_site/index.html` also works opened straight from disk.
 
 Facet assignments with no `ref_id` are shown as *uncited*, and a `pan-domain` facet that the
@@ -166,8 +168,8 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 76 entities: 36 single-record (not assessable), 26 patchy
-  or HGT signature, 10 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
+- Distribution scores over the 79 entities: 38 single-record (not assessable), 25 patchy
+  or HGT signature, 12 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
   14 entities out of "not assessable"; producers per entity is still the binding
@@ -178,6 +180,19 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   in eight environmental strains, found the cluster's trees congruent with 16S and `trpB`
   and no sign of horizontal transfer. The facet is left uncited, as computed labels are,
   but the disagreement is the sampling artefact showing through rather than a finding.
+- **Cardenolides are four entities, not one.** The first catalog entry lumped milkweed and
+  foxglove, and `reconcile.py` scored it "patchy / HGT signature" (3 taxa, coverage 0.43),
+  which reads as horizontal transfer. The enzyme that makes the first committed step, cleaving a
+  sterol side chain to pregnenolone, says otherwise. Wang et al. (2026) place *Digitalis*
+  (DlCYP87A4, DpCYP87A106) and *Erysimum* (EcCYP87A126) in the widespread CYP87A subfamily and the
+  Apocynaceae (*Periploca* PsCYP87N10 to N12, *Calotropis* CpCYP87A103) in a separate clade that
+  the P450 nomenclature committee named CYP87N. Carroll et al. (2023) show DlCYP87A4 to be a
+  duplicate of a canonical CYP87A that no other Lamiales in the transcriptomes they surveyed
+  carries. The catalog now has one entity per route, joined by the group *Cardenolides*, plus
+  one for *Asclepias syriaca*, whose entry enzyme is not characterised in the sources cited.
+  None of the four scores "patchy". *Digitalis* and *Erysimum* share a subfamily but stay
+  separate, because the cited sources do not show a single recruitment; the view
+  `v_step_divergence` lists the one step where the group's members differ.
 
 ## Intended direction
 
@@ -185,8 +200,8 @@ A DB-backed web service. The CSV-plus-rebuild arrangement is for the period whil
 facets are still moving; once they settle, the loader becomes a migration path and the
 tables get a web front end.
 
-Next steps, roughly in order: more producers per entity — the backbone works but 37 of
-76 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+Next steps, roughly in order: more producers per entity — the backbone works but 39 of
+79 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
@@ -245,6 +260,14 @@ is non-commercial or no-derivatives, so none conflicts with CC BY-SA. Each asks 
   that carries its target, and a missing row means nothing was recorded. Both layers use
   `data/clade.csv`, keyed on NCBI taxid and storing the lineage path, and kept out of
   `taxon.csv` so that producer distribution scoring is unaffected.
+- Groups are lists and entities are evidence (`docs/groups.md`). A group (`entity_group`,
+  `entity_group_member`) names a chemical family or a producer group and lists real entities.
+  It has no facets, producers or required citations, so it cannot be read as a claim of descent;
+  `scripts/check.py` fails on a member that is not an entity. Biosynthetic-gene rows
+  (`biosynthetic_gene`) are the small-molecule counterpart of the protein family or fold rows and
+  are keyed on the producer, because convergence lives there. `enzyme_family` and `pathway_step` are
+  curated labels that act as join keys, and `check.py` lists any entity whose producers use
+  different enzyme families at one step, as a review list and not a failure.
 - Protein family or fold labels (`homology.fold`) are the curated join key; InterPro and Pfam accessions are
   evidence under them, not the key, because InterPro entries sit at different levels (a
   superfamily, a family, a domain) and one label often spans several. An accession is

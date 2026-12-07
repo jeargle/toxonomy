@@ -180,6 +180,46 @@ CREATE TABLE entity_reference (
     PRIMARY KEY (entity_id, ref_id, role)
 );
 
+-- ------------------------------------------------------------------- groups
+-- A group is a named, curated list of entities: a chemical family such as the
+-- cardenolides, or a producer group such as cone-snail venom peptides. It carries no
+-- facets, producers or required citations, so a loose grouping cannot be read as a
+-- claim of common descent. The entity stays the unit of evidence.
+CREATE TABLE entity_group (
+    group_id    TEXT PRIMARY KEY,
+    name        TEXT NOT NULL,
+    kind        TEXT NOT NULL CHECK (kind IN ('chemical_family','producer_group')),
+    scope       TEXT,
+    description TEXT NOT NULL,
+    basis       TEXT NOT NULL
+);
+
+CREATE TABLE entity_group_member (
+    group_id  TEXT NOT NULL REFERENCES entity_group(group_id) ON DELETE CASCADE,
+    entity_id TEXT NOT NULL REFERENCES entity(entity_id) ON DELETE CASCADE,
+    note      TEXT,
+    PRIMARY KEY (group_id, entity_id)
+);
+
+-- --------------------------------------------------------- biosynthetic genes
+-- The small-molecule counterpart of homology: which enzyme a producer uses at which
+-- pathway step. Keyed on the producer because convergence lives there: two producers of
+-- one compound can reach it through different enzyme families. enzyme_family and
+-- pathway_step are curated labels that act as join keys, as homology.fold does.
+CREATE TABLE biosynthetic_gene (
+    entity_id     TEXT NOT NULL REFERENCES entity(entity_id) ON DELETE CASCADE,
+    ncbi_taxid    INTEGER NOT NULL REFERENCES taxon(ncbi_taxid),
+    gene          TEXT NOT NULL,
+    enzyme_family TEXT NOT NULL,
+    pathway_step  TEXT NOT NULL,
+    evidence      TEXT NOT NULL CHECK (evidence IN
+                      ('heterologous_or_in_vitro','knockdown_or_knockout',
+                       'expression_correlation','sequence_inference')),
+    note          TEXT,
+    ref_id        TEXT REFERENCES reference(ref_id),
+    UNIQUE (entity_id, ncbi_taxid, gene, pathway_step)
+);
+
 CREATE INDEX idx_taxon_domain     ON taxon(domain);
 CREATE INDEX idx_producer_entity  ON producer(entity_id);
 CREATE INDEX idx_producer_domain  ON producer(domain);
@@ -189,6 +229,8 @@ CREATE INDEX idx_immunity_fold    ON immunity(immunity_fold);
 CREATE INDEX idx_target_range_term ON target_range(term_id);
 CREATE INDEX idx_suscept_entity    ON susceptibility(entity_id);
 CREATE INDEX idx_suscept_term      ON susceptibility(term_id);
+CREATE INDEX idx_group_member_entity ON entity_group_member(entity_id);
+CREATE INDEX idx_gene_entity       ON biosynthetic_gene(entity_id);
 
 -- --------------------------------------------------------------------- views
 -- Insensitive clades with no counter-adaptation mechanism recorded: leads for the
@@ -246,3 +288,21 @@ WHERE EXISTS (SELECT 1 FROM homology WHERE entity_id = a.entity_id)
   AND EXISTS (SELECT 1 FROM homology WHERE entity_id = b.entity_id)
   AND NOT EXISTS (SELECT 1 FROM homology ha JOIN homology hb ON hb.fold = ha.fold
                   WHERE ha.entity_id = a.entity_id AND hb.entity_id = b.entity_id);
+
+-- Enzyme family used at each pathway step, member by member, inside each group.
+CREATE VIEW v_group_steps AS
+SELECT m.group_id, b.pathway_step, b.entity_id, b.enzyme_family,
+       GROUP_CONCAT(DISTINCT t.scientific_name) AS producers
+FROM entity_group_member m
+JOIN biosynthetic_gene b ON b.entity_id = m.entity_id
+JOIN taxon t             ON t.ncbi_taxid = b.ncbi_taxid
+GROUP BY m.group_id, b.pathway_step, b.entity_id, b.enzyme_family;
+
+-- Steps at which the members of a group use different enzyme families: where the
+-- group's members reach one product by different routes.
+CREATE VIEW v_step_divergence AS
+SELECT group_id, pathway_step, COUNT(DISTINCT enzyme_family) AS n_families,
+       GROUP_CONCAT(DISTINCT enzyme_family) AS families
+FROM v_group_steps
+GROUP BY group_id, pathway_step
+HAVING COUNT(DISTINCT enzyme_family) > 1;

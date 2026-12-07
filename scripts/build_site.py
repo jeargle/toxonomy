@@ -61,7 +61,7 @@ because no public term fits. Producer lineage is not a facet: it is recorded on 
 with whether that organism makes the molecule de novo or only carries it, and the computed
 distribution compares the two.</p>"""
 NAV = [("index.html", "Entities"), ("facets.html", "Facets"), ("folds.html", "Protein families &amp; folds"),
-       ("taxa.html", "Taxa"), ("references.html", "References"), ("about.html", "About")]
+       ("groups.html", "Groups"), ("taxa.html", "Taxa"), ("references.html", "References"), ("about.html", "About")]
 CARRIED = {"horizontally_acquired", "sequestered", "symbiont_derived"}
 
 
@@ -122,12 +122,25 @@ def load(conn):
     d["by_entity"] = {name: group(rows(conn, f"SELECT * FROM {name}"))
                       for name in ["entity_facet", "producer", "homology", "immunity",
                                    "counter_adaptation", "entity_reference",
-                                   "susceptibility"]}
+                                   "susceptibility", "biosynthetic_gene"]}
     d["clades"] = {str(c["ncbi_taxid"]): c for c in rows(conn, "SELECT * FROM clade")}
     d["target_range"] = rows(conn, "SELECT * FROM target_range")
     d["scores"] = {s["entity_id"]: s for s in reconcile.score_all()}
     d["names"] = {e["entity_id"]: e["name"] for e in d["entities"]}
+    load_groups(conn, d)
     return d
+
+
+def load_groups(conn, d):
+    """Group lists, each entity's groups, per-step enzyme families, and taxid names."""
+    d["groups"] = rows(conn, "SELECT * FROM entity_group ORDER BY name COLLATE NOCASE")
+    by_id = {g["group_id"]: g for g in d["groups"]}
+    d["members"], d["entity_groups"] = defaultdict(list), defaultdict(list)
+    for m in rows(conn, "SELECT * FROM entity_group_member"):
+        d["members"][m["group_id"]].append(m)
+        d["entity_groups"][m["entity_id"]].append(by_id[m["group_id"]])
+    d["group_steps"] = rows(conn, "SELECT * FROM v_group_steps ORDER BY pathway_step, entity_id")
+    d["taxid_name"] = {t["ncbi_taxid"]: t["scientific_name"] for t in d["taxa"].values()}
 
 
 def group(records):
@@ -405,10 +418,12 @@ def entity_page(d, e):
     aka = f'<p class="aka">Also: {esc(e["aka"])}</p>' if e["aka"] else ""
     sections = [("Facets", facets_section), ("Producers", producers_section),
                 ("Susceptibility", susceptibility_section),
-                ("Protein family or fold", folds_section), ("Self-protection", immunity_section),
+                ("Protein family or fold", folds_section),
+                ("Biosynthetic genes", genes_section), ("Self-protection", immunity_section),
                 ("Counter-adaptations", counter_section), ("References", refs_section)]
     body = [f'<h1>{esc(e["name"])}</h1>', aka,
             f'<p class="meta"><code>{esc(eid)}</code> · {esc(e["unit_type"].replace("_", " "))}</p>',
+            groups_line(d, eid, root),
             f'<p>{esc(e["description"])}</p>',
             "<h2>Distribution, computed from producer rows</h2>",
             score_html(d["scores"].get(eid)), assertion_note(d, eid)]
@@ -416,6 +431,91 @@ def entity_page(d, e):
         body += [f"<h2>{title}</h2>", fn(d, eid, root)]
     return page(e["name"], "\n".join(body), root)
 
+
+
+GENE_EVIDENCE = {"heterologous_or_in_vitro": "heterologous or in vitro assay",
+                 "knockdown_or_knockout": "knockdown or knockout in the producer",
+                 "expression_correlation": "expression correlation",
+                 "sequence_inference": "sequence inference"}
+
+
+def genes_section(d, entity_id, root):
+    body = [[esc(g["gene"]), f'<i>{esc(d["taxid_name"].get(g["ncbi_taxid"], g["ncbi_taxid"]))}</i>',
+             esc(g["pathway_step"]), esc(g["enzyme_family"]),
+             esc(GENE_EVIDENCE.get(g["evidence"], g["evidence"])), esc(g["note"]),
+             ref_link(d, g["ref_id"], root)]
+            for g in d["by_entity"]["biosynthetic_gene"].get(entity_id, [])]
+    return table(["Gene", "Producer", "Pathway step", "Enzyme family", "Evidence", "Note", "Source"], body)
+
+
+def groups_line(d, entity_id, root):
+    """The groups an entity belongs to, as links; '' when it is in none."""
+    links = [f'<a href="{root}groups.html#{esc(g["group_id"])}">{esc(g["name"])}</a>'
+             for g in d["entity_groups"].get(entity_id, [])]
+    return f'<p class="meta">In group: {", ".join(links)}</p>' if links else ""
+
+
+# ------------------------------------------------------------------ groups
+KIND_LABEL = {"chemical_family": "chemical family", "producer_group": "producer group"}
+
+
+def group_members_table(d, gid):
+    body = []
+    for m in d["members"][gid]:
+        eid = m["entity_id"]
+        score = d["scores"].get(eid)
+        body.append([entity_link(d, eid, ""),
+                     " ".join(domain_tag(x) for x in made_domains(d, eid)),
+                     esc(score["pattern"]) if score else "not scored", esc(m["note"])])
+    body.sort(key=lambda r: r[0].lower())
+    return table(["Entity", "Made in", "Distribution (computed)", "Note"], body)
+
+
+def divergent_steps(d, gid):
+    """{step: {enzyme_family: [entity_id]}} for steps where members use more than one family."""
+    by_step = defaultdict(lambda: defaultdict(list))
+    for r in d["group_steps"]:
+        if r["group_id"] == gid:
+            by_step[r["pathway_step"]][r["enzyme_family"]].append(r["entity_id"])
+    return {step: fams for step, fams in by_step.items() if len(fams) > 1}
+
+
+def group_steps_block(d, gid):
+    """Enzyme family per pathway step and member, plus a sentence for each divergent step."""
+    steps = [r for r in d["group_steps"] if r["group_id"] == gid]
+    if not steps:
+        return ""
+    body = [[esc(r["pathway_step"]), entity_link(d, r["entity_id"], ""), esc(r["enzyme_family"]),
+             f'<i>{esc(r["producers"].replace(",", ", "))}</i>'] for r in steps]
+    notes = []
+    for step, fams in sorted(divergent_steps(d, gid).items()):
+        parts = [f'{esc(f)} ({", ".join(esc(d["names"][e]) for e in ents)})'
+                 for f, ents in sorted(fams.items())]
+        notes.append(f"<li>At <b>{esc(step)}</b> the members use different enzyme families: "
+                     + "; ".join(parts) + ".</li>")
+    flag = f'<ul class="note">{"".join(notes)}</ul>' if notes else ""
+    return ("<h3>Enzymes by pathway step</h3>"
+            + table(["Pathway step", "Entity", "Enzyme family", "Producers"], body) + flag)
+
+
+GROUPS_INTRO = """<p>A <b>group</b> is a named list of entities: a chemical family such as the
+cardenolides, or a producer group such as cone-snail venom peptides. The <em>entity</em> stays the unit
+of evidence, with one origin, its producers and its susceptibility rows. A group carries no facets
+and no producers of its own, and its basis is stated in a line, so a loose grouping cannot be read as a
+claim of common descent. Where members have biosynthetic-gene rows, the table under the group shows the
+enzyme family each uses at each step, and says where they differ.</p>"""
+
+
+def groups_page(d):
+    body = ["<h1>Groups</h1>", GROUPS_INTRO]
+    for g in d["groups"]:
+        gid = g["group_id"]
+        scope = f' <span class="n">{esc(g["scope"])}</span>' if g["scope"] else ""
+        body += [f'<h2 id="{esc(gid)}">{esc(g["name"])} <span class="n">{len(d["members"][gid])}</span>'
+                 f' <span class="n">{KIND_LABEL.get(g["kind"], g["kind"])}</span>{scope}</h2>',
+                 f'<p>{esc(g["description"])}</p>', f'<p class="meta">Basis: {esc(g["basis"])}</p>',
+                 group_members_table(d, gid), group_steps_block(d, gid)]
+    return page("Groups", "\n".join(body), "", "groups.html")
 
 # ------------------------------------------------------------------ index
 def index_row(d, e):
@@ -745,6 +845,7 @@ def build(db_path, out_dir):
     write(out_dir, "index.html", index_page(d, counts))
     write(out_dir, "facets.html", facets_page(d))
     write(out_dir, "folds.html", folds_page(d))
+    write(out_dir, "groups.html", groups_page(d))
     write(out_dir, "taxa.html", taxa_page(d))
     write(out_dir, "references.html", references_page(d))
     write(out_dir, "about.html", about_page(counts))

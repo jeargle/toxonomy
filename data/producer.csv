@@ -49,7 +49,6 @@ tetrodotoxin,Takifugu rubripes,31033,Eukaryota,Actinopteri; dietary accumulation
 saxitoxin,Alexandrium,2924,Eukaryota,Dinophyceae,de_novo,orr2013
 saxitoxin,Heteroscytonema crispum,439476,Bacteria,Cyanobacteriota,de_novo,stern2025
 bufadienolide,Rhinella marina,8386,Eukaryota,Amphibia; parotoid gland,de_novo,asrorov2023
-cardenolide,Asclepias syriaca,48545,Eukaryota,Apocynaceae,de_novo,dobler2012
 batrachotoxin,Dendrobatidae,43469,Eukaryota,Amphibia; dietary arthropod source,sequestered,alvarezbuylla2023
 paclitaxel,Taxus mairei,120273,Eukaryota,Taxaceae; the oxetanase TOT1 of the baccatin III pathway was characterised in T. mairei,de_novo,jiang2024
 alpha_amanitin,Amanita phalloides,67723,Eukaryota,Agaricomycetes,de_novo,johnson1980
@@ -138,8 +137,6 @@ contulakin,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,craig19
 conopressin,Conus geographus,6491,Eukaryota,"Conidae, Gastropoda",de_novo,cruz1987
 conopressin,Conus striatus,6493,Eukaryota,"Conidae, Gastropoda",de_novo,cruz1987
 conopressin,Conus tulipa,6495,Eukaryota,"Conidae, Gastropoda",de_novo,dutertre2008
-cardenolide,Digitalis purpurea,4164,Eukaryota,Plantaginaceae,de_novo,perezbermudez2010
-cardenolide,Digitalis lanata,49450,Eukaryota,Plantaginaceae,de_novo,leykauf2023
 taxine,Taxus baccata,25629,Eukaryota,Taxaceae,de_novo,tekol1987
 valinomycin,Streptomyces tsusimaensis,285482,Bacteria,Streptomycetaceae; vlm cluster cloned from ATCC 15141,de_novo,cheng2006
 valinomycin,Streptomyces levoris,67317,Bacteria,Streptomycetaceae; vlm loci defined by complementation in strain A-9,de_novo,perkins1990
@@ -149,3 +146,9 @@ beauvericin,Fusarium avenaceum,40199,Eukaryota,Nectriaceae; ESYN1 disruption and
 polyether_ionophore,Streptomyces virginiae,1961,Bacteria,"Streptomycetaceae; monensin; published as Streptomyces cinnamonensis, which NCBI lists as a synonym of S. virginiae",de_novo,leadlay2001
 polyether_ionophore,Streptomyces albus,1888,Bacteria,"Streptomycetaceae; salinomycin, strain XM211",de_novo,jiang2012
 polyether_ionophore,Streptomyces malaysiensis,92644,Bacteria,"Streptomycetaceae; nigericin, strain F913",de_novo,wei2022
+cardenolide_digitalis,Digitalis purpurea,4164,Eukaryota,Plantaginaceae,de_novo,perezbermudez2010
+cardenolide_digitalis,Digitalis lanata,49450,Eukaryota,Plantaginaceae,de_novo,leykauf2023
+cardenolide_erysimum,Erysimum cheiranthoides,330168,Eukaryota,Brassicaceae,de_novo,lei1996
+cardenolide_apocynaceae,Periploca sepium,190712,Eukaryota,Apocynaceae; Periplocoideae,de_novo,wang2026
+cardenolide_apocynaceae,Calotropis procera,141467,Eukaryota,Apocynaceae; Asclepiadoideae,de_novo,kunert2023
+cardenolide_unresolved,Asclepias syriaca,48545,Eukaryota,Apocynaceae; Asclepiadoideae,de_novo,agrawal2022

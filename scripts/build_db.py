@@ -5,7 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ["reference", "entity", "cv_term", "entity_facet", "taxon", "producer",
           "homology", "immunity", "counter_adaptation", "entity_reference",
-          "clade", "target_range", "susceptibility"]
+          "clade", "target_range", "susceptibility",
+          "entity_group", "entity_group_member", "biosynthetic_gene"]
 
 
 def load_table(conn, name):

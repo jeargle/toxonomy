@@ -4,8 +4,8 @@ rip_plant_t2,mt.srl,562,insensitive,purified_target,"No cleavage of 23S rRNA in 
 tetrodotoxin,mt.nav,31032,insensitive,purified_target,Non-aromatic substitutions in the outer vestibule of Nav1.4a (Asn in fugu) confer resistance in electrophysiological assays.,venkatesh2005
 tetrodotoxin,mt.nav,7955,susceptible,purified_target,Zebrafish Nav1.4 channels are TTX-sensitive and served as the comparison for the resistant pufferfish channels.,venkatesh2005
 tetrodotoxin,mt.nav,35019,insensitive,sequence_inference,Convergent substitutions in the sodium-channel pore of TTX-resistant garter snakes.,feldman2012
-cardenolide,mt.nka,13037,insensitive,sequence_inference,"The N122H replacement of the Na,K-ATPase alpha subunit, shared with five other cardenolide-feeding insects across four orders.",dobler2012
-cardenolide,mt.nka,7227,susceptible,purified_target,"Wild-type Drosophila Na,K-ATPase constructs are ouabain-sensitive in cell assays; engineered Q111 and N122 substitutions raise resistance more than 12-fold.",dobler2012
+cardenolide_unresolved,mt.nka,13037,insensitive,sequence_inference,"The N122H replacement of the Na,K-ATPase alpha subunit, shared with five other cardenolide-feeding insects across four orders.",dobler2012
+cardenolide_unresolved,mt.nka,7227,susceptible,purified_target,"Wild-type Drosophila Na,K-ATPase constructs are ouabain-sensitive in cell assays; engineered Q111 and N122 substitutions raise resistance more than 12-fold. The test compound was ouabain, which no recorded producer is shown to make; the row describes the Na,K-ATPase response to cardenolides generally.",dobler2012
 nisin,mt.lipid_ii,1239,susceptible,observational,Nisin has a broad spectrum against Gram-positive bacteria and is used to control Clostridium botulinum outgrowth in cheese spreads.,stevens1991
 nisin,mt.lipid_ii,1224,insensitive,cell_or_organism,Salmonella and other Gram-negative species are killed only when the outer membrane is destabilised with EDTA; nisin alone does not reach lipid II.,stevens1991
 nisin,mt.lipid_ii,2759,no_target,sequence_inference,"No peptidoglycan, so no lipid II.",kumar2022

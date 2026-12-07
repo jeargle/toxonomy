@@ -58,7 +58,6 @@ aminoglycoside,viducic2025,primary
 batrachotoxin,alvarezbuylla2023,primary
 biomphalysin,galinier2013,primary
 bufadienolide,asrorov2023,primary
-cardenolide,dobler2012,primary
 cdc_cytolysin,anderluh2014,primary
 cdc_cytolysin,gilbert2014,primary
 colicin_e2,keeble2006,primary
@@ -147,9 +146,6 @@ contulakin,craig1999,primary
 conopressin,robinson2014,review
 conopressin,cruz1987,primary
 conopressin,dutertre2008,mechanism
-cardenolide,perezbermudez2010,primary
-cardenolide,han2024,primary
-cardenolide,leykauf2023,primary
 taxine,wilson2001,review
 taxine,tekol1987,mechanism
 taxine,tekol1999,mechanism
@@ -168,3 +164,17 @@ polyether_ionophore,jiang2012,primary
 polyether_ionophore,wei2022,primary
 polyether_ionophore,nakazato1991,mechanism
 beauvericin,eranthodi2020,primary
+cardenolide_digitalis,perezbermudez2010,primary
+cardenolide_digitalis,han2024,primary
+cardenolide_digitalis,leykauf2023,primary
+cardenolide_digitalis,carroll2023,primary
+cardenolide_digitalis,kunert2023,primary
+cardenolide_digitalis,gavidia2007,evolution
+cardenolide_erysimum,lei1996,primary
+cardenolide_erysimum,kunert2023,primary
+cardenolide_erysimum,patrick2025,primary
+cardenolide_apocynaceae,wang2026,primary
+cardenolide_apocynaceae,wang2026,evolution
+cardenolide_apocynaceae,kunert2023,primary
+cardenolide_unresolved,agrawal2022,primary
+cardenolide_unresolved,dobler2012,primary

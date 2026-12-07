@@ -4,7 +4,8 @@ The database build already enforces foreign keys, so this covers what SQL
 cannot: that the Newick backbones parse, that every producer is addressable on
 the tree for its domain, that the facet vocabulary has not drifted, that protein
 family or fold labels and their accessions are consistent, and that the target
-range and susceptibility layers agree with each other.
+range and susceptibility layers agree with each other, and that group lists and
+biosynthetic-gene rows point at real entities and producers.
 
 Exit status is 1 if any check fails, so CI stops on a bad commit.
 """
@@ -104,7 +105,7 @@ def check_references(problems):
     sources = {"producer.csv": "ref_id", "immunity.csv": "ref_id",
                "counter_adaptation.csv": "ref_id", "entity_reference.csv": "ref_id",
                "entity_facet.csv": "ref_id", "target_range.csv": "ref_id",
-               "susceptibility.csv": "ref_id"}
+               "susceptibility.csv": "ref_id", "biosynthetic_gene.csv": "ref_id"}
     for fname, column in sources.items():
         if not (DATA / fname).exists():
             continue
@@ -264,6 +265,57 @@ def check_self_protection(problems):
               f"target's recorded range: {'; '.join(sorted(set(flagged)))}")
 
 
+def check_groups(problems):
+    """Groups are lists of real entities: every member exists, none repeats, none is empty.
+
+    A group is deliberately loose (no facets, no required citations), so the one thing it
+    must get right is its list. A group with a single member is a note, not a failure.
+    """
+    if not (DATA / "entity_group.csv").exists():
+        return
+    entities = {r["entity_id"] for r in rows("entity.csv")}
+    groups = {r["group_id"] for r in rows("entity_group.csv")}
+    seen, size = set(), defaultdict(int)
+    for row in rows("entity_group_member.csv"):
+        key = (row["group_id"], row["entity_id"])
+        if row["group_id"] not in groups:
+            problems.append(f"entity_group_member: unknown group {row['group_id']!r}")
+        if row["entity_id"] not in entities:
+            problems.append(f"entity_group_member: {key[0]} lists unknown entity {key[1]!r}")
+        if key in seen:
+            problems.append(f"entity_group_member: duplicate row {key}")
+        seen.add(key)
+        size[row["group_id"]] += 1
+    for gid in sorted(groups):
+        if size[gid] == 0:
+            problems.append(f"entity_group: {gid} has no members")
+        elif size[gid] == 1:
+            print(f"note: group {gid} has a single member")
+
+
+def check_genes(problems):
+    """Each gene row belongs to a recorded producer; report steps that split an entity.
+
+    A biosynthetic gene is evidence about one producer, so its (entity, taxon) pair must
+    exist in producer.csv. If two producers of one entity use different enzyme families at
+    the same pathway step, the entity may be two origins under one name; that is listed
+    for review, not failed, because the boundary is a judgement.
+    """
+    if not (DATA / "biosynthetic_gene.csv").exists():
+        return
+    producers = {(r["entity_id"], r["ncbi_taxid"]) for r in rows("producer.csv")}
+    families = defaultdict(set)
+    for row in rows("biosynthetic_gene.csv"):
+        if (row["entity_id"], row["ncbi_taxid"]) not in producers:
+            problems.append(f"biosynthetic_gene: {row['gene']} ({row['entity_id']}, taxid "
+                            f"{row['ncbi_taxid']}) is not a producer of that entity")
+        families[(row["entity_id"], row["pathway_step"])].add(row["enzyme_family"])
+    split = sorted(f"{e} at '{step}'" for (e, step), fams in families.items() if len(fams) > 1)
+    if split:
+        print(f"note: {len(split)} step(s) use more than one enzyme family inside one entity: "
+              + "; ".join(split))
+
+
 def main():
     problems = []
     check_not_empty(problems)
@@ -277,6 +329,8 @@ def main():
     check_folds(problems)
     check_target_layers(problems)
     check_self_protection(problems)
+    check_groups(problems)
+    check_genes(problems)
     for problem in problems:
         print(f"FAIL {problem}")
     if problems:
