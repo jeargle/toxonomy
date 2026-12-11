@@ -128,6 +128,23 @@ downloads. Links are relative, so `_site/index.html` also works opened straight 
 Facet assignments with no `ref_id` are shown as *uncited*, and a `pan-domain` facet that the
 producer rows do not support is flagged on the entity page.
 
+### Running it locally
+
+A full local build and serve, from a clean checkout:
+
+    uv sync
+    uv run python scripts/build_db.py toxonomy.db
+    uv run python scripts/build_site.py
+    python3 -m http.server -d _site 8000   # then open http://localhost:8000
+
+The server is stdlib, so it needs nothing from the project environment. Opening
+`_site/index.html` from disk works too; the server mainly matters for serving directory
+URLs the way GitHub Pages does.
+
+Neither build step is incremental. After editing anything under `data/`, rerun
+`build_db.py` and `build_site.py` before reloading the page. `toxonomy.db` and `_site/`
+are both gitignored.
+
 ## What the seed data already shows
 
 Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
