@@ -61,7 +61,7 @@ thoeris,Bacillus,1386,Bacteria,Bacillota,de_novo,ofir2021
 sarm1,Homo sapiens,9606,Eukaryota,Mammalia,de_novo,diantonio2021
 halocin,Haloferax mediterranei,2252,Archaea,Halobacteria,de_novo,kumar2021
 sulfolobicin,Sulfolobus acidocaldarius,2285,Archaea,Thermoproteota,de_novo,ellen2011
-aminoglycoside,Streptoalloteichus tenebrarius,1933,Bacteria,Actinomycetota; KamB producer,de_novo,viducic2025
+aminoglycoside,Streptoalloteichus tenebrarius,1933,Bacteria,Actinomycetota; tobramycin and apramycin; published as Streptomyces tenebrarius ATCC 17920; carries the KamB self-resistance methyltransferase,de_novo,kharel2004b
 thiostrepton,Streptomyces laurentii,39478,Bacteria,Actinomycetota,de_novo,kelly2009
 erythromycin,Aeromicrobium erythreum,2041,Bacteria,Actinomycetota; Propionibacteriales,de_novo,brikun2004
 erythromycin,Actinopolyspora erythraea,414996,Bacteria,Actinomycetota; Actinopolysporales; halophile,de_novo,chen2014
@@ -143,7 +143,7 @@ valinomycin,Streptomyces levoris,67317,Bacteria,Streptomycetaceae; vlm loci defi
 valinomycin,Streptomyces lavendulae,1914,Bacteria,Streptomycetaceae; strain ACR-DA1,de_novo,sharma2017
 beauvericin,Beauveria bassiana,176275,Eukaryota,"Cordycipitaceae; entomopathogen, bbBeas",de_novo,xu2008
 beauvericin,Fusarium avenaceum,40199,Eukaryota,Nectriaceae; ESYN1 disruption and overexpression mutants,de_novo,eranthodi2020
-polyether_ionophore,Streptomyces virginiae,1961,Bacteria,"Streptomycetaceae; monensin; published as Streptomyces cinnamonensis, which NCBI lists as a synonym of S. virginiae",de_novo,leadlay2001
+polyether_ionophore,Streptomyces virginiae,1961,Bacteria,"Streptomycetaceae; monensin; published as Streptomyces cinnamonensis, which NCBI lists as a synonym of S. virginiae",de_novo,oliynyk2003
 polyether_ionophore,Streptomyces albus,1888,Bacteria,"Streptomycetaceae; salinomycin, strain XM211",de_novo,jiang2012
 polyether_ionophore,Streptomyces malaysiensis,92644,Bacteria,"Streptomycetaceae; nigericin, strain F913",de_novo,wei2022
 cardenolide_digitalis,Digitalis purpurea,4164,Eukaryota,Plantaginaceae,de_novo,perezbermudez2010
