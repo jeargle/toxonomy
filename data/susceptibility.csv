@@ -47,7 +47,8 @@ rip_plant_t1,mt.srl,5693,insensitive,purified_target,"Trypanosoma cruzi ribosome
 natamycin,mt.ergosterol,4751,susceptible,purified_target,"Natamycin blocks fungal growth by binding specifically to ergosterol, with a broad spectrum across fungi and no resistance development reported.",tewelscher2008
 cinnamycin,mt.pe_headgroup,1239,susceptible,observational,Cinnamycin and the duramycins have high affinity for phosphatidylethanolamine and act on Gram-positive organisms such as Bacillus.,phoenix2015
 cinnamycin,mt.pe_headgroup,40674,insensitive,cell_or_organism,"In a viable mammalian cell, PE sits mainly in the inner leaflet of the bilayer, so the head group is present but not exposed; PE externalisation during particular biological events is what makes these cells bindable.",zhao2011
-halocin,mt.membrane,183963,susceptible,observational,"Halocins kill competing haloarchaea, giving the producer an advantage in the competition for nutrients and niches.",kumar2021
+halocin_c8,mt.membrane,183963,susceptible,observational,"Halocins kill competing haloarchaea, giving the producer an advantage in the competition for nutrients and niches.",kumar2021
+halocin_h4,mt.membrane,183963,susceptible,observational,"Halocins kill competing haloarchaea, giving the producer an advantage in the competition for nutrients and niches.",kumar2021
 sulfolobicin,mt.membrane,2284,susceptible,cell_or_organism,Sulfolobicins inhibit the growth of species closely related to the producer.,ellen2011
 macpf_mpeg1,mt.membrane,2,susceptible,cell_or_organism,Macrophage-expressed perforin-2 (mpeg1) has an antibacterial function in zebrafish.,benard2015
 biomphalysin,mt.membrane,6183,susceptible,purified_target,Recombinant biomphalysin with snail plasma is highly toxic to S. mansoni sporocysts and binds parasite membranes.,galinier2013

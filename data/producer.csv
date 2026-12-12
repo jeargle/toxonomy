@@ -59,7 +59,7 @@ colicin_e2,Escherichia coli,562,Bacteria,ColE2 plasmid,de_novo,keeble2006
 pago_short,Bacteria,2,Bacteria,domain-level record; pAgos also occur in Archaea,de_novo,gao2024
 thoeris,Bacillus,1386,Bacteria,Bacillota,de_novo,ofir2021
 sarm1,Homo sapiens,9606,Eukaryota,Mammalia,de_novo,diantonio2021
-halocin,Haloferax mediterranei,2252,Archaea,Halobacteria,de_novo,kumar2021
+halocin_h4,Haloferax mediterranei,2252,Archaea,"Halobacteria; Haloferacaceae; halocin H4, gene halH4 (HFX_5264) on the megaplasmid pHM300",de_novo,chen2024
 sulfolobicin,Sulfolobus acidocaldarius,2285,Archaea,Thermoproteota,de_novo,ellen2011
 aminoglycoside,Streptoalloteichus tenebrarius,1933,Bacteria,Actinomycetota; tobramycin and apramycin; published as Streptomyces tenebrarius ATCC 17920; carries the KamB self-resistance methyltransferase,de_novo,kharel2004b
 thiostrepton,Streptomyces laurentii,39478,Bacteria,Actinomycetota,de_novo,kelly2009
@@ -71,8 +71,8 @@ nisin,Staphylococcus capitis,29388,Bacteria,Bacillota; Staphylococcaceae; human 
 nisin,Streptococcus hyointestinalis,1337,Bacteria,Bacillota; Streptococcaceae; porcine gut,de_novo,oconnor2015
 aminoglycoside,Streptomyces kanamyceticus,1967,Bacteria,Actinomycetota,de_novo,kharel2004
 aminoglycoside,Micromonospora echinospora,1877,Bacteria,Actinomycetota; Micromonosporales,de_novo,unwin2004
-halocin,Halobacterium salinarum,2242,Archaea,Halobacteria; Halobacteriaceae,de_novo,ghanmi2020
-halocin,Natrinema,88723,Archaea,Halobacteria; Natrialbaceae,de_novo,besse2017
+halocin_c8,Halobacterium salinarum,2242,Archaea,"Halobacteria; Halobacteriaceae; strain ETD5, full-length 81-residue halocin S8",de_novo,ghanmi2020
+halocin_c8,Natrinema,88723,Archaea,"Halobacteria; Natrialbaceae; strain AS7092, halocin C8",de_novo,besse2017
 sulfolobicin,Saccharolobus islandicus,43080,Archaea,Sulfolobaceae; formerly Sulfolobus islandicus,de_novo,prangishvili2000
 alpha_hemolysin,Staphylococcus argenteus,985002,Bacteria,Bacillota; S. aureus-related complex,de_novo,johansson2019
 alpha_hemolysin,Staphylococcus schweitzeri,1654388,Bacteria,Bacillota; S. aureus-related complex,de_novo,johansson2019

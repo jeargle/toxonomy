@@ -62,7 +62,14 @@ cdc_cytolysin,anderluh2014,primary
 cdc_cytolysin,gilbert2014,primary
 colicin_e2,keeble2006,primary
 gasdermin_bact,wein2025,primary
-halocin,kumar2021,primary
+halocin_c8,besse2017,primary
+halocin_c8,ghanmi2020,primary
+halocin_c8,makarova2019,evolution
+halocin_c8,kumar2021,review
+halocin_c8,oconnor2002,review
+halocin_h4,chen2024,primary
+halocin_h4,kumar2021,review
+halocin_h4,oconnor2002,review
 macpf_mpeg1,mccormack2015,primary
 nisin,khosa2016,primary
 paclitaxel,jiang2024,primary

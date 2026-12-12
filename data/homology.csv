@@ -37,7 +37,8 @@ pago_short,PIWI (Argonaute),,,"No InterPro entry assigned: no short-pAgo entry c
 thoeris,TIR,IPR035897,,"ThsB; generic TIR superfamily present on UniProt J8CSK2; InterPro also lists a Thoeris-specific TIR-like entry (IPR015032), so ThsB is a divergent TIR"
 thoeris,SIR2,IPR026590,,ThsA; sirtuin catalytic core entry present on UniProt J8G6Z1; ThsA also carries the SIR2-associated SLOG domain (IPR041486)
 sarm1,TIR,IPR035897,,same NADase chemistry as bacterial TIR defense; InterPro entry present on UniProt Q6SZW1 (SARM1 also carries IPR000157)
-halocin,halocin,,,no public fold assignment; No InterPro entry assigned: halocins are unrelated proteins (IPR031033 covers the C8-like halocins only)
+halocin_c8,halocin C8 family,,,"No InterPro accession recorded here: the family is covered by TIGRFAM TIGR04449 (halocin C8-like bacteriocin) and its bacterial relatives by TIGR04450, neither of which this table has a column for. Halocins C8, A4 and S8 form one superfamily with homologues in Firmicutes and other bacteria."
+halocin_h4,halocin H4,,,"No public fold assignment. A 359-residue precursor with a signal peptide, cut by a halolysin to release the active C-terminal fragment; activity needs Cys115 and a predicted transmembrane region. No recorded sequence relationship to the C8/A4/S8 superfamily."
 sulfolobicin,sulfolobicin,,,no public fold assignment; No InterPro entry assigned: no UniProt entry found
 cinnamycin,duramycin-type lantibiotic,IPR046016,PF19398,"InterPro entry present on UniProt P29827 (cinnamycin), P36504 (duramycin) and P36502 (duramycin B)"
 mustard_oil_bomb,glycoside hydrolase family 1 (myrosinase),IPR001360,PF00232,"Myrosinase, the activating enzyme; the toxic agent itself is a small molecule. InterPro entry present on UniProt P37702 and Q9C5C2 (Arabidopsis myrosinases 1 and 2) and P29736 (Sinapis alba myrosinase MA1)"
