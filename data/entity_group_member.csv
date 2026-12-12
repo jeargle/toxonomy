@@ -28,3 +28,5 @@ halocins,halocin_c8,Microhalocins cut from a precursor that also carries the imm
 halocins,halocin_h4,"Protein halocins above 10 kDa, activated by halolysin cleavage"
 cross_kingdom_srna,srna_ago_hijack_fungal,"Effectors from retrotransposon loci, Dicer-dependence shown by a dcl1 dcl2 double knockout"
 cross_kingdom_srna,srna_ago_hijack_oomycete,"Effectors from intergenic regions, biogenesis inferred from genome content"
+aerolysin_superfamily,aerolysin_alp,"Bacterial, fungal, cnidarian and fish members under one fold-level entity"
+aerolysin_superfamily,biomphalysin,"Snail member, kept separate for its trematode antagonist"
