@@ -33,7 +33,8 @@ biomphalysin,Biomphalysin,gene_family,,Aerolysin-family pore-forming protein use
 cdc_cytolysin,Cholesterol-dependent cytolysin,gene_family,"CDC; listeriolysin O, pneumolysin",Sterol-dependent MACPF/CDC pore former.
 macpf_mpeg1,MACPF perforin-2 (MPEG1),gene_family,perforin-2,Animal MACPF pore former of the same superfamily as the bacterial CDCs.
 gasdermin_bact,Bacterial gasdermin,gene_family,,Pore-forming antiphage effector; homologous to animal pyroptosis gasdermins.
-pla2_venom,Venom phospholipase A2,gene_family,svPLA2,Secreted PLA2 recruited into snake venom by duplication and neofunctionalisation.
+pla2_venom_elapid,Elapid venom phospholipase A2 (group I),gene_family,svPLA2 group IA,"Secreted phospholipase A2 recruited into elapid venom from the group I lineage, the one related to mammalian pancreatic PLA2. Hydrolyses the sn-2 ester bond of membrane phospholipid. Separate from the viperid group IIA venom enzymes: the two share the secreted PLA2 fold but were recruited into venom independently, so one fold row cannot tell them apart."
+pla2_venom_viperid,Viperid venom phospholipase A2 (group IIA),gene_family,svPLA2 group IIA,"Secreted phospholipase A2 recruited into viperid venom from the group II lineage, the one related to mammalian non-pancreatic inflammatory PLA2, and reported to derive from the PLA2-IID gene. Isozymes evolve under positive selection, and some carry a Lys49 substitution that abolishes catalysis without abolishing toxicity. Separate from the elapid group I venom enzymes by an independent recruitment."
 plc_alpha_toxin,Clostridial alpha-toxin (PLC),gene_family,,Zinc metallophospholipase C that hydrolyses membrane phospholipid.
 tetrodotoxin,Tetrodotoxin,compound,TTX,"Guanidinium alkaloid Nav blocker; bacterial in origin, sequestered by animals."
 saxitoxin,Saxitoxin,bgc,STX; paralytic shellfish toxin,Alkaloid Nav blocker made by cyanobacteria and dinoflagellates.

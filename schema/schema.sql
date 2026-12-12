@@ -188,7 +188,7 @@ CREATE TABLE entity_reference (
 CREATE TABLE entity_group (
     group_id    TEXT PRIMARY KEY,
     name        TEXT NOT NULL,
-    kind        TEXT NOT NULL CHECK (kind IN ('chemical_family','producer_group')),
+    kind        TEXT NOT NULL CHECK (kind IN ('chemical_family','producer_group','protein_family')),
     scope       TEXT,
     description TEXT NOT NULL,
     basis       TEXT NOT NULL

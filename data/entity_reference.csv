@@ -68,7 +68,14 @@ nisin,khosa2016,primary
 paclitaxel,jiang2024,primary
 pago_short,gao2024,primary
 penicillin,brakhage2005,primary
-pla2_venom,jeyaseelan2000,primary
+pla2_venom_elapid,jeyaseelan2000,primary
+pla2_venom_elapid,pan1994,primary
+pla2_venom_elapid,fujimi2004,primary
+pla2_venom_elapid,bayonaserrano2023,evolution
+pla2_venom_elapid,suranse2022,evolution
+pla2_venom_viperid,nakashima1993,primary
+pla2_venom_viperid,bayonaserrano2023,evolution
+pla2_venom_viperid,suranse2022,evolution
 plc_alpha_toxin,oda2015,primary
 sarm1,diantonio2021,primary
 saxitoxin,orr2013,primary
@@ -78,7 +85,6 @@ tetrodotoxin,chau2011,primary
 tetrodotoxin,vaelli2020,primary
 thoeris,ofir2021,primary
 vancomycin,marshall1998,primary
-pla2_venom,nakashima1993,primary
 cinnamycin,widdick2003,primary
 cinnamycin,huo2017,primary
 cinnamycin,orourke2017,mechanism
@@ -184,3 +190,4 @@ aminoglycoside,kharel2004,primary
 aminoglycoside,unwin2004,primary
 aminoglycoside,kharel2004b,primary
 mustard_oil_bomb,rodman1998,evolution
+pla2_venom_viperid,suranse2022,mechanism

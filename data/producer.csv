@@ -41,7 +41,7 @@ biomphalysin,Biomphalaria glabrata,6526,Eukaryota,Gastropoda,de_novo,galinier201
 cdc_cytolysin,Listeria monocytogenes,1639,Bacteria,Bacillota; listeriolysin O,de_novo,anderluh2014
 cdc_cytolysin,Streptococcus pneumoniae,1313,Bacteria,Bacillota; pneumolysin,de_novo,gilbert2014
 macpf_mpeg1,Homo sapiens,9606,Eukaryota,Mammalia,de_novo,mccormack2015
-pla2_venom,Protobothrops flavoviridis,88087,Eukaryota,Viperidae,de_novo,nakashima1993
+pla2_venom_viperid,Protobothrops flavoviridis,88087,Eukaryota,Viperidae,de_novo,nakashima1993
 plc_alpha_toxin,Clostridium perfringens,1502,Bacteria,Bacillota,de_novo,oda2015
 tetrodotoxin,Pseudomonas,286,Bacteria,Gammaproteobacteria; newt skin symbiont,de_novo,vaelli2020
 tetrodotoxin,Taricha granulosa,8321,Eukaryota,Amphibia; symbiont-derived,symbiont_derived,vaelli2020
@@ -85,8 +85,8 @@ macpf_mpeg1,Magallana gigas,29159,Eukaryota,"Bivalvia, Mollusca; paper uses Cras
 gasdermin_bact,Lysobacter enzymogenes,69,Bacteria,Gammaproteobacteria,de_novo,johnson2022
 gasdermin_bact,Bradyrhizobium tropiciagri,312253,Bacteria,Alphaproteobacteria,de_novo,johnson2022
 gasdermin_bact,Vitiosangium sp. GDMCC 1.1324,2138576,Bacteria,Myxococcota,de_novo,johnson2024
-pla2_venom,Naja atra,8656,Eukaryota,Elapidae; paper uses Naja naja atra,de_novo,pan1994
-pla2_venom,Laticauda semifasciata,8631,Eukaryota,Elapidae (Laticaudinae),de_novo,fujimi2004
+pla2_venom_elapid,Naja atra,8656,Eukaryota,Elapidae; paper uses Naja naja atra,de_novo,pan1994
+pla2_venom_elapid,Laticauda semifasciata,8631,Eukaryota,Elapidae (Laticaudinae),de_novo,fujimi2004
 plc_alpha_toxin,Paraclostridium bifermentans,1490,Bacteria,Clostridia (Peptostreptococcaceae); paper uses Clostridium bifermentans,de_novo,tso1989
 plc_alpha_toxin,Clostridium sardiniense,29369,Bacteria,Clostridia (Clostridiaceae); paper uses heterotypic synonym Clostridium absonum,de_novo,clark2003
 cinnamycin,Streptomyces cinnamoneus,53446,Bacteria,Actinomycetota; cinnamycin and duramycin producer,de_novo,widdick2003

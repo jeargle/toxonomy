@@ -456,7 +456,8 @@ def groups_line(d, entity_id, root):
 
 
 # ------------------------------------------------------------------ groups
-KIND_LABEL = {"chemical_family": "chemical family", "producer_group": "producer group"}
+KIND_LABEL = {"chemical_family": "chemical family", "producer_group": "producer group",
+              "protein_family": "protein family"}
 
 
 def group_members_table(d, gid):

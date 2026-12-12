@@ -29,7 +29,8 @@ biomphalysin,aerolysin-like beta-PFT,IPR055267,PF01117,snail member of the aerol
 cdc_cytolysin,MACPF/CDC,IPR001869,PF01289,InterPro entry present on UniProt Q04IN8 (pneumolysin) and P13128 (listeriolysin O)
 macpf_mpeg1,MACPF/CDC,IPR020864,PF01823,same superfamily as the bacterial CDCs; InterPro entry present on UniProt Q2M385 (MPEG1)
 gasdermin_bact,gasdermin,IPR058978,PF26164,homologous to animal pyroptosis gasdermins; InterPro entry present on UniProt P0DV46 (Bradyrhizobium tropiciagri) and A0A2T4VDM4 (Vitiosangium)
-pla2_venom,secreted phospholipase A2,IPR001211,,recruited from a digestive sPLA2 ancestor; InterPro entry present on UniProt P06859 (Protobothrops flavoviridis PLA2)
+pla2_venom_elapid,secreted phospholipase A2,IPR001211,,"Group I enzymes, the lineage related to mammalian pancreatic PLA2. The fold is shared with the viperid group IIA enzymes of pla2_venom_viperid and with the cone-snail group IX conodipines, so this row records the fold and not the recruitment; the split between the groups rests on gene phylogeny, not on a distinct InterPro entry."
+pla2_venom_viperid,secreted phospholipase A2,IPR001211,,"Group II enzymes, the lineage related to mammalian non-pancreatic inflammatory PLA2. InterPro entry present on UniProt P06859 (Protobothrops flavoviridis PLA2). The fold is shared with the elapid group I enzymes of pla2_venom_elapid, so this row records the fold and not the recruitment."
 plc_alpha_toxin,zinc metallophospholipase C,IPR001531,,InterPro entry present on UniProt P0C216 (C. perfringens PLC)
 colicin_e2,HNH/His-Me finger endonuclease,IPR003615,,InterPro entry present on UniProt P04419 (colicin E2)
 pago_short,PIWI (Argonaute),,,"No InterPro entry assigned: no short-pAgo entry checked (UniProt O28951, a long Argonaute, carries the Piwi domain IPR003165)"
@@ -51,7 +52,7 @@ conotoxin_i1,I-superfamily conotoxin,IPR012624,PF08088,InterPro entry present on
 conotoxin_i2,I2-superfamily conotoxin,IPR020242,PF17557,InterPro entry present on UniProt Q7YZS9 (kappa-ViTx); the conserved-site entry IPR013141 is shared with the I1 superfamily
 con_ikot_ikot,Con-ikot-ikot,,,No InterPro entry on UniProt P0CB20; the review describes a four-helix-bundle subunit in a covalent homodimer
 conkunitzin,Kunitz-type domain,IPR002223,PF00014,InterPro entry present on UniProt P0C1X2 (conkunitzin-S1); a Kunitz fold is present although one of the three conserved disulfides is missing
-conodipine,secreted phospholipase A2,IPR036444,,Superfamily-level entry shared with the snake PLA2 of pla2_venom (UniProt P06859); present on UniProt Q9TWL9 (conodipine-M alpha chain) and A0A5C2A2T2 (conodipine-P1)
+conodipine,secreted phospholipase A2,IPR036444,,Superfamily-level entry shared with the snake PLA2 of pla2_venom_elapid and pla2_venom_viperid (UniProt P06859); present on UniProt Q9TWL9 (conodipine-M alpha chain) and A0A5C2A2T2 (conodipine-P1)
 conodipine,conodipine-like phospholipase A2 (group IX),IPR038875,,Family entry present on UniProt Q9TWL9 and A0A5C2A2T2; conodipine-M shows little sequence identity to other PLA2s
 contulakin,neurotensin family,,,No InterPro entry on UniProt Q9XYR5 (contulakin-G); the C-terminal sequence resembles neurotensin
 conopressin,neurohypophysial hormone (vasopressin/oxytocin),IPR000981,PF00184,"InterPro entry present on UniProt P05486 (conopressin-conophysin of C. geographus); the peptide itself carries the conserved-site entry IPR022423 (UniProt P05487, conopressin-S)"

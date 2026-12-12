@@ -21,8 +21,10 @@ A group is a named list of entities, in two tables.
 | `entity_group` | group | `group_id`, `name`, `kind`, `scope`, `description`, `basis` |
 | `entity_group_member` | (group, entity) | `group_id`, `entity_id`, `note` |
 
-`kind` is `chemical_family` (cardenolides, cardiac glycosides) or `producer_group`
-(cone-snail venom peptides). `scope` is free text, such as `Conus (NCBI taxid 6490)`.
+`kind` is `chemical_family` (cardenolides, cardiac glycosides), `producer_group`
+(cone-snail venom peptides) or `protein_family` (venom phospholipases A2, where the
+members share a fold and a reaction but not a recruitment). `scope` is free text,
+such as `Conus (NCBI taxid 6490)`.
 
 A group is deliberately thinner than an entity. It has no facets, no producer rows and no
 required citations, and `basis` says in one line why the members are listed together. The
