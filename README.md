@@ -28,11 +28,11 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-81 entities, 153 producer records over 125 taxa (60 Bacteria, 60 Eukaryota, 5 Archaea),
+82 entities, 153 producer records over 125 taxa (60 Bacteria, 60 Eukaryota, 5 Archaea),
 60 protein family or fold assignments (44 with an InterPro accession), 28 self-protection records, 22
-counter-adaptations, 106 vocabulary terms of which 105 are in use, 620 facet assignments,
-252 references, 19 biosynthetic-gene rows and 5 entity groups. Target provenance covers 36 of the 37 target terms with 43 range rows,
-and 88 susceptibility rows over 59 entities and 63 of the 86 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+counter-adaptations, 106 vocabulary terms of which 105 are in use, 625 facet assignments,
+252 references, 19 biosynthetic-gene rows and 6 entity groups. Target provenance covers 36 of the 37 target terms with 43 range rows,
+and 89 susceptibility rows over 60 entities and 64 of the 87 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest change is structural. The single cardenolide entity, which lumped milkweed and
 foxglove under one name, is now four entities split by the enzyme that makes the first
 committed step, and the new *groups* hold such families together without asserting common

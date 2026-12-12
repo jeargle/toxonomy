@@ -79,8 +79,9 @@ taxine,mt.nav,10141,susceptible,purified_target,Taxine inhibits sodium currents 
 taxine,mt.cav,10141,susceptible,purified_target,The same preparation shows inhibition of calcium currents.,tekol1987
 taxine,mt.nav,40674,susceptible,observational,Taxine alkaloids are implicated in animal and human yew poisonings.,wilson2001
 batrachotoxin,mt.nav,43469,insensitive,cell_or_organism,"Poison frogs bioaccumulate dietary alkaloids without self-harm; a plasma globulin binds and sequesters them, a resistance route separate from any change at the channel.",alvarezbuylla2023
-srna_ago_hijack,mt.mrna,3702,susceptible,cell_or_organism,Botrytis cinerea small RNAs silence Arabidopsis immunity genes by loading into host Argonaute 1.,weiberg2013
-srna_ago_hijack,mt.mrna,4081,susceptible,cell_or_organism,The same small RNAs silence tomato immunity genes.,weiberg2013
+srna_ago_hijack_fungal,mt.mrna,3702,susceptible,cell_or_organism,Botrytis cinerea small RNAs silence Arabidopsis immunity genes by loading into host Argonaute 1.,weiberg2013
+srna_ago_hijack_fungal,mt.mrna,4081,susceptible,cell_or_organism,The same small RNAs silence tomato immunity genes.,weiberg2013
+srna_ago_hijack_oomycete,mt.mrna,3702,susceptible,cell_or_organism,Hyaloperonospora arabidopsidis small RNAs co-purify with Arabidopsis Argonaute 1 during infection; sRNA2 and sRNA90 are predicted to target AtWNK2 and AtAED3.,dunker2020
 cuscuta_mirna,mt.mrna,3702,susceptible,cell_or_organism,Cuscuta campestris microRNAs delivered through the haustorium target and cleave host messenger RNAs.,shahid2018
 thoeris,mt.nad,2,susceptible,cell_or_organism,"The system depletes NAD in its own cell to abort phage infection, so the affected cell is the producer's.",ofir2021
 pago_short,mt.nad,2,susceptible,cell_or_organism,Nucleic-acid-triggered NADase activity of the short prokaryotic Argonaute depletes NAD in the host cell as an abortive-infection response.,gao2024

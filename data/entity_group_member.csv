@@ -26,3 +26,5 @@ venom_pla2,pla2_venom_viperid,"Group IIA, from the PLA2-IID lineage"
 venom_pla2,conodipine,"Group IX, a mollusc recruitment independent of both snake events"
 halocins,halocin_c8,Microhalocins cut from a precursor that also carries the immunity protein
 halocins,halocin_h4,"Protein halocins above 10 kDa, activated by halolysin cleavage"
+cross_kingdom_srna,srna_ago_hijack_fungal,"Effectors from retrotransposon loci, Dicer-dependence shown by a dcl1 dcl2 double knockout"
+cross_kingdom_srna,srna_ago_hijack_oomycete,"Effectors from intergenic regions, biogenesis inferred from genome content"
