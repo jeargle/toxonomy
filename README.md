@@ -30,10 +30,13 @@ have one recorded producer each.
 
 82 entities, 153 producer records over 125 taxa (60 Bacteria, 60 Eukaryota, 5 Archaea),
 60 protein family or fold assignments (44 with an InterPro accession), 28 self-protection records, 22
-counter-adaptations, 106 vocabulary terms of which 105 are in use, 625 facet assignments,
-254 references, 19 biosynthetic-gene rows and 18 entity groups. Target provenance covers 36 of the 37 target terms with 43 range rows,
+counter-adaptations, 117 vocabulary terms of which 116 are in use, 12 of them parents of 34 finer terms, 625 facet assignments,
+254 references, 19 biosynthetic-gene rows and 18 entity groups. Target provenance covers 35 of the 36 finest-grained target terms with 43 range rows,
 and 89 susceptibility rows over 60 entities and 64 of the 87 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest change is structural. The single cardenolide entity, which lumped milkweed and
+The newest change is structural. Vocabulary terms may now name a parent term of the same
+facet, so each facet is a forest rather than a flat list: the six ribosome sites, five of
+them held by one entity each, roll up into `ribosome` without coarsening the terms the
+evidence supports (see `docs/facets.md`). Before that, the single cardenolide entity, which lumped milkweed and
 foxglove under one name, is now four entities split by the enzyme that makes the first
 committed step, and the new *groups* hold such families together without asserting common
 descent (see `docs/groups.md`). Before that came the ionophores, which carry an ion across the bilayer instead of

@@ -582,14 +582,58 @@ def entities_with_term(d, term_id):
                   key=lambda x: d["names"][x].lower())
 
 
+def term_children(d, term_id):
+    """Terms whose parent is this one, by name."""
+    return sorted((t for t in d["terms"].values() if t.get("parent_id") == term_id),
+                  key=lambda t: t["term"].lower())
+
+
+def term_descendants(d, term_id):
+    """This term and every term below it."""
+    out, stack = [], [term_id]
+    while stack:
+        cur = stack.pop()
+        out.append(cur)
+        stack.extend(c["term_id"] for c in term_children(d, cur))
+    return out
+
+
+def entities_below_term(d, term_id):
+    """Entities carrying this term or any term below it."""
+    seen = set()
+    for tid in term_descendants(d, term_id):
+        seen.update(entities_with_term(d, tid))
+    return sorted(seen, key=lambda x: d["names"][x].lower())
+
+
+def term_ancestry(d, t, root):
+    """'Part of' breadcrumb, outermost first."""
+    chain, cur = [], d["terms"].get(t.get("parent_id"))
+    while cur is not None:
+        chain.append(term_link(cur, root))
+        cur = d["terms"].get(cur.get("parent_id"))
+    return (f'<p class="meta">Part of: {" &rarr; ".join(reversed(chain))}</p>'
+            if chain else "")
+
+
 def term_page(d, t):
     root = "../"
     ents = entities_with_term(d, t["term_id"])
+    kids = term_children(d, t["term_id"])
     ext = esc(t["external_id"]) if t["external_id"] else ""
     src = f' ({esc(t["external_source"])}{" " + ext if ext else ""})' if t["external_source"] else ""
     body = [f'<p class="meta"><a href="{root}facets.html#{t["facet"]}">{label(t["facet"])}</a></p>',
             f'<h1>{esc(t["term"])}</h1>', f'<p>{esc(t["definition"])}{src}</p>',
-            f"<h2>{len(ents)} entities</h2>",
+            term_ancestry(d, t, root)]
+    if kids:
+        below = entities_below_term(d, t["term_id"])
+        body += [f"<h2>{len(kids)} terms below this one</h2>",
+                 table(["Term", "Entities"],
+                       [[term_link(k, root), str(len(entities_below_term(d, k["term_id"])))]
+                        for k in kids]),
+                 f'<p class="meta">{len(below)} entities through this term and the terms '
+                 f'below it.</p>']
+    body += [f"<h2>{len(ents)} entities</h2>",
             table(["Entity", "Made in"],
                   [[entity_link(d, x, root), " ".join(domain_tag(y) for y in made_domains(d, x))]
                    for x in ents])]
@@ -602,16 +646,26 @@ def term_page(d, t):
 def facets_page(d):
     rows = [[f'<a href="#{f}">{label(f)}</a>', esc(FACET_QUESTIONS[f])] for f in FACETS]
     body = ['<h1>Facets</h1>', FACETS_INTRO, table(["Facet", "Question it answers"], rows),
-            '<p class="meta">Terms with no entity yet are listed in grey.</p>']
+            '<p class="meta">Terms with no entity yet are listed in grey. A term with children shows its own count and the total through the terms below it.</p>']
     for facet in FACETS:
-        terms = sorted((t for t in d["terms"].values() if t["facet"] == facet),
+        terms = [t for t in d["terms"].values() if t["facet"] == facet]
+        roots = sorted((t for t in terms if not t.get("parent_id")),
                        key=lambda t: t["term"].lower())
-        items = []
-        for t in terms:
+
+        def branch(t):
+            """One <li>, with its children nested below it."""
             n = len(entities_with_term(d, t["term_id"]))
-            cls = "" if n else ' class="unused"'
-            items.append(f'<li{cls}>{term_link(t, "")} <span class="n">{n}</span></li>')
-        body.append(f'<h2 id="{facet}">{label(facet)}</h2><ul class="terms">{"".join(items)}</ul>')
+            kids = term_children(d, t["term_id"])
+            cls = "" if n or kids else ' class="unused"'
+            count = str(n)
+            if kids:
+                total = len(entities_below_term(d, t["term_id"]))
+                count = f"{n} / {total}" if n else str(total)
+            inner = f'<ul class="terms">{"".join(branch(k) for k in kids)}</ul>' if kids else ""
+            return f'<li{cls}>{term_link(t, "")} <span class="n">{count}</span>{inner}</li>'
+
+        body.append(f'<h2 id="{facet}">{label(facet)}</h2>'
+                    f'<ul class="terms">{"".join(branch(t) for t in roots)}</ul>')
     return page("Facets", "\n".join(body), "", "facets.html")
 
 

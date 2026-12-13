@@ -43,6 +43,13 @@ A group is not a facet. A facet is a controlled-vocabulary term applied to an en
 evidence. No facet term collects the 13 cone-snail entities, because the grouping is by
 producer and the producer is not a facet (`docs/facets.md`).
 
+Nor is a group a parent term. Where a set of entities is exactly what one facet term
+already collects, or what a term and the terms below it collect, the vocabulary says it
+and no group is made: the seven sodium-channel entities are `mt.nav`, and the seventeen
+ribosome-directed ones are `mt.ribosome` with its children. A group earns its place when
+the set cuts across the vocabulary, as the sarcin/ricin loop attackers cut across five
+protein folds.
+
 ## Biosynthetic genes: the evidence behind a boundary
 
 `biosynthetic_gene` is the small-molecule counterpart of the protein family or fold rows.

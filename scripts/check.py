@@ -51,7 +51,12 @@ def check_not_empty(problems):
 
 
 def check_vocabulary(problems):
-    """Facet names are in the fixed set and every used term is defined."""
+    """Facet names are in the fixed set, every used term is defined, parents are sound.
+
+    The vocabulary is a forest: parent_id points at another term of the same facet, and
+    following parents must terminate. A parent counts as used when any term below it is
+    used, so that a container term such as mt.ribosome is not reported as an orphan.
+    """
     terms = rows("cv_term.csv")
     defined = {t["term_id"] for t in terms}
     bad_facets = {t["facet"] for t in terms} - FACETS
@@ -61,9 +66,54 @@ def check_vocabulary(problems):
     missing = used - defined
     if missing:
         problems.append(f"entity_facet: undefined term(s) {sorted(missing)}")
-    orphan = defined - used
+
+    parent = {t["term_id"]: t.get("parent_id") or None for t in terms}
+    facet_of = {t["term_id"]: t["facet"] for t in terms}
+    for tid, par in sorted(parent.items()):
+        if par is None:
+            continue
+        if par not in defined:
+            problems.append(f"cv_term: {tid} has undefined parent {par!r}")
+        elif facet_of[par] != facet_of[tid]:
+            problems.append(f"cv_term: {tid} ({facet_of[tid]}) has parent {par} "
+                            f"in another facet ({facet_of[par]})")
+        elif par == tid:
+            problems.append(f"cv_term: {tid} is its own parent")
+    for tid in sorted(defined):
+        seen, cur = [], tid
+        while cur is not None and cur in parent:
+            if cur in seen:
+                problems.append(f"cv_term: parent cycle {' -> '.join(seen + [cur])}")
+                break
+            seen.append(cur)
+            cur = parent[cur]
+            if parent.get(cur) not in defined and parent.get(cur) is not None:
+                break
+
+    children = defaultdict(list)
+    for tid, par in parent.items():
+        if par in defined:
+            children[par].append(tid)
+
+    def covered(tid):
+        """True when this term or any term below it carries an entity."""
+        stack, seen = [tid], set()
+        while stack:
+            cur = stack.pop()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            if cur in used:
+                return True
+            stack.extend(children.get(cur, ()))
+        return False
+
+    orphan = {t for t in defined if not covered(t)}
     if orphan:
         print(f"note: {len(orphan)} vocabulary term(s) defined but unused")
+    if children:
+        print(f"note: {len(children)} vocabulary term(s) have children; "
+              f"{sum(len(v) for v in children.values())} term(s) roll up")
 
 
 def check_taxa(problems):

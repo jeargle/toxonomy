@@ -41,6 +41,14 @@ CREATE TABLE cv_term (
                         'mobility_context','distribution_pattern')),
     term            TEXT NOT NULL,
     definition      TEXT,
+    -- Optional parent term, within the same facet. The vocabulary is a forest: a term
+    -- may have one parent and any number of children, and a parent is an ordinary term
+    -- that an entity may also be assigned to when the finer site is unknown. It exists
+    -- so that sibling terms roll up: six ribosome sites, five of them with one entity
+    -- each, are one target when asked that way.
+    -- Deferred: the table references itself, so a child may be loaded before its
+    -- parent; the constraint is checked once, at commit.
+    parent_id       TEXT REFERENCES cv_term(term_id) DEFERRABLE INITIALLY DEFERRED,
     external_id     TEXT,
     external_source TEXT CHECK (external_source IN ('GO','ChEBI','InterPro','SO','local')),
     UNIQUE (facet, term)

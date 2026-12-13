@@ -6,6 +6,27 @@ any axis, so all of them are many-to-many (`entity_facet`). Terms carry a GO, Ch
 or InterPro accession wherever a public term exists; `external_source = 'local'`
 marks a term minted here because no public one covers it.
 
+## Parent terms
+
+A term may name a parent of the same facet in `parent_id`, so the vocabulary of each
+facet is a forest rather than a flat list. The reason is that the terms are recorded at
+the resolution the evidence supports, which leaves many of them with one entity each:
+six separate sites on the ribosome, five of them held by a single entity, are one
+target when the question is which machine is attacked. `parent_id` lets that question
+be asked without coarsening the terms the evidence actually supports.
+
+A parent is an ordinary term, not a container: an entity may be assigned to it when the
+finer site is unknown. `scripts/check.py` fails on a parent that is undefined, that
+sits in another facet, or that closes a cycle, and counts a parent as used when any
+term below it is used. The website shows the chain above a term and the roll-up count
+below it. The current parents are all in `molecular_target`; the column is open to
+every facet and empty elsewhere until a need shows.
+
+Each term has at most one parent, so the vocabulary is a tree and not a lattice. Where
+two groupings compete, the one recorded is the one that answers the question the
+catalog is for: the rRNA sites sit under `ribosome`, the machine they attack, and not
+under `nucleic acid`, the chemistry they are made of.
+
 | Facet | Question it answers | Example values |
 |---|---|---|
 | `chemical_nature` | What kind of molecule is it? | protein, RiPP, non-ribosomal peptide, polyketide, terpenoid, alkaloid, aminoglycoside, steroid glycoside, disulfide-rich peptide, isothiocyanate, nucleic acid |
@@ -23,9 +44,11 @@ lineage-restricted, pan-domain) and the website flags a pan-domain assertion the
 not support. There is no `vertical` term: congruence with the species tree is what
 `lineage-restricted` means here, and nothing computes a separate class for it.
 
-Three terms are defined but no entity uses them yet (`nucleic acid`, `mRNA`, `ribosomal
-protection`). They are kept because they are general categories the scheme plainly needs;
-`scripts/check.py` reports the count as a note.
+One term is defined but neither used nor covered by a term below it (`ribosomal
+protection`). It is kept because it is a general category the scheme plainly needs;
+`scripts/check.py` reports the count as a note. The eleven parent terms added with
+`parent_id` carry no entity of their own and are not counted here, because each is used
+through its children.
 
 ## Axes deliberately excluded
 
