@@ -22,9 +22,16 @@ A group is a named list of entities, in two tables.
 | `entity_group_member` | (group, entity) | `group_id`, `entity_id`, `note` |
 
 `kind` is `chemical_family` (cardenolides, cardiac glycosides), `producer_group`
-(cone-snail venom peptides) or `protein_family` (venom phospholipases A2, where the
-members share a fold and a reaction but not a recruitment). `scope` is free text,
-such as `Conus (NCBI taxid 6490)`.
+(cone-snail venom peptides), `protein_family` (venom phospholipases A2, where the
+members share a fold and a reaction but not a recruitment) or `convergence_group`
+(the sarcin/ricin loop attackers, whose members share a target or a mechanism and no
+fold at all). `scope` is free text, such as `Conus (NCBI taxid 6490)`.
+
+A `convergence_group` is the mirror of a `protein_family` group: one says the members
+could be one entity and are kept apart, the other says they could never be one. Its
+`basis` names the shared target or mechanism and counts the unrelated folds that reach
+it. The pairwise convergence view in `schema/schema.sql` finds such pairs by query; a
+group states the curated set and says what the count is.
 
 A group is deliberately thinner than an entity. It has no facets, no producer rows and no
 required citations, and `basis` says in one line why the members are listed together. The

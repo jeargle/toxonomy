@@ -30,3 +30,53 @@ cross_kingdom_srna,srna_ago_hijack_fungal,"Effectors from retrotransposon loci, 
 cross_kingdom_srna,srna_ago_hijack_oomycete,"Effectors from intergenic regions, biogenesis inferred from genome content"
 aerolysin_superfamily,aerolysin_alp,"Bacterial, fungal, cnidarian and fish members under one fold-level entity"
 aerolysin_superfamily,biomphalysin,"Snail member, kept separate for its trematode antagonist"
+rip_superfamily,rip_plant_t1,Single-domain plant RIP
+rip_superfamily,rip_plant_t2,Plant RIP with a lectin B chain
+rip_superfamily,rip_mosquito,"Culicine RIP, partly horizontally acquired"
+rip_superfamily,rip_spiroplasma,RIP of a Drosophila defensive endosymbiont
+rip_superfamily,rip_whitefly,"Horizontally acquired, carried rather than made"
+rip_superfamily,stx,Bacterial AB5 RIP with a Gb3-binding B pentamer
+becr_nucleases,colicin_d,Cleaves the anticodon loop of tRNA-Arg
+becr_nucleases,colicin_e5,Cleaves queuosine-containing anticodons
+becr_nucleases,cdia_ct_trnase,"Polymorphic CDI tip, acceptor stem"
+becr_nucleases,srlase1,"EF-Tu-dependent, cuts the sarcin/ricin loop"
+macpf_cdc,cdc_cytolysin,"Bacterial, sterol-dependent"
+macpf_cdc,macpf_mpeg1,"Animal, the same superfamily"
+tir_nadase,sarm1,"Animal, executes axon degeneration"
+tir_nadase,thoeris,"Bacterial, TIR sensor plus a SIR2 NADase effector"
+ribotoxin_fold,ribotoxin_fungal,Alpha-sarcin and restrictocin
+ribotoxin_fold,hirsutellin,From an entomopathogenic fungus
+gamma_toxin_acnase,gamma_toxin,Zymocin gamma-toxin of Kluyveromyces lactis
+gamma_toxin_acnase,pat_toxin,PaOrf2 of Pichia acaciae
+srl_attackers,rip_plant_t1,"Ricin A-chain fold, depurination"
+srl_attackers,rip_plant_t2,"Ricin A-chain fold, depurination"
+srl_attackers,rip_mosquito,"Ricin A-chain fold, depurination"
+srl_attackers,rip_spiroplasma,"Ricin A-chain fold, depurination"
+srl_attackers,rip_whitefly,"Ricin A-chain fold, depurination"
+srl_attackers,stx,"Ricin A-chain fold, depurination"
+srl_attackers,ribotoxin_fungal,"RNase T1 fold, transesterification"
+srl_attackers,hirsutellin,"RNase T1 fold, transesterification"
+srl_attackers,ageritin,Ageritin fold
+srl_attackers,srlase1,"BECR-like fold, EF-Tu dependent"
+srl_attackers,vapc20,"PIN domain, toxin-antitoxin"
+trna_anticodon_nucleases,colicin_d,BECR fold
+trna_anticodon_nucleases,colicin_e5,BECR fold
+trna_anticodon_nucleases,gamma_toxin,gamma-toxin ACNase fold
+trna_anticodon_nucleases,pat_toxin,gamma-toxin-like ACNase fold
+trna_anticodon_nucleases,prrc,ABC-ATPase plus anticodon nuclease
+trna_anticodon_nucleases,rloc,Rad50-like ABC-ATPase plus tRNase
+trna_anticodon_nucleases,t6ss_art_trna,ADP-ribosylates rather than cuts
+pore_formers,aerolysin_alp,Aerolysin module
+pore_formers,biomphalysin,Aerolysin module
+pore_formers,alpha_hemolysin,Alpha-hemolysin beta-PFT
+pore_formers,cdc_cytolysin,MACPF/CDC
+pore_formers,macpf_mpeg1,MACPF/CDC
+pore_formers,gasdermin_bact,Gasdermin
+pore_formers,nisin,"Lantibiotic, pores after binding lipid II"
+ionophores,valinomycin,"Cyclododecadepsipeptide, NRPS"
+ionophores,beauvericin,"Cyclohexadepsipeptide, iterative NRPS"
+ionophores,polyether_ionophore,"Modular polyketide, MonCI-family epoxidase route"
+eef2_adp_ribosylators,diphtheria_toxin,"DT-like mART fold, IPR000512"
+eef2_adp_ribosylators,exotoxin_a,"ExoA mART fold, IPR015099"
+eef2_adp_ribosylators,saip,"DT-like mART fold, IPR050800"
+cross_kingdom_srna,cuscuta_mirna,Parasitic plant miRNAs cleaving host mRNA in the haustorium
