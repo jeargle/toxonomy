@@ -28,12 +28,19 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-82 entities, 153 producer records over 125 taxa (60 Bacteria, 60 Eukaryota, 5 Archaea),
-60 protein family or fold assignments (44 with an InterPro accession), 28 self-protection records, 22
-counter-adaptations, 117 vocabulary terms of which 116 are in use, 12 of them parents of 34 finer terms, 625 facet assignments,
-254 references, 19 biosynthetic-gene rows and 18 entity groups. Target provenance covers 35 of the 36 finest-grained target terms with 43 range rows,
-and 89 susceptibility rows over 60 entities and 64 of the 87 entity-target pairs, against 48 clades. 53 of the 65 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest change is structural. Vocabulary terms may now name a parent term of the same
+85 entities, 156 producer records over 128 taxa (61 Bacteria, 62 Eukaryota, 5 Archaea),
+60 protein family or fold assignments (44 with an InterPro accession), 29 self-protection records, 22
+counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 648 facet assignments,
+260 references, 21 biosynthetic-gene rows and 19 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
+and 91 susceptibility rows over 62 entities and 66 of the 90 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest additions are caffeine and puromycin. Caffeine is a group of two entities from the
+start rather than one entity to be split later: it has evolved independently at least six times
+in the flowering plants, and coffee reaches it from xanthosine with XMT-type methyltransferases
+while yerba mate reaches it from xanthine with CS-type ones. Puromycin counterfeits the
+aminoacyl end of a charged tRNA, so the ribosome joins it to the nascent chain and the chain is
+released unfinished; it is the first entry to use the new `substrate mimicry and chain
+termination` mode of action.
+Before them came a structural change. Vocabulary terms may now name a parent term of the same
 facet, so each facet is a forest rather than a flat list: the six ribosome sites, five of
 them held by one entity each, roll up into `ribosome` without coarsening the terms the
 evidence supports (see `docs/facets.md`). Before that, the single cardenolide entity, which lumped milkweed and

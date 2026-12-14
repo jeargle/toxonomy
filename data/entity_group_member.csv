@@ -80,3 +80,5 @@ eef2_adp_ribosylators,diphtheria_toxin,"DT-like mART fold, IPR000512"
 eef2_adp_ribosylators,exotoxin_a,"ExoA mART fold, IPR015099"
 eef2_adp_ribosylators,saip,"DT-like mART fold, IPR050800"
 cross_kingdom_srna,cuscuta_mirna,Parasitic plant miRNAs cleaving host mRNA in the haustorium
+caffeine,caffeine_coffea,"XMT type, xanthosine route"
+caffeine,caffeine_ilex,"CS type, xanthine route"

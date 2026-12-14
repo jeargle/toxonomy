@@ -42,3 +42,4 @@ mt.mrna,131567,present,"Messenger RNA is part of the universal information-proce
 mt.nad,2,present,NAD is an essential metabolite whose depletion by TIR-domain NADases is used in bacterial immunity.,chakravarti2025
 mt.nad,2759,present,The same TIR-domain NADase chemistry depletes NAD in eukaryotic immune signalling.,chakravarti2025
 mt.tubulin,2759,present,"Beta-tubulin is eukaryotic, but it belongs to the near-universal tubulin superfamily, which includes archaeal CetZ proteins and bacterial FtsZ.",brown2026
+mt.pde,131567,present,"Cyclic nucleotide phosphodiesterases are found across cellular life; Nathanson measured the insect enzyme in Manduca sexta nerve cord, where IBMX roughly doubled cyclic AMP.",nathanson1984

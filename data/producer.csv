@@ -152,3 +152,6 @@ cardenolide_erysimum,Erysimum cheiranthoides,330168,Eukaryota,Brassicaceae,de_no
 cardenolide_apocynaceae,Periploca sepium,190712,Eukaryota,Apocynaceae; Periplocoideae,de_novo,wang2026
 cardenolide_apocynaceae,Calotropis procera,141467,Eukaryota,Apocynaceae; Asclepiadoideae,de_novo,kunert2023
 cardenolide_unresolved,Asclepias syriaca,48545,Eukaryota,Apocynaceae; Asclepiadoideae,de_novo,agrawal2022
+puromycin,Streptomyces alboniger,132473,Bacteria,"Actinomycetota; Streptomycetaceae; the pur cluster, strain ATCC 12461",de_novo,alferova2024
+caffeine_coffea,Coffea canephora,49390,Eukaryota,"Rubiaceae, Gentianales, eudicot; robusta coffee; NMTs in three tandem arrays on chromosome 1",de_novo,denoeud2014
+caffeine_ilex,Ilex paraguariensis,185542,Eukaryota,"Aquifoliaceae, Aquifoliales, eudicot; yerba mate; three tandem CS genes",de_novo,vignale2025
