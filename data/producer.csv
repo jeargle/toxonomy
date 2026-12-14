@@ -155,3 +155,4 @@ cardenolide_unresolved,Asclepias syriaca,48545,Eukaryota,Apocynaceae; Asclepiado
 puromycin,Streptomyces alboniger,132473,Bacteria,"Actinomycetota; Streptomycetaceae; the pur cluster, strain ATCC 12461",de_novo,alferova2024
 caffeine_coffea,Coffea canephora,49390,Eukaryota,"Rubiaceae, Gentianales, eudicot; robusta coffee; NMTs in three tandem arrays on chromosome 1",de_novo,denoeud2014
 caffeine_ilex,Ilex paraguariensis,185542,Eukaryota,"Aquifoliaceae, Aquifoliales, eudicot; yerba mate; three tandem CS genes",de_novo,vignale2025
+pla2_venom_hymenoptera,Apis mellifera,7460,Eukaryota,"Apidae, Hymenoptera, Insecta; worker venom gland; single-copy gene, peaking about day 10 after hatching",de_novo,muntean2025

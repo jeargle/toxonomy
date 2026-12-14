@@ -28,12 +28,15 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-85 entities, 156 producer records over 128 taxa (61 Bacteria, 62 Eukaryota, 5 Archaea),
-60 protein family or fold assignments (44 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 648 facet assignments,
-260 references, 21 biosynthetic-gene rows and 19 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
-and 91 susceptibility rows over 62 entities and 66 of the 90 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest additions are caffeine and puromycin. Caffeine is a group of two entities from the
+86 entities, 157 producer records over 129 taxa (61 Bacteria, 63 Eukaryota, 5 Archaea),
+61 protein family or fold assignments (44 with an InterPro accession), 29 self-protection records, 22
+counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 655 facet assignments,
+262 references, 21 biosynthetic-gene rows and 19 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
+and 92 susceptibility rows over 63 entities and 67 of the 91 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the honeybee venom phospholipase A2, the catalog's first arthropod venom
+and its fourth independent recruitment of a secreted PLA2 into venom: group III, whose endogenous
+relative is the mammalian group III enzyme, beside two snake events and the cone snails' group IX.
+Before it came caffeine and puromycin. Caffeine is a group of two entities from the
 start rather than one entity to be split later: it has evolved independently at least six times
 in the flowering plants, and coffee reaches it from xanthosine with XMT-type methyltransferases
 while yerba mate reaches it from xanthine with CS-type ones. Puromycin counterfeits the

@@ -647,3 +647,10 @@ caffeine_ilex,dl.tissue,
 caffeine_ilex,ar.herbivore,
 caffeine_ilex,mb.bgc,vignale2025
 caffeine_ilex,dp.restricted,
+pla2_venom_hymenoptera,cn.protein,muntean2025
+pla2_venom_hymenoptera,mt.phospholipid,muntean2025
+pla2_venom_hymenoptera,ma.phospholipase,muntean2025
+pla2_venom_hymenoptera,dl.injected,
+pla2_venom_hymenoptera,ar.predator,muntean2025
+pla2_venom_hymenoptera,mb.core,muntean2025
+pla2_venom_hymenoptera,dp.restricted,

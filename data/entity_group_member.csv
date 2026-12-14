@@ -82,3 +82,4 @@ eef2_adp_ribosylators,saip,"DT-like mART fold, IPR050800"
 cross_kingdom_srna,cuscuta_mirna,Parasitic plant miRNAs cleaving host mRNA in the haustorium
 caffeine,caffeine_coffea,"XMT type, xanthosine route"
 caffeine,caffeine_ilex,"CS type, xanthine route"
+venom_pla2,pla2_venom_hymenoptera,"Group III, from the lineage of the mammalian group III enzyme"
