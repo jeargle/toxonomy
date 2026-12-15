@@ -156,3 +156,6 @@ puromycin,Streptomyces alboniger,132473,Bacteria,"Actinomycetota; Streptomycetac
 caffeine_coffea,Coffea canephora,49390,Eukaryota,"Rubiaceae, Gentianales, eudicot; robusta coffee; NMTs in three tandem arrays on chromosome 1",de_novo,denoeud2014
 caffeine_ilex,Ilex paraguariensis,185542,Eukaryota,"Aquifoliaceae, Aquifoliales, eudicot; yerba mate; three tandem CS genes",de_novo,vignale2025
 pla2_venom_hymenoptera,Apis mellifera,7460,Eukaryota,"Apidae, Hymenoptera, Insecta; worker venom gland; single-copy gene, peaking about day 10 after hatching",de_novo,muntean2025
+scorpion_natx,Androctonus australis,6858,Eukaryota,"Buthidae, Scorpiones, Arachnida; Sahara scorpion; AaH II, the standard alpha-toxin, acting on Nav1.2 and Nav1.6",de_novo,huang2026
+scorpion_natx,Leiurus quinquestriatus,6883,Eukaryota,"Buthidae, Scorpiones, Arachnida; deathstalker; alpha-toxin Lqh-2 with mammal-like toxicity, plus the insect-directed Lqq3 and LqqIT1",de_novo,huang2026
+scorpion_ktx,Leiurus quinquestriatus,6883,Eukaryota,"Buthidae, Scorpiones, Arachnida; charybdotoxin, alpha-KTx 1.1; sources differ on whether the species is L. quinquestriatus or L. hebraeus",de_novo,huang2026

@@ -83,3 +83,5 @@ cross_kingdom_srna,cuscuta_mirna,Parasitic plant miRNAs cleaving host mRNA in th
 caffeine,caffeine_coffea,"XMT type, xanthosine route"
 caffeine,caffeine_ilex,"CS type, xanthine route"
 venom_pla2,pla2_venom_hymenoptera,"Group III, from the lineage of the mammalian group III enzyme"
+scorpion_venom,scorpion_natx,"Long-chain, four disulfides, sites 3 and 4 of the sodium channel"
+scorpion_venom,scorpion_ktx,"Short-chain, pore-occluding, mostly Kv1.3"
