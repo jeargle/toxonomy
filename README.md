@@ -28,12 +28,16 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-88 entities, 160 producer records over 131 taxa (61 Bacteria, 65 Eukaryota, 5 Archaea),
-63 protein family or fold assignments (46 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 671 facet assignments,
-265 references, 21 biosynthetic-gene rows and 20 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
-and 95 susceptibility rows over 65 entities and 69 of the 93 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest additions are the scorpion channel toxins, two entities rather than one: the
+89 entities, 161 producer records over 131 taxa (61 Bacteria, 65 Eukaryota, 5 Archaea),
+64 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
+counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 678 facet assignments,
+267 references, 21 biosynthetic-gene rows and 20 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
+and 96 susceptibility rows over 66 entities and 70 of the 94 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is melittin, the honeybee's most abundant venom peptide, which gives the
+pore-former group a sixth fold: an alpha helix with no disulfides that bends the bilayer into a
+toroidal pore, beside the beta-barrels, the gasdermin and the lantibiotic. It and the bee's
+phospholipase A2 are the first two entities drawn from one animal's venom, and they act together.
+Before it came the scorpion channel toxins, two entities rather than one: the
 sodium- and potassium-channel families share the cysteine-stabilised alpha/beta scaffold but a
 phylogeny of those toxins alone recovers them as independent origins. Their mammal-active
 members are dated to a window overlapping the diversification of the shrews, bats, rodents and
