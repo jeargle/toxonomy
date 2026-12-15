@@ -235,14 +235,21 @@ A DB-backed web service. The CSV-plus-rebuild arrangement is for the period whil
 facets are still moving; once they settle, the loader becomes a migration path and the
 tables get a web front end.
 
-Next steps, roughly in order: more producers per entity — the backbone works but 39 of
-79 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+Next steps, roughly in order: more producers per entity — the backbone works but 48 of
+88 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
 MIBiG and DefenseFinder/PADLOC with InterPro accessions as the join key; and a second
 thread — membrane-attacking toxins, where the pore-forming protein folds offer an independent
 test of whether these facets generalize beyond translation.
+
+Running alongside those: analysis of the catalog's own, rather than citation of somebody
+else's. Almost every entity boundary here rests on a phylogeny or domain assignment published
+in a paper, which the catalog cannot inspect and sometimes cannot even read; where the sources
+disagree, or where a public database's resolution is coarser than the boundary, that is now
+the binding constraint on how far the entity structure can be trusted. `docs/analysis.md`
+records the cases that have accumulated and what a pipeline would have to do.
 
 ## License
 
