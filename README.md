@@ -28,20 +28,31 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-89 entities, 161 producer records over 131 taxa (61 Bacteria, 65 Eukaryota, 5 Archaea),
-64 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 678 facet assignments,
-267 references, 21 biosynthetic-gene rows and 20 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
-and 96 susceptibility rows over 66 entities and 70 of the 94 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is melittin, the honeybee's most abundant venom peptide, which gives the
+90 entities, 163 producer records over 133 taxa (61 Bacteria, 67 Eukaryota, 5 Archaea),
+65 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
+counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 686 facet assignments,
+270 references, 21 biosynthetic-gene rows and 21 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
+and 98 susceptibility rows over 67 entities and 71 of the 95 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the delta-atracotoxins of the Australian funnel-web spiders, the catalog's
+first inhibitor cystine knot and its first spider. They are one entity rather than two, which is
+the opposite of the scorpion case: a phylogeny of 101 spider disulfide-rich peptide superfamilies
+places all of them on a single ancestral knot in the common ancestor of the Araneomorphae and the
+Mygalomorphae, so the spider toxins are one recruitment that has been diversifying for about 375
+million years. They bind the same receptor site 3 on the voltage-gated sodium channel as the
+scorpion alpha-toxins, with the same effect on inactivation, from a fold that has nothing in
+common with theirs, and the new `nav_site3_gating` group records that convergence. What the
+spider phylogeny does not test is whether the spider knot is homologous to the knots of scorpions
+and cone snails, which is exactly the kind of question `docs/analysis.md` argues the catalog will
+have to settle for itself.
+Before it came melittin, the honeybee's most abundant venom peptide, which gives the
 pore-former group a sixth fold: an alpha helix with no disulfides that bends the bilayer into a
 toroidal pore, beside the beta-barrels, the gasdermin and the lantibiotic. It and the bee's
 phospholipase A2 are the first two entities drawn from one animal's venom, and they act together.
-Before it came the scorpion channel toxins, two entities rather than one: the
+Before them came the scorpion channel toxins, two entities rather than one: the
 sodium- and potassium-channel families share the cysteine-stabilised alpha/beta scaffold but a
 phylogeny of those toxins alone recovers them as independent origins. Their mammal-active
 members are dated to a window overlapping the diversification of the shrews, bats, rodents and
-mongooses that eat scorpions. `mt.nav` now collects eight entities from four phyla.
+mongooses that eat scorpions. `mt.nav` now collects nine entities from four phyla.
 Before them came the honeybee venom phospholipase A2, the catalog's first arthropod venom
 and its fourth independent recruitment of a secreted PLA2 into venom: group III, whose endogenous
 relative is the mammalian group III enzyme, beside two snake events and the cone snails' group IX.
@@ -207,8 +218,8 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 79 entities: 38 single-record (not assessable), 25 patchy
-  or HGT signature, 12 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
+- Distribution scores over the 87 entities with producer rows: 44 single-record (not
+  assessable), 25 patchy or HGT signature, 14 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
   14 entities out of "not assessable"; producers per entity is still the binding
@@ -239,8 +250,8 @@ A DB-backed web service. The CSV-plus-rebuild arrangement is for the period whil
 facets are still moving; once they settle, the loader becomes a migration path and the
 tables get a web front end.
 
-Next steps, roughly in order: more producers per entity — the backbone works but 48 of
-88 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+Next steps, roughly in order: more producers per entity — the backbone works but 49 of
+90 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

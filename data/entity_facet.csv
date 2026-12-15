@@ -677,3 +677,11 @@ melittin,dl.injected,
 melittin,ar.predator,muntean2025
 melittin,mb.core,
 melittin,dp.restricted,
+atracotoxin_delta,cn.disulfide_peptide,nicholson2004
+atracotoxin_delta,mt.nav,nicholson2004
+atracotoxin_delta,ma.gating,nicholson2004
+atracotoxin_delta,dl.injected,
+atracotoxin_delta,ar.prey,nicholson2004
+atracotoxin_delta,ar.predator,
+atracotoxin_delta,mb.core,
+atracotoxin_delta,dp.restricted,

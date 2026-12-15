@@ -160,3 +160,5 @@ scorpion_natx,Androctonus australis,6858,Eukaryota,"Buthidae, Scorpiones, Arachn
 scorpion_natx,Leiurus quinquestriatus,6883,Eukaryota,"Buthidae, Scorpiones, Arachnida; deathstalker; alpha-toxin Lqh-2 with mammal-like toxicity, plus the insect-directed Lqq3 and LqqIT1",de_novo,huang2026
 scorpion_ktx,Leiurus quinquestriatus,6883,Eukaryota,"Buthidae, Scorpiones, Arachnida; charybdotoxin, alpha-KTx 1.1; sources differ on whether the species is L. quinquestriatus or L. hebraeus",de_novo,huang2026
 melittin,Apis mellifera,7460,Eukaryota,"Apidae, Hymenoptera, Insecta; worker venom gland; made as prepromelittin and processed to the mature peptide",de_novo,zhang2024
+atracotoxin_delta,Atrax robustus,6903,Eukaryota,"Atracidae, Mygalomorphae, Araneae, Arachnida; Sydney funnel-web spider; delta-ACTX-Ar1a (robustoxin), UniProt P01478, 42 residues",de_novo,nicholson2004
+atracotoxin_delta,Hadronyche versuta,6904,Eukaryota,"Atracidae, Mygalomorphae, Araneae, Arachnida; Blue Mountains funnel-web spider; delta-ACTX-Hv1a (versutoxin) and the vertebrate-selective delta-ACTX-Hv1b",de_novo,nicholson2004

@@ -86,3 +86,5 @@ venom_pla2,pla2_venom_hymenoptera,"Group III, from the lineage of the mammalian 
 scorpion_venom,scorpion_natx,"Long-chain, four disulfides, sites 3 and 4 of the sodium channel"
 scorpion_venom,scorpion_ktx,"Short-chain, pore-occluding, mostly Kv1.3"
 pore_formers,melittin,"Alpha-helical peptide forming toroidal pores, no disulfides and no beta-barrel"
+nav_site3_gating,scorpion_natx,"Cysteine-stabilised alpha/beta, about 60-70 residues; alpha-toxins at site 3"
+nav_site3_gating,atracotoxin_delta,"Inhibitor cystine knot, 42 residues"
