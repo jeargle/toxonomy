@@ -28,12 +28,24 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-91 entities, 167 producer records over 136 taxa (62 Bacteria, 69 Eukaryota, 5 Archaea),
+92 entities, 170 producer records over 139 taxa (62 Bacteria, 72 Eukaryota, 5 Archaea),
 65 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 120 vocabulary terms of which 119 are in use, 12 of them parents of 35 finer terms, 693 facet assignments,
-277 references, 23 biosynthetic-gene rows and 21 entity groups. Target provenance covers 37 of the 38 finest-grained target terms with 45 range rows,
-and 100 susceptibility rows over 68 entities and 72 of the 97 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is the pederin family, and it is the first entity here whose producer is not the
+counter-adaptations, 122 vocabulary terms of which 121 are in use, 13 of them parents of 36 finer terms, 700 facet assignments,
+283 references, 26 biosynthetic-gene rows and 21 entity groups. Target provenance covers 38 of the 39 finest-grained target terms with 46 range rows,
+and 102 susceptibility rows over 69 entities and 73 of the 98 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is cantharidin, the blister beetles' toxin, and it is here as a boundary the catalog
+cannot draw. Meloidae make it and Oedemeridae carry it, which looks like a split candidate until you ask
+what the committed step is: labelling puts fifteen-carbon farnesol into the ten-carbon product, five
+carbons go missing, and the route that would account for them is openly a hypothesis. Every gene with
+functional evidence sits in the mevalonate or juvenile-hormone pathway that every insect has, and for
+Oedemeridae there is no pathway data at all. So the entity is kept whole not because the two families are
+known to share a route but because the test cannot be put, and `docs/analysis.md` gains a fourth kind of
+failure: not an answer the catalog can't reach or read, but one that does not exist anywhere and that no
+tree it could build would supply. Its target is new as well, protein phosphatase 2A under a new
+`mt.ser_thr_phosphatase` parent, and the self-protection row is a negative: the producing beetle's own
+phosphatases are inhibited about as strongly as a mammal's, so whatever keeps it alive is not an
+insensitive target.
+Before it came the pederin family, the first entity here whose producer is not the
 animal it is named for. Pederin is made by an uncultured Pseudomonas-like endosymbiont of Paederus
 rove beetles, which carry it in the haemolymph and pass it on through the female line; the sponge
 Theonella swinhoei carries the related onnamides and theopederins, made by Candidatus Entotheonella.
@@ -264,7 +276,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 49 of
-91 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+92 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

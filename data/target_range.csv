@@ -44,3 +44,4 @@ mt.nad,2759,present,The same TIR-domain NADase chemistry depletes NAD in eukaryo
 mt.tubulin,2759,present,"Beta-tubulin is eukaryotic, but it belongs to the near-universal tubulin superfamily, which includes archaeal CetZ proteins and bacterial FtsZ.",brown2026
 mt.pde,131567,present,"Cyclic nucleotide phosphodiesterases are found across cellular life; Nathanson measured the insect enzyme in Manduca sexta nerve cord, where IBMX roughly doubled cyclic AMP.",nathanson1984
 mt.esite,131567,present,The exit site is a core feature of the large ribosomal subunit in all three domains.,opron2018
+mt.pp2a,33208,present,PP2A and its PPP-family relatives are conserved across animals: beetle PP5 is about 88 per cent identical to that of Tribolium castaneum and 68 per cent to the human enzyme.,chen2013

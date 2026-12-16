@@ -11,7 +11,7 @@ a tree the catalog cannot inspect, drawn from an alignment it does not hold, by 
 it does not record.
 
 That has been good enough so far because the published trees agreed, or because one of
-them was clearly better supported. It stops being good enough in three situations, all of
+them was clearly better supported. It stops being good enough in four situations, all of
 which have now happened:
 
 1. **The sources disagree and the catalog has to pick.** Scorpion sodium- and
@@ -30,6 +30,19 @@ which have now happened:
    *Asclepias* cardenolide entity is still `cardenolide_unresolved` because the relevant
    gene identifiers appear in a figure legend and the clade they fall in could not be
    determined from the text. One sequence alignment would settle it.
+4. **The decisive reaction has not been identified in any producer, so the boundary
+   question cannot be posed at all.** Cantharidin is made by Meloidae and present in
+   Oedemeridae, which looks like a split candidate until you ask what the committed step
+   is. Labelling puts the fifteen-carbon farnesol and methyl farnesoate into the
+   ten-carbon product, so five carbons are lost, and the cyclisation-then-degradation
+   route that would account for them is explicitly a hypothesis. Every gene with
+   functional evidence in Meloidae sits in the mevalonate or juvenile-hormone pathway,
+   shared with every insect; for Oedemeridae there is no pathway data at all. This is a
+   different failure from the three above. There, a published answer existed and the
+   catalog could not resolve, reach or read it. Here no answer exists anywhere, and no
+   alignment or tree the catalog could build would supply one — only enzymology would. It
+   is worth recording because a pipeline should be able to tell these cases apart and say
+   so, rather than reporting an unresolved boundary as if more sequence data would fix it.
 
 ## What a pipeline would have to do
 

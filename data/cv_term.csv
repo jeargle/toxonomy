@@ -119,3 +119,5 @@ mt.membrane_lipid,molecular_target,specific membrane lipid,"A named lipid or hea
 mt.pde,molecular_target,cyclic nucleotide phosphodiesterase,The enzyme that hydrolyses cyclic AMP and cyclic GMP; inhibiting it raises cyclic nucleotide levels in the target.,,,local
 ma.chain_terminate,mode_of_action,substrate mimicry and chain termination,"A counterfeit substrate is accepted by a polymerase or the ribosome and incorporated into the growing chain, which then cannot be extended.",,,local
 mt.esite,molecular_target,E site (exit site),Large-subunit site that holds the CCA end of the deacylated tRNA before it leaves the ribosome.,mt.ribosome,,local
+mt.ser_thr_phosphatase,molecular_target,PPP-family serine/threonine phosphatase,"Metal-dependent serine/threonine protein phosphatases of the PPP family, including PP1, PP2A, PP4 and PP5.",,,local
+mt.pp2a,molecular_target,protein phosphatase 2A,The PP2A holoenzyme's catalytic and scaffold subunits.,mt.ser_thr_phosphatase,,local
