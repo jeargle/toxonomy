@@ -118,3 +118,4 @@ mt.cell_wall,molecular_target,cell-wall synthesis,"Peptidoglycan synthesis, at t
 mt.membrane_lipid,molecular_target,specific membrane lipid,"A named lipid or head group bound in a membrane, rather than the bilayer itself.",,,local
 mt.pde,molecular_target,cyclic nucleotide phosphodiesterase,The enzyme that hydrolyses cyclic AMP and cyclic GMP; inhibiting it raises cyclic nucleotide levels in the target.,,,local
 ma.chain_terminate,mode_of_action,substrate mimicry and chain termination,"A counterfeit substrate is accepted by a polymerase or the ribosome and incorporated into the growing chain, which then cannot be extended.",,,local
+mt.esite,molecular_target,E site (exit site),Large-subunit site that holds the CCA end of the deacylated tRNA before it leaves the ribosome.,mt.ribosome,,local

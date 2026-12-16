@@ -28,12 +28,25 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-90 entities, 163 producer records over 133 taxa (61 Bacteria, 67 Eukaryota, 5 Archaea),
+91 entities, 167 producer records over 136 taxa (62 Bacteria, 69 Eukaryota, 5 Archaea),
 65 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 119 vocabulary terms of which 118 are in use, 12 of them parents of 34 finer terms, 686 facet assignments,
-270 references, 21 biosynthetic-gene rows and 21 entity groups. Target provenance covers 36 of the 37 finest-grained target terms with 44 range rows,
-and 98 susceptibility rows over 67 entities and 71 of the 95 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is the delta-atracotoxins of the Australian funnel-web spiders, the catalog's
+counter-adaptations, 120 vocabulary terms of which 119 are in use, 12 of them parents of 35 finer terms, 693 facet assignments,
+277 references, 23 biosynthetic-gene rows and 21 entity groups. Target provenance covers 37 of the 38 finest-grained target terms with 45 range rows,
+and 100 susceptibility rows over 68 entities and 72 of the 97 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the pederin family, and it is the first entity here whose producer is not the
+animal it is named for. Pederin is made by an uncultured Pseudomonas-like endosymbiont of Paederus
+rove beetles, which carry it in the haemolymph and pass it on through the female line; the sponge
+Theonella swinhoei carries the related onnamides and theopederins, made by Candidatus Entotheonella.
+The two bacterial clusters correspond gene for gene in 9 of 10 at roughly 64 to 81 per cent protein
+identity, which by the rule used elsewhere here keeps them one entity, yet they sit in bacteria from
+different phyla, on land and in the sea. That is the horizontal transfer the ped symbiosis island was
+proposed to explain, and it is why the entity carries `mb.ice` and `dp.patchy` rather than the
+lineage-restricted label most single-origin entities get. Its target is new to the catalog too: the
+compound binds the ribosomal E site, taking the place of the exiting tRNA's CCA end, so `mt.ribosome`
+gains a seventh child, `mt.esite`. It is also the first small molecule here with an arthropod anywhere
+in its producer rows, though as a carrier rather than a maker, which is the same arrangement as
+tetrodotoxin and its newt.
+Before it came the delta-atracotoxins of the Australian funnel-web spiders, the catalog's
 first inhibitor cystine knot and its first spider. They are one entity rather than two, which is
 the opposite of the scorpion case: a phylogeny of 101 spider disulfide-rich peptide superfamilies
 places all of them on a single ancestral knot in the common ancestor of the Araneomorphae and the
@@ -251,7 +264,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 49 of
-90 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+91 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

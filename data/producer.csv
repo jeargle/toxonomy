@@ -162,3 +162,7 @@ scorpion_ktx,Leiurus quinquestriatus,6883,Eukaryota,"Buthidae, Scorpiones, Arach
 melittin,Apis mellifera,7460,Eukaryota,"Apidae, Hymenoptera, Insecta; worker venom gland; made as prepromelittin and processed to the mature peptide",de_novo,zhang2024
 atracotoxin_delta,Atrax robustus,6903,Eukaryota,"Atracidae, Mygalomorphae, Araneae, Arachnida; Sydney funnel-web spider; delta-ACTX-Ar1a (robustoxin), UniProt P01478, 42 residues",de_novo,nicholson2004
 atracotoxin_delta,Hadronyche versuta,6904,Eukaryota,"Atracidae, Mygalomorphae, Araneae, Arachnida; Blue Mountains funnel-web spider; delta-ACTX-Hv1a (versutoxin) and the vertebrate-selective delta-ACTX-Hv1b",de_novo,nicholson2004
+pederin,Pseudomonas,286,Bacteria,Gammaproteobacteria; uncultured Pseudomonas aeruginosa-like endosymbiont of Paederus fuscipes; ped cluster enriched about 46-fold in a beetle-associated bacterial library over beetle total DNA,de_novo,piel2004a
+pederin,Paederus fuscipes,347427,Eukaryota,"Staphylinidae, Coleoptera, Insecta; rove beetle; carries the compound in haemolymph, cluster and pederin only in females and their eggs",symbiont_derived,piel2002
+pederin,Candidatus Entotheonella,93171,Bacteria,Proposed candidate phylum Tectomicrobia; filamentous sponge symbiont to which almost all of Theonella swinhoei's bioactive compounds are attributed,de_novo,wilson2014
+pederin,Theonella swinhoei,37505,Eukaryota,"Demospongiae, Porifera; marine sponge; onnamides and theopederins, cluster recovered from the sponge metagenome",symbiont_derived,piel2004b
