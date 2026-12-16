@@ -28,12 +28,24 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-95 entities, 174 producer records over 143 taxa (62 Bacteria, 76 Eukaryota, 5 Archaea),
-66 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 124 vocabulary terms of which 123 are in use, 13 of them parents of 36 finer terms, 724 facet assignments,
-288 references, 31 biosynthetic-gene rows and 23 entity groups. Target provenance covers 39 of the 40 finest-grained target terms with 47 range rows,
-and 105 susceptibility rows over 72 entities and 76 of the 101 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is cyanogenesis, three entities at once, and it finally gives the catalog a strategy it
+97 entities, 180 producer records over 147 taxa (62 Bacteria, 80 Eukaryota, 5 Archaea),
+68 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
+counter-adaptations, 124 vocabulary terms of which 123 are in use, 13 of them parents of 36 finer terms, 738 facet assignments,
+292 references, 31 biosynthetic-gene rows and 24 entity groups. Target provenance covers 39 of the 40 finest-grained target terms with 47 range rows,
+and 107 susceptibility rows over 74 entities and 78 of the 103 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the assassin bugs, and what is interesting about them is as much what was left out
+as what went in. Reduviids keep two secretory glands behind one set of mouthparts: electrostimulation draws
+venom from the posterior gland, harassment draws a different secretion from the anterior one, and the two
+barely share a transcript. The posterior venom paralyses and kills crickets and is haemolytic, antibacterial
+and cytotoxic; the anterior material does nothing in any assay anyone has run, and both papers say its
+defensive role is inferred rather than tested. So only posterior families are entities here: `redulysin`, a
+trialysin-family pore-former that gives `pore_formers` a seventh fold, and `ptu1_ick`, whose founding member
+blocks N-type calcium channels with lower affinity than the omega-conotoxin already in the catalog. That
+second one is the catalog's second inhibitor cystine knot after the spider atracotoxins, and the two fold
+rows deliberately assert nothing about shared descent, because no study tests spider, assassin bug and cone
+snail knots against one another. The new `reduviid_venom` group is where the two-gland arrangement and its
+missing evidence are recorded.
+Before it came cyanogenesis, three entities at once, which gave the catalog a strategy it
 could only gesture at before. Plants, burnet moths and polydesmid millipedes all defend themselves by
 releasing hydrogen cyanide from a stored precursor, and all three reach the committed step with a cytochrome
 P450 from a different clan: CYP79 of the CYP71 clan in plants, CYP405A2 and CYP332A3 of the CYP4 and CYP3
@@ -230,12 +242,14 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   exporters), a sequestering binding protein, or need no protection at all (penicillin,
   whose fungal producer has no peptidoglycan). A polyketide has no toxin gene for an
   immunity gene to pair with; a gene-encoded toxin does. This falls out of a two-table join with no clade term in it.
-- **The membrane bilayer is the single most converged-on target**, tied with the tRNA
-  anticodon loop at 6 distinct protein families or folds each; the sarcin/ricin loop has 5 across 11
-  entities and the NAD+ pool 3 across 3. Aggregated by target class the translation
-  apparatus is still far ahead — 15 protein families or folds across 24 entities, against 8 across 10 for
-  membrane targets — which reflects the catalog's history rather than biology, since
-  the first round was translation-only.
+- **The membrane bilayer is the single most converged-on target**, and no longer tied:
+  9 distinct protein families or folds across the 11 entities carrying `mt.membrane`, against
+  6 across 7 for the tRNA anticodon loop, 5 across 11 for the sarcin/ricin loop and 3 across 3 for
+  the NAD+ pool. Counting every membrane-related target term together gives 14 folds across 19
+  entities. Aggregated by target class the translation apparatus is still ahead at 15 folds across
+  34 entities, which reflects the catalog's history rather than biology, since the first round was
+  translation-only. (These are distinct `fold` values in `homology.csv` over the entities carrying
+  each target term; earlier versions of this paragraph mixed two different bases.)
 - One protein family or fold in the catalog spans producer domains on the evidence of its own rows:
   MACPF/CDC, covering bacterial cholesterol-dependent cytolysins and animal perforin-2.
   The RIP fold also spans Bacteria and Eukaryota, across 6 entities. The aerolysin-like
@@ -257,8 +271,8 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 90 entities with producer rows: 46 single-record (not
-  assessable), 26 patchy or HGT signature, 14 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
+- Distribution scores over the 92 entities with producer rows: 46 single-record (not
+  assessable), 26 patchy or HGT signature, 16 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
   14 entities out of "not assessable"; producers per entity is still the binding
@@ -290,7 +304,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 51 of
-95 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+97 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

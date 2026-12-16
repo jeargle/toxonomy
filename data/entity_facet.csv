@@ -723,3 +723,17 @@ cyanogenesis_millipede,sp.compartment,
 cyanogenesis_millipede,ar.predator,
 cyanogenesis_millipede,mb.core,
 cyanogenesis_millipede,dp.restricted,
+redulysin,cn.protein,walker2018
+redulysin,mt.membrane,fischer2020
+redulysin,ma.pore,fischer2020
+redulysin,dl.injected,walker2018
+redulysin,ar.prey,walker2018
+redulysin,mb.core,
+redulysin,dp.restricted,
+ptu1_ick,cn.disulfide_peptide,bernard2001
+ptu1_ick,mt.cav,bernard2001
+ptu1_ick,ma.channel_block,bernard2001
+ptu1_ick,dl.injected,walker2018
+ptu1_ick,ar.prey,walker2018
+ptu1_ick,mb.core,
+ptu1_ick,dp.restricted,

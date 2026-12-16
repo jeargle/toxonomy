@@ -95,3 +95,6 @@ binary_defences,mustard_oil_bomb,Glucosinolate plus GH1 myrosinase; shares the C
 binary_defences,cyanogenic_glucoside_plant,Cyanogenic glucoside plus beta-glucosidase
 binary_defences,cyanogenic_glucoside_lepidoptera,"Cyanogenic glucoside plus beta-glucosidase, in an animal"
 binary_defences,cyanogenesis_millipede,"Cyanohydrin plus lipocalin hydroxynitrile lyase, with no glucosylation step"
+reduviid_venom,redulysin,"Posterior gland; pore-forming, the abundant lytic component"
+reduviid_venom,ptu1_ick,Both glands; inhibitor cystine knot blocking N-type calcium channels
+pore_formers,redulysin,"Trialysin/redulysin family, a seventh unrelated fold"

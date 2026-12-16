@@ -173,3 +173,9 @@ cyanogenic_glucoside_plant,Sorghum bicolor,4558,Eukaryota,"Poaceae, monocot; dhu
 cyanogenic_glucoside_plant,Lotus corniculatus,47247,Eukaryota,"Fabaceae, eudicot; birdsfoot trefoil; linamarin and lotaustralin from valine and isoleucine; food plant of Zygaena filipendulae",de_novo,jensen2011
 cyanogenic_glucoside_lepidoptera,Zygaena filipendulae,287375,Eukaryota,"Zygaenidae, Lepidoptera, Insecta; six-spot burnet moth; larvae make the glucosides de novo and store them in the integument",de_novo,jensen2011
 cyanogenesis_millipede,Chamberlinius hualienensis,1551368,Eukaryota,"Paradoxosomatidae, Polydesmida, Diplopoda; invasive Taiwanese millipede; both the committed P450 and the lipocalin hydroxynitrile lyase characterised in this species",de_novo,yamaguchi2017
+redulysin,Pristhesancus plagipennis,1955184,Eukaryota,"Reduviidae, Hemiptera, Insecta; bee killer assassin bug; redulysins among the pore-forming toxins of posterior main gland venom",de_novo,walker2018
+redulysin,Platymeris biguttatus,2588089,Eukaryota,"Reduviidae, Hemiptera, Insecta; white-spotted assassin bug; redulysin-like proteins abundant in posterior main gland venom",de_novo,fischer2020
+redulysin,Psyttala horrida,3104138,Eukaryota,"Reduviidae, Hemiptera, Insecta; horrid king assassin bug; spelled Psytalla horrida in the source paper, Psyttala horrida by NCBI and in recent morphological work",de_novo,fischer2020
+ptu1_ick,Peirates turpis,181095,Eukaryota,"Reduviidae, Hemiptera, Insecta; the species from which Ptu1 itself was isolated and its NMR structure solved",de_novo,bernard2001
+ptu1_ick,Pristhesancus plagipennis,1955184,Eukaryota,"Reduviidae, Hemiptera, Insecta; Ptu1-like peptides in both gland lumens, the one family the two venoms share",de_novo,walker2018
+ptu1_ick,Platymeris biguttatus,2588089,Eukaryota,"Reduviidae, Hemiptera, Insecta; Ptu1-like peptides in posterior main gland venom",de_novo,fischer2020
