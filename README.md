@@ -28,12 +28,26 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-92 entities, 170 producer records over 139 taxa (62 Bacteria, 72 Eukaryota, 5 Archaea),
-65 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 122 vocabulary terms of which 121 are in use, 13 of them parents of 36 finer terms, 700 facet assignments,
-283 references, 26 biosynthetic-gene rows and 21 entity groups. Target provenance covers 38 of the 39 finest-grained target terms with 46 range rows,
-and 102 susceptibility rows over 69 entities and 73 of the 98 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is cantharidin, the blister beetles' toxin, and it is here as a boundary the catalog
+95 entities, 174 producer records over 143 taxa (62 Bacteria, 76 Eukaryota, 5 Archaea),
+66 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
+counter-adaptations, 124 vocabulary terms of which 123 are in use, 13 of them parents of 36 finer terms, 724 facet assignments,
+288 references, 31 biosynthetic-gene rows and 23 entity groups. Target provenance covers 39 of the 40 finest-grained target terms with 47 range rows,
+and 105 susceptibility rows over 72 entities and 76 of the 101 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is cyanogenesis, three entities at once, and it finally gives the catalog a strategy it
+could only gesture at before. Plants, burnet moths and polydesmid millipedes all defend themselves by
+releasing hydrogen cyanide from a stored precursor, and all three reach the committed step with a cytochrome
+P450 from a different clan: CYP79 of the CYP71 clan in plants, CYP405A2 and CYP332A3 of the CYP4 and CYP3
+clades in the moth, CYP3201B1 of the CYP2 clan in the millipede. The moth makes the same two glucosides from
+the same two amino acids as its own food plant with enzymes unrelated to the plant's, which its authors call
+the first biochemically identical pathway to evolve twice in different kingdoms. The millipede is stranger
+again: it skips glucosylation and stores the bare cyanohydrin, and its releasing enzyme is not a lyase fold
+but a lipocalin, a carrier protein, solved with cyanide bound. Two new groups record this. `cyanogenesis`
+holds the three; `binary_defences` holds them beside `mustard_oil_bomb` as defences kept in two parts until
+something bites, and its basis is deliberately candid that the membership is mixed, since the glucosinolate
+and cyanogenic glucoside pathways both enter through CYP79 and so are relatives, while the two arthropods
+are independent inventions. That group is the reason to have built this: the strategy is only visible when
+the related and the independent cases sit together.
+Before it came cantharidin, the blister beetles' toxin, here as a boundary the catalog
 cannot draw. Meloidae make it and Oedemeridae carry it, which looks like a split candidate until you ask
 what the committed step is: labelling puts fifteen-carbon farnesol into the ten-carbon product, five
 carbons go missing, and the route that would account for them is openly a hypothesis. Every gene with
@@ -243,8 +257,8 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 87 entities with producer rows: 44 single-record (not
-  assessable), 25 patchy or HGT signature, 14 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
+- Distribution scores over the 90 entities with producer rows: 46 single-record (not
+  assessable), 26 patchy or HGT signature, 14 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
   Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
   14 entities out of "not assessable"; producers per entity is still the binding
@@ -275,8 +289,8 @@ A DB-backed web service. The CSV-plus-rebuild arrangement is for the period whil
 facets are still moving; once they settle, the loader becomes a migration path and the
 tables get a web front end.
 
-Next steps, roughly in order: more producers per entity — the backbone works but 49 of
-92 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+Next steps, roughly in order: more producers per entity — the backbone works but 51 of
+95 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

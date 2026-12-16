@@ -88,3 +88,10 @@ scorpion_venom,scorpion_ktx,"Short-chain, pore-occluding, mostly Kv1.3"
 pore_formers,melittin,"Alpha-helical peptide forming toroidal pores, no disulfides and no beta-barrel"
 nav_site3_gating,scorpion_natx,"Cysteine-stabilised alpha/beta, about 60-70 residues; alpha-toxins at site 3"
 nav_site3_gating,atracotoxin_delta,"Inhibitor cystine knot, 42 residues"
+cyanogenesis,cyanogenic_glucoside_plant,CYP79 route; beta-glucosidase release
+cyanogenesis,cyanogenic_glucoside_lepidoptera,CYP405A2/CYP332A3 route; same two glucosides as the food plant
+cyanogenesis,cyanogenesis_millipede,CYP3201B1 route; lipocalin lyase; no glucosylation
+binary_defences,mustard_oil_bomb,Glucosinolate plus GH1 myrosinase; shares the CYP79 entry step with the cyanogenic plants
+binary_defences,cyanogenic_glucoside_plant,Cyanogenic glucoside plus beta-glucosidase
+binary_defences,cyanogenic_glucoside_lepidoptera,"Cyanogenic glucoside plus beta-glucosidase, in an animal"
+binary_defences,cyanogenesis_millipede,"Cyanohydrin plus lipocalin hydroxynitrile lyase, with no glucosylation step"

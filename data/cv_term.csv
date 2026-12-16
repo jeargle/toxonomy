@@ -121,3 +121,5 @@ ma.chain_terminate,mode_of_action,substrate mimicry and chain termination,"A cou
 mt.esite,molecular_target,E site (exit site),Large-subunit site that holds the CCA end of the deacylated tRNA before it leaves the ribosome.,mt.ribosome,,local
 mt.ser_thr_phosphatase,molecular_target,PPP-family serine/threonine phosphatase,"Metal-dependent serine/threonine protein phosphatases of the PPP family, including PP1, PP2A, PP4 and PP5.",,,local
 mt.pp2a,molecular_target,protein phosphatase 2A,The PP2A holoenzyme's catalytic and scaffold subunits.,mt.ser_thr_phosphatase,,local
+cn.cyanide,chemical_nature,cyanide,"Hydrogen cyanide, released from a stored cyanogenic precursor when tissue is damaged.",,,local
+mt.cox,molecular_target,cytochrome c oxidase,Complex IV of the respiratory chain; cyanide bridges the heme a3 iron and CuB of its binuclear centre.,,,local

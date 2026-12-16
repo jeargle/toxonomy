@@ -45,3 +45,4 @@ mt.tubulin,2759,present,"Beta-tubulin is eukaryotic, but it belongs to the near-
 mt.pde,131567,present,"Cyclic nucleotide phosphodiesterases are found across cellular life; Nathanson measured the insect enzyme in Manduca sexta nerve cord, where IBMX roughly doubled cyclic AMP.",nathanson1984
 mt.esite,131567,present,The exit site is a core feature of the large ribosomal subunit in all three domains.,opron2018
 mt.pp2a,33208,present,PP2A and its PPP-family relatives are conserved across animals: beetle PP5 is about 88 per cent identical to that of Tribolium castaneum and 68 per cent to the human enzyme.,chen2013
+mt.cox,33208,present,Cytochrome c oxidase is the terminal oxidase of the mitochondrial respiratory chain throughout the animals; the binuclear heme a3 and CuB centre that cyanide occupies is its catalytic site.,parul2009
