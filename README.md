@@ -153,11 +153,14 @@ nucleic acid chemical nature.
     docs/backbone.md       the species-tree backbone and why it is two trees
     docs/targets.md        the two target-provenance layers: range and susceptibility
     docs/groups.md         entity groups, and biosynthetic genes as the evidence for entity boundaries
+    docs/analysis.md       why the catalog will need its own analysis pipelines
+    docs/candidates.md     entities worth building but not built, and the triggers recorded in the data
     data/*.csv             the catalog, one CSV per table — edit these, not the DB
     data/tree_*.nwk        the backbone: tree_eukaryota.nwk and tree_bacteria_archaea.nwk
     data/gtdb_release.txt  the GTDB release the lineages in taxon.csv came from
     scripts/build_db.py    rebuild toxonomy.db from schema + data
     scripts/build_tree.py  refetch taxonomy and rebuild the backbone
+    scripts/lookup_taxids.py  resolve scientific names to NCBI taxids for new producer rows
     scripts/fill_gtdb.py   fill taxon.gtdb_lineage from GTDB's release files
     scripts/reconcile.py   score each entity's distribution against the backbone
     scripts/build_site.py  render the database as a static website (_site/)
