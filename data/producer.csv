@@ -179,3 +179,7 @@ redulysin,Psyttala horrida,3104138,Eukaryota,"Reduviidae, Hemiptera, Insecta; ho
 ptu1_ick,Peirates turpis,181095,Eukaryota,"Reduviidae, Hemiptera, Insecta; the species from which Ptu1 itself was isolated and its NMR structure solved",de_novo,bernard2001
 ptu1_ick,Pristhesancus plagipennis,1955184,Eukaryota,"Reduviidae, Hemiptera, Insecta; Ptu1-like peptides in both gland lumens, the one family the two venoms share",de_novo,walker2018
 ptu1_ick,Platymeris biguttatus,2588089,Eukaryota,"Reduviidae, Hemiptera, Insecta; Ptu1-like peptides in posterior main gland venom",de_novo,fischer2020
+papain_family_protease,Carica papaya,3649,Eukaryota,"Caricaceae, eudicot; papaya; papain in latex, the type peptidase of MEROPS family C1",de_novo,konno2004
+papain_family_protease,Ficus,3493,Eukaryota,"Moraceae, eudicot; figs; ficin in latex. Recorded at genus level: the source reports fig leaves without naming the species",de_novo,konno2004
+papain_family_protease,Ananas comosus,4615,Eukaryota,"Bromeliaceae, monocot; pineapple; bromelain in stem and fruit tissue rather than latex, and tested here as the purified enzyme",de_novo,konno2004
+papain_family_protease,Zea mays,4577,Eukaryota,"Poaceae, monocot; maize; Mir1-CP accumulates at the feeding site on induction in resistant lines, not stored constitutively",de_novo,mohan2006

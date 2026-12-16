@@ -155,12 +155,19 @@ def main():
                       "ott_absent"])
         for name in names:
             rec = ncbi[name]
+            ott_id = ott.get(name)
+            # A name TNRS could not match at all is absent from the Open Tree backbone
+            # just as surely as one Open Tree pruned. Without this, such a taxon is
+            # written with both flags clear, drops off the tree, and check.py reports it
+            # as a missing node rather than as an unplaceable taxon.
+            absent = ott_id is None or ott_id in pruned
             out.writerow([rec["taxid"], name, rec["rank"], rec["domain"],
-                          rec["lineage_str"], gtdb.get(name), ott.get(name),
-                          int(ott.get(name) in broken),
-                          int(ott.get(name) in pruned)])
+                          rec["lineage_str"], gtdb.get(name), ott_id,
+                          int(ott_id is not None and ott_id in broken),
+                          int(absent)])
+    n_absent = sum(1 for n in names if ott.get(n) is None or ott.get(n) in pruned)
     print(f"{len(euk)} eukaryote taxa, {len(pro)} bacterial/archaeal nodes, "
-          f"{len(broken)} broken and {len(pruned)} absent on the Open Tree backbone, "
+          f"{len(broken)} broken and {n_absent} absent on the Open Tree backbone, "
           f"{sum(1 for n in names if gtdb.get(n))} GTDB lineages carried forward")
 
 

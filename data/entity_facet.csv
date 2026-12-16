@@ -737,3 +737,10 @@ ptu1_ick,dl.injected,walker2018
 ptu1_ick,ar.prey,walker2018
 ptu1_ick,mb.core,
 ptu1_ick,dp.restricted,
+papain_family_protease,cn.protein,konno2004
+papain_family_protease,mt.peritrophic_matrix,mohan2006
+papain_family_protease,ma.protease,konno2004
+papain_family_protease,dl.tissue,konno2004
+papain_family_protease,ar.herbivore,konno2004
+papain_family_protease,mb.core,
+papain_family_protease,dp.patchy,

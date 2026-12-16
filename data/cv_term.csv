@@ -123,3 +123,5 @@ mt.ser_thr_phosphatase,molecular_target,PPP-family serine/threonine phosphatase,
 mt.pp2a,molecular_target,protein phosphatase 2A,The PP2A holoenzyme's catalytic and scaffold subunits.,mt.ser_thr_phosphatase,,local
 cn.cyanide,chemical_nature,cyanide,"Hydrogen cyanide, released from a stored cyanogenic precursor when tissue is damaged.",,,local
 mt.cox,molecular_target,cytochrome c oxidase,Complex IV of the respiratory chain; cyanide bridges the heme a3 iron and CuB of its binuclear centre.,,,local
+mt.peritrophic_matrix,molecular_target,peritrophic matrix,"Chitin and protein lining of the insect midgut, between the food bolus and the gut epithelium.",,,local
+ma.protease,mode_of_action,protease,Proteolytic cleavage of target proteins.,,,local

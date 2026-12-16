@@ -28,12 +28,23 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-97 entities, 180 producer records over 147 taxa (62 Bacteria, 80 Eukaryota, 5 Archaea),
-68 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 22
-counter-adaptations, 124 vocabulary terms of which 123 are in use, 13 of them parents of 36 finer terms, 738 facet assignments,
-292 references, 31 biosynthetic-gene rows and 24 entity groups. Target provenance covers 39 of the 40 finest-grained target terms with 47 range rows,
-and 107 susceptibility rows over 74 entities and 78 of the 103 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is the assassin bugs, and what is interesting about them is as much what was left out
+98 entities, 184 producer records over 151 taxa (62 Bacteria, 84 Eukaryota, 5 Archaea),
+69 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
+counter-adaptations, 126 vocabulary terms of which 125 are in use, 13 of them parents of 36 finer terms, 745 facet assignments,
+295 references, 31 biosynthetic-gene rows and 24 entity groups. Target provenance covers 40 of the 41 finest-grained target terms with 48 range rows,
+and 108 susceptibility rows over 75 entities and 79 of the 104 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the papain-family proteases, and it is the first entity in a while to come out whole
+rather than split. Papaya and figs hold the enzyme in latex, pineapple carries bromelain in stem and fruit
+tissue, and maize accumulates Mir1-CP at the feeding site only when something starts eating it, but MEROPS
+places all of their enzymes in family C1 of clan CA with papain as the type peptidase, so the split criterion
+that separated the phospholipases and the cyanogenic routes keeps these together. The defensive evidence is
+the best in the catalog: papaya leaves are toxic to caterpillars, washing the latex off removes the toxicity,
+painting the leaves with the cysteine-protease inhibitor E-64 removes it too, and purified papain, ficin and
+bromelain are each toxic alone. What they attack is a structure rather than a molecule, the peritrophic matrix
+lining the insect midgut, which `mt.peritrophic_matrix` and `ma.protease` are new terms for. And at least one
+caterpillar has answered back: Trichoplusia ni carries protease-inhibiting activity in its midgut fluid that
+protects its own peritrophic membrane, recorded as the catalog's twenty-third counter-adaptation.
+Before it came the assassin bugs, where what is interesting is as much what was left out
 as what went in. Reduviids keep two secretory glands behind one set of mouthparts: electrostimulation draws
 venom from the posterior gland, harassment draws a different secretion from the anterior one, and the two
 barely share a transcript. The posterior venom paralyses and kills crickets and is haemolytic, antibacterial
@@ -274,12 +285,14 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 92 entities with producer rows: 46 single-record (not
-  assessable), 26 patchy or HGT signature, 16 lineage-restricted, 2 pan-domain (saxitoxin, made by both a
-  dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, now recorded from
-  Aeromonas, Hydra, zebrafish and a fungus), and 2 carrier-only. The producer round moved
-  14 entities out of "not assessable"; producers per entity is still the binding
-  constraint for the rest.
+- Distribution scores over the 95 entities with producer rows, counted by the class
+  `reconcile.py` prints before any semicolon: 48 single-record (not assessable), 28 patchy
+  or HGT signature, 17 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
+  dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, recorded from
+  Aeromonas, Hydra, zebrafish and a fungus). A further annotation, not a class of its own,
+  marks 3 entities as carried rather than made by some of their taxa: tetrodotoxin, the
+  pederin family and the cardenolides of Apocynaceae. Producers per entity is still the
+  binding constraint on the 48 that cannot be assessed at all.
 - **A computed label can contradict its own sources.** `reconcile.py` scores valinomycin
   "patchy / HGT signature" on three *Streptomyces* producers thinly spread through a
   well-sampled genus, while Matter et al. (2009), sequencing the `vlm1` and `vlm2` genes
@@ -307,7 +320,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 51 of
-97 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+98 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
