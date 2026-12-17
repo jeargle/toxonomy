@@ -28,12 +28,21 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-98 entities, 184 producer records over 151 taxa (62 Bacteria, 84 Eukaryota, 5 Archaea),
+98 entities, 186 producer records over 153 taxa (62 Bacteria, 86 Eukaryota, 5 Archaea),
 69 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
 counter-adaptations, 126 vocabulary terms of which 125 are in use, 13 of them parents of 36 finer terms, 745 facet assignments,
-295 references, 31 biosynthetic-gene rows and 24 entity groups. Target provenance covers 40 of the 41 finest-grained target terms with 48 range rows,
+298 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 40 of the 41 finest-grained target terms with 48 range rows,
 and 108 susceptibility rows over 75 entities and 79 of the 104 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is the papain-family proteases, and it is the first entity in a while to come out whole
+The newest change is a small one: cassava and chaya join `cyanogenic_glucoside_plant`, taking it to four
+producers across three plant families. Cassava matters out of proportion to its size, because RNA interference
+against CYP79D1 and CYP79D2 cut leaf glucosides to under 1 per cent of wild type, giving the entity a second
+committed-step row from functional evidence. The same CYP79 family performs the same N-hydroxylation in
+Euphorbiaceae as cytochrome P450TYR does in Poaceae, on a different amino acid, so the decision to keep this
+entity whole now rests on two measurements rather than one and an assumption. Chaya is the opposite case and
+is recorded as such: leaf cyanide content and nothing else, with its glucoside taken to be linamarin only by
+inference from its relatives, and with a hundredfold disagreement between its two published quantities noted
+in the producer row rather than resolved.
+Before it came the papain-family proteases, the first entity in a while to come out whole
 rather than split. Papaya and figs hold the enzyme in latex, pineapple carries bromelain in stem and fruit
 tissue, and maize accumulates Mir1-CP at the feeding site only when something starts eating it, but MEROPS
 places all of their enzymes in family C1 of clan CA with papain as the type peptidase, so the split criterion
