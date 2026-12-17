@@ -47,3 +47,4 @@ mt.esite,131567,present,The exit site is a core feature of the large ribosomal s
 mt.pp2a,33208,present,PP2A and its PPP-family relatives are conserved across animals: beetle PP5 is about 88 per cent identical to that of Tribolium castaneum and 68 per cent to the human enzyme.,chen2013
 mt.cox,33208,present,Cytochrome c oxidase is the terminal oxidase of the mitochondrial respiratory chain throughout the animals; the binuclear heme a3 and CuB centre that cyanide occupies is its catalytic site.,parul2009
 mt.peritrophic_matrix,50557,present,"The peritrophic matrix lines the midgut of insects, separating the food bolus from the gut epithelium.",mohan2006
+mt.g_protein,2759,present,Heterotrimeric G proteins are a eukaryotic signalling module; the Go and Gi subtypes mastoparan acts on are animal.,santana2022

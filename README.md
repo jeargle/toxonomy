@@ -28,12 +28,21 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-98 entities, 186 producer records over 153 taxa (62 Bacteria, 86 Eukaryota, 5 Archaea),
-69 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
-counter-adaptations, 126 vocabulary terms of which 125 are in use, 13 of them parents of 36 finer terms, 745 facet assignments,
-298 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 40 of the 41 finest-grained target terms with 48 range rows,
-and 108 susceptibility rows over 75 entities and 79 of the 104 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest change is a small one: cassava and chaya join `cyanogenic_glucoside_plant`, taking it to four
+99 entities, 187 producer records over 154 taxa (62 Bacteria, 87 Eukaryota, 5 Archaea),
+70 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
+counter-adaptations, 128 vocabulary terms of which 127 are in use, 13 of them parents of 36 finer terms, 754 facet assignments,
+302 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 41 of the 42 finest-grained target terms with 49 range rows,
+and 109 susceptibility rows over 76 entities and 80 of the 106 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is mastoparan, and it turns an assumption in this catalog into a measurement. The
+pore_formers group has always rested on folds looking unrelated; for one pair that has now been tested.
+Microsynteny across aculeate genomes places melittin and the wasp mastoparans in different genomic regions,
+and melittin is restricted to bees, single-copy in a conserved region across Apis, Osmia, Ceratina and
+Bombus. They are not homologous. Yet in protein-embedding space melittin sits closest to the mastoparans,
+which the authors of that analysis read as functional convergence: a bee and a wasp arriving at the same
+short amphipathic helix from different genes. Mastoparan also does something no entity here could previously
+express, activating heterotrimeric G proteins directly, preferentially Go and Gi, as though it were the
+intracellular face of an activated receptor; `mt.g_protein` and `ma.gprotein_activation` are new for it.
+Before it, cassava and chaya joined `cyanogenic_glucoside_plant`, taking it to four
 producers across three plant families. Cassava matters out of proportion to its size, because RNA interference
 against CYP79D1 and CYP79D2 cut leaf glucosides to under 1 per cent of wild type, giving the entity a second
 committed-step row from functional evidence. The same CYP79 family performs the same N-hydroxylation in
@@ -265,14 +274,15 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   exporters), a sequestering binding protein, or need no protection at all (penicillin,
   whose fungal producer has no peptidoglycan). A polyketide has no toxin gene for an
   immunity gene to pair with; a gene-encoded toxin does. This falls out of a two-table join with no clade term in it.
-- **The membrane bilayer is the single most converged-on target**, and no longer tied:
-  9 distinct protein families or folds across the 11 entities carrying `mt.membrane`, against
+- **The membrane bilayer is the single most converged-on target**, by a widening margin:
+  10 distinct protein families or folds across the 12 entities carrying `mt.membrane`, against
   6 across 7 for the tRNA anticodon loop, 5 across 11 for the sarcin/ricin loop and 3 across 3 for
-  the NAD+ pool. Counting every membrane-related target term together gives 14 folds across 19
-  entities. Aggregated by target class the translation apparatus is still ahead at 15 folds across
-  34 entities, which reflects the catalog's history rather than biology, since the first round was
-  translation-only. (These are distinct `fold` values in `homology.csv` over the entities carrying
-  each target term; earlier versions of this paragraph mixed two different bases.)
+  the NAD+ pool. Aggregated by target class, membrane attack has now drawn level with the
+  translation apparatus at 15 folds each — but it reaches that total from 20 entities where
+  translation needs 34, so the membrane is being rediscovered more often per entity recorded. That
+  translation led at all reflects the catalog's history rather than biology, since the first round
+  was translation-only. (These are distinct `fold` values in `homology.csv` over the entities
+  carrying each target term; earlier versions of this paragraph mixed two different bases.)
 - One protein family or fold in the catalog spans producer domains on the evidence of its own rows:
   MACPF/CDC, covering bacterial cholesterol-dependent cytolysins and animal perforin-2.
   The RIP fold also spans Bacteria and Eukaryota, across 6 entities. The aerolysin-like
@@ -294,14 +304,14 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 95 entities with producer rows, counted by the class
-  `reconcile.py` prints before any semicolon: 48 single-record (not assessable), 28 patchy
+- Distribution scores over the 96 entities with producer rows, counted by the class
+  `reconcile.py` prints before any semicolon: 49 single-record (not assessable), 28 patchy
   or HGT signature, 17 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, recorded from
   Aeromonas, Hydra, zebrafish and a fungus). A further annotation, not a class of its own,
   marks 3 entities as carried rather than made by some of their taxa: tetrodotoxin, the
   pederin family and the cardenolides of Apocynaceae. Producers per entity is still the
-  binding constraint on the 48 that cannot be assessed at all.
+  binding constraint on the 49 that cannot be assessed at all.
 - **A computed label can contradict its own sources.** `reconcile.py` scores valinomycin
   "patchy / HGT signature" on three *Streptomyces* producers thinly spread through a
   well-sampled genus, while Matter et al. (2009), sequencing the `vlm1` and `vlm2` genes
@@ -328,8 +338,8 @@ A DB-backed web service. The CSV-plus-rebuild arrangement is for the period whil
 facets are still moving; once they settle, the loader becomes a migration path and the
 tables get a web front end.
 
-Next steps, roughly in order: more producers per entity — the backbone works but 51 of
-98 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+Next steps, roughly in order: more producers per entity — the backbone works but 52 of
+99 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

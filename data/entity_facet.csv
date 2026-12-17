@@ -744,3 +744,12 @@ papain_family_protease,dl.tissue,konno2004
 papain_family_protease,ar.herbivore,konno2004
 papain_family_protease,mb.core,
 papain_family_protease,dp.patchy,
+mastoparan,cn.protein,hirai1979
+mastoparan,mt.membrane,santana2022
+mastoparan,ma.pore,santana2022
+mastoparan,mt.g_protein,santana2022
+mastoparan,ma.gprotein_activation,santana2022
+mastoparan,dl.injected,hirai1979
+mastoparan,ar.predator,
+mastoparan,mb.core,
+mastoparan,dp.restricted,
