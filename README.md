@@ -28,12 +28,26 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-99 entities, 187 producer records over 154 taxa (62 Bacteria, 87 Eukaryota, 5 Archaea),
+100 entities, 190 producer records over 157 taxa (62 Bacteria, 90 Eukaryota, 5 Archaea),
 70 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
-counter-adaptations, 128 vocabulary terms of which 127 are in use, 13 of them parents of 36 finer terms, 754 facet assignments,
-302 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 41 of the 42 finest-grained target terms with 49 range rows,
-and 109 susceptibility rows over 76 entities and 80 of the 106 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is mastoparan, and it turns an assumption in this catalog into a measurement. The
+counter-adaptations, 130 vocabulary terms of which 129 are in use, 13 of them parents of 36 finer terms, 763 facet assignments,
+306 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 42 of the 43 finest-grained target terms with 50 range rows,
+and 110 susceptibility rows over 77 entities and 81 of the 107 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the solenopsins, the hundredth entity, and the first alkaloid here made by an
+arthropod: the other nine come from plants, bacteria, a dinoflagellate or vertebrates. They are most of
+what is in a fire ant sting, 2-methyl-6-alkylpiperidines differing by side-chain length, with a profile
+particular to each species. Two things about them are worth the entry. The recorded target is a signal
+rather than a structure: solenopsin A resembles the quorum signal 3-oxo-C12-homoserine lactone in general
+shape, a long hydrocarbon chain on a nitrogen-containing ring, and jams quorum sensing in Pseudomonas
+aeruginosa, with C4-homoserine lactone restoring signalling and 3-oxo-C12 not, which puts the action on the
+rhl circuit. `mt.quorum_sensing` and `ma.signal_mimicry` are new terms for an axis the catalog has never
+had, interfering with a message instead of attacking a target. The other is an absence recorded on purpose:
+the alkaloids kill bacteria outright and potently, 2 micrograms per millilitre against Staphylococcus
+aureus for solenopsin B, but no molecular target is given for that, because the obvious one was tested and
+failed, solenopsins not lowering surface tension or changing surface hydrophobicity the way a detergent
+would. The biosynthesis rests on a single paper proposing an acetate route by analogy with coniine, so this
+is a second cantharidin: a committed step nobody has identified.
+Before it came mastoparan, which turned an assumption in this catalog into a measurement. The
 pore_formers group has always rested on folds looking unrelated; for one pair that has now been tested.
 Microsynteny across aculeate genomes places melittin and the wasp mastoparans in different genomic regions,
 and melittin is restricted to bees, single-copy in a conserved region across Apis, Osmia, Ceratina and
@@ -304,9 +318,9 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 96 entities with producer rows, counted by the class
+- Distribution scores over the 97 entities with producer rows, counted by the class
   `reconcile.py` prints before any semicolon: 49 single-record (not assessable), 28 patchy
-  or HGT signature, 17 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
+  or HGT signature, 18 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, recorded from
   Aeromonas, Hydra, zebrafish and a fungus). A further annotation, not a class of its own,
   marks 3 entities as carried rather than made by some of their taxa: tetrodotoxin, the
@@ -339,7 +353,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 52 of
-99 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+100 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,

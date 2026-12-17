@@ -48,3 +48,4 @@ mt.pp2a,33208,present,PP2A and its PPP-family relatives are conserved across ani
 mt.cox,33208,present,Cytochrome c oxidase is the terminal oxidase of the mitochondrial respiratory chain throughout the animals; the binuclear heme a3 and CuB centre that cyanide occupies is its catalytic site.,parul2009
 mt.peritrophic_matrix,50557,present,"The peritrophic matrix lines the midgut of insects, separating the food bolus from the gut epithelium.",mohan2006
 mt.g_protein,2759,present,Heterotrimeric G proteins are a eukaryotic signalling module; the Go and Gi subtypes mastoparan acts on are animal.,santana2022
+mt.quorum_sensing,1224,present,Acyl-homoserine-lactone quorum sensing is the signalling system of Pseudomonadota and relatives; the rhl and las circuits of Pseudomonas aeruginosa are the pair this entity acts on.,park2008
