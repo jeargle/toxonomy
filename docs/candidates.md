@@ -7,11 +7,15 @@ what is outstanding. This file is that view. Entries here are claims about what 
 doing, not catalog data; nothing in it is cited the way `data/` is, and anything that
 graduates gets its evidence checked from scratch.
 
+Graduated since this file was written: plant latex and fruit proteases (`papain_family_protease`),
+mastoparan, cassava as a producer on `cyanogenic_glucoside_plant`, and chaya alongside it,
+which had not been on the list at all.
+
 ## Triggers already recorded in the data
 
 Each of these is written into an entity or group description, which stays the
 authoritative statement. The point of repeating them here is that they are invisible
-otherwise.
+otherwise. Re-derived from `data/` on 2026-12-17.
 
 | Trigger | Recorded in | What it would do |
 |---|---|---|
@@ -25,23 +29,14 @@ otherwise.
 
 ## Candidates not recorded anywhere yet
 
-**Plant latex and fruit proteases.** Papain (*Carica papaya*), bromelain (*Ananas comosus*),
-ficin (*Ficus*), actinidin (*Actinidia*). Konno et al. 2004 (*Plant J* 37:370–378,
-[10.1046/j.1365-313x.2003.01968.x](https://doi.org/10.1046/j.1365-313x.2003.01968.x)) is a
-clean causal test rather than a correlation: papaya leaves are toxic to several caterpillar
-species, washing the latex off removes the toxicity, painting the leaves with E-64 — an
-inhibitor specific to cysteine proteases — removes it too, and purified papain, ficin and
-bromelain are each toxic on their own. That is the strongest defensive evidence of anything
-on this list.
-
-Two reasons it is worth building. It would probably be **one** entity, not several: if these
-proteases are all papain-family (clan CA, family C1A) then the catalog's split criterion
-keeps them together, which would be a useful counterweight to a run of additions that mostly
-came out as convergences. Worth confirming rather than assuming — the family assignment needs
-a source, and Konno et al. do not make it. And latex is a damage-activated delivery system,
-so this touches `binary_defences` and `sp.compartment`: a protease stored in laticifers under
-pressure, released when something cuts the leaf. Whether it belongs in that group depends on
-whether the activating step is separation alone or something enzymatic.
+**Fire ant solenopsins.** *Solenopsis* piperidine alkaloids, the bulk of fire ant venom.
+The clearest structural gap left: the catalog holds eight `cn.alkaloid` entities —
+tetrodotoxin, saxitoxin, batrachotoxin, capsaicin, taxine, puromycin and the two
+caffeines — and not one has an arthropod producer. Every alkaloid here comes from a plant,
+a bacterium, a dinoflagellate or a vertebrate. Likely to turn out a second `cantharidin`:
+the compounds are well characterised and the defensive and antimicrobial uses are
+documented, but the biosynthesis is not, so the committed step would again be unavailable.
+Worth checking before starting whether any pathway work has landed.
 
 **Centipede venom.** *Scolopendra*, the SLPTX families. The obvious remaining arthropod
 venom. Large and well sampled, but the families are numerous and poorly characterised
@@ -51,18 +46,6 @@ functionally, so the risk is many entities with thin mechanism rows.
 hydroquinone and hydrogen peroxide in a reaction chamber. Arguably a `binary_defences` member,
 though the apparatus is more of the story than the molecule, which may make it a poor fit for a
 catalog whose unit is the molecule.
-
-**Fire ant solenopsins.** *Solenopsis* piperidine alkaloids. Would be the catalog's first
-arthropod-made alkaloid — every alkaloid currently here comes from a plant, a microbe or a
-vertebrate.
-
-**Mastoparan.** Wasp venom peptide, amphipathic and α-helical. Would be an eighth fold in
-`pore_formers` and a direct convergence partner for melittin, which reaches the same toroidal
-pore from a different peptide.
-
-**Cassava.** *Manihot esculenta* as a producer on `cyanogenic_glucoside_plant`. The most
-important cyanogenic crop in the world and conspicuously absent; left out only because no
-paper on it had been read at the time.
 
 **Tubercidin.** A nucleoside analogue, raised alongside puromycin and never followed up.
 
@@ -80,3 +63,9 @@ paper on it had been read at the time.
   Lü et al. 2016 on HMG-CoA reductase, deliberately left out of `cantharidin` entirely.
 - **`cardenolide_unresolved`**, whose entry enzyme is still uncharacterised — see
   `analysis.md`, case 3.
+- **Counts in prose go stale.** Four figures have had to be corrected after drifting: the
+  number of entities in the distribution bullet, the fold counts in the converged-target
+  bullet, the `pore_formers` basis ("six unrelated folds" after it had seven), and the
+  entity-target pair denominator. Each was a number written once and then outgrown. Worth
+  considering whether `build_site.py` should compute the group fold counts into the group
+  pages, so the site is the authority and prose stops asserting arithmetic.
