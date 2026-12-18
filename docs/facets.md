@@ -81,3 +81,33 @@ public database records that pairing as a field.
 `sequestered`, `symbiont_derived`, `horizontally_acquired`, `ambiguous`. A pufferfish
 and a *Spiroplasma*-protected fly both "have" a toxin that their own genome does not
 encode, and an origin question asked of the wrong taxon has no answer.
+
+## What a facet's citation vouches for
+
+`entity_facet.ref_id` says where a claim came from. It does not say how strongly the
+claim is held, or in what system it was shown, and twice now a facet has asserted more
+than its source supported.
+
+The delta-atracotoxin `ar.predator` row first cited a pharmacology review that describes
+the toxins' action on sodium channels and never argues a defensive role against
+predators. The solenopsin `ma.signal_mimicry` row asserted a mechanism that its source's
+own data complicates: solenopsin A is said to resemble 3-oxo-C12-homoserine lactone,
+which is the *las* signal, while the rescue experiment implicates *rhl*, so structure and
+function point at different circuits. That study is also anti-infective drug discovery in
+a human opportunistic pathogen rather than anything a fire ant meets, and unrelated
+long-chain amphiphiles inhibit acyl-homoserine-lactone signalling at high concentrations.
+
+Both failed the same way: a mechanism taken from a paper's framing rather than from its
+results. The practice that follows is to leave a facet uncited rather than point it at a
+reference that does not carry it, to drop a facet whose mechanism is proposed rather than
+shown, and to put the reservations in the entity description and the susceptibility note.
+
+That practice has a gap. The reservations live in prose, so they are invisible to a
+query. Anything filtering on `mt.quorum_sensing` gets solenopsin back with no signal that
+the only evidence is in vitro in a system with no ecological connection to the producer.
+`susceptibility` already carries an `evidence` enum for exactly this
+(`purified_target`, `cell_or_organism`, `observational`, `sequence_inference`);
+`entity_facet` carries nothing equivalent. Giving it one, or a narrower flag for facets
+whose support is in vitro only, would make the qualification queryable instead of
+editorial. Not implemented, and worth doing only if a third case turns up — two is a
+pattern, not yet a cost.
