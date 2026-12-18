@@ -28,12 +28,26 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-100 entities, 190 producer records over 157 taxa (62 Bacteria, 90 Eukaryota, 5 Archaea),
-70 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
-counter-adaptations, 129 vocabulary terms of which 128 are in use, 13 of them parents of 36 finer terms, 762 facet assignments,
-306 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 42 of the 43 finest-grained target terms with 50 range rows,
-and 110 susceptibility rows over 77 entities and 81 of the 107 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is the solenopsins, the hundredth entity, and the first alkaloid here made by an
+101 entities, 193 producer records over 160 taxa (62 Bacteria, 93 Eukaryota, 5 Archaea),
+71 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
+counter-adaptations, 129 vocabulary terms of which 128 are in use, 13 of them parents of 36 finer terms, 769 facet assignments,
+309 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 42 of the 43 finest-grained target terms with 50 range rows,
+and 111 susceptibility rows over 78 entities and 82 of the 108 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the sea anemone sodium-channel toxins, and it completes something. `nav_site3_gating`
+held two lineages that had found neurotoxin receptor site 3 from unrelated folds; it now holds three, with
+cnidarians joining the scorpions and the spiders. The anemone peptides are 46 to 49 residues on three
+disulfides, fired from nematocysts to paralyse prey, and types 1 and 2 are one entity because they are one
+family: the same disulfide bridges in the same places, ten fully conserved residues including the six
+cysteines, and a common ancestral gene proposed for both. Writing the group up properly also meant weakening
+its central phrase. "The same site" turns out to be the convenient wording rather than the measured one:
+competition on rat brain synaptosomes runs one way only, the anemone toxin displacing bound scorpion toxin
+while the scorpion toxin does not displace it, which the authors of that 1980 experiment took as evidence
+the two bind differently. Three lineages overlapping on one small extracellular loop, then, not three
+lineages occupying it identically. This is also the catalog's first cnidarian toxin and its first delivery
+by nematocyst, a route `dl.injected` has named in its definition since the beginning with nothing to put in
+it. Sea anemone type 3 toxins reach the same site from a fourth, unrelated structure, and are the trigger
+for coming back.
+Before it came the solenopsins, the hundredth entity, and the first alkaloid here made by an
 arthropod: the other nine come from plants, bacteria, a dinoflagellate or vertebrates. They are most of
 what is in a fire ant sting, 2-methyl-6-alkylpiperidines differing by side-chain length, with a profile
 particular to each species. Two things about them are worth the entry, and both are
@@ -151,7 +165,7 @@ Before them came the scorpion channel toxins, two entities rather than one: the
 sodium- and potassium-channel families share the cysteine-stabilised alpha/beta scaffold but a
 phylogeny of those toxins alone recovers them as independent origins. Their mammal-active
 members are dated to a window overlapping the diversification of the shrews, bats, rodents and
-mongooses that eat scorpions. `mt.nav` now collects nine entities from four phyla.
+mongooses that eat scorpions. `mt.nav` now collects ten entities, from cnidarians, molluscs, arthropods, vertebrates, a dinoflagellate, a bacterium and a plant.
 Before them came the honeybee venom phospholipase A2, the catalog's first arthropod venom
 and its fourth independent recruitment of a secreted PLA2 into venom: group III, whose endogenous
 relative is the mammalian group III enzyme, beside two snake events and the cone snails' group IX.
@@ -323,9 +337,9 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 97 entities with producer rows, counted by the class
+- Distribution scores over the 98 entities with producer rows, counted by the class
   `reconcile.py` prints before any semicolon: 49 single-record (not assessable), 28 patchy
-  or HGT signature, 18 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
+  or HGT signature, 19 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, recorded from
   Aeromonas, Hydra, zebrafish and a fungus). A further annotation, not a class of its own,
   marks 3 entities as carried rather than made by some of their taxa: tetrodotoxin, the
@@ -358,7 +372,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 52 of
-100 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+101 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
