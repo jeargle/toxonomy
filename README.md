@@ -30,18 +30,23 @@ have one recorded producer each.
 
 100 entities, 190 producer records over 157 taxa (62 Bacteria, 90 Eukaryota, 5 Archaea),
 70 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
-counter-adaptations, 130 vocabulary terms of which 129 are in use, 13 of them parents of 36 finer terms, 763 facet assignments,
+counter-adaptations, 129 vocabulary terms of which 128 are in use, 13 of them parents of 36 finer terms, 762 facet assignments,
 306 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 42 of the 43 finest-grained target terms with 50 range rows,
 and 110 susceptibility rows over 77 entities and 81 of the 107 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
 The newest addition is the solenopsins, the hundredth entity, and the first alkaloid here made by an
 arthropod: the other nine come from plants, bacteria, a dinoflagellate or vertebrates. They are most of
 what is in a fire ant sting, 2-methyl-6-alkylpiperidines differing by side-chain length, with a profile
-particular to each species. Two things about them are worth the entry. The recorded target is a signal
-rather than a structure: solenopsin A resembles the quorum signal 3-oxo-C12-homoserine lactone in general
-shape, a long hydrocarbon chain on a nitrogen-containing ring, and jams quorum sensing in Pseudomonas
-aeruginosa, with C4-homoserine lactone restoring signalling and 3-oxo-C12 not, which puts the action on the
-rhl circuit. `mt.quorum_sensing` and `ma.signal_mimicry` are new terms for an axis the catalog has never
-had, interfering with a message instead of attacking a target. The other is an absence recorded on purpose:
+particular to each species. Two things about them are worth the entry, and both are
+about how little is settled. The one recorded target is a signal rather than a structure: solenopsin A
+disrupts quorum sensing in Pseudomonas aeruginosa, with C4-homoserine lactone restoring signalling and
+3-oxo-C12 not, which puts the action on the rhl circuit. `mt.quorum_sensing` is a new term for an axis the
+catalog has never had, interfering with a message instead of attacking a target. It is recorded with
+reservations written into the entity: the proposed mimicry rests on solenopsin A resembling 3-oxo-C12, which
+is the las signal, while the rescue implicates rhl, so structure and function point at different circuits
+and no mode of action is recorded; the study is drug discovery in a human opportunistic pathogen rather than
+anything a fire ant meets; and unrelated long-chain amphiphiles, human steroids among them, inhibit
+acyl-homoserine-lactone signalling at high concentrations, so shape alone proves little. The second thing is
+an absence recorded on purpose:
 the alkaloids kill bacteria outright and potently, 2 micrograms per millilitre against Staphylococcus
 aureus for solenopsin B, but no molecular target is given for that, because the obvious one was tested and
 failed, solenopsins not lowering surface tension or changing surface hydrophobicity the way a detergent

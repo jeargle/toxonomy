@@ -128,4 +128,3 @@ ma.protease,mode_of_action,protease,Proteolytic cleavage of target proteins.,,,l
 mt.g_protein,molecular_target,heterotrimeric G protein,"The Galpha subunit of a heterotrimeric G protein, the switch a GPCR normally activates.",,,local
 ma.gprotein_activation,mode_of_action,G protein activation,Direct activation of a heterotrimeric G protein by mimicking the intracellular face of an activated receptor.,,,local
 mt.quorum_sensing,molecular_target,quorum-sensing signalling,The acyl-homoserine-lactone signalling a bacterial population uses to sense its own density and switch on collective behaviour.,,,local
-ma.signal_mimicry,mode_of_action,signal mimicry,Resembling a signalling molecule closely enough to occupy its receptor and jam the signal.,,,local
