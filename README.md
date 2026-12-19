@@ -28,12 +28,27 @@ pool, small-molecule chemistry, and the first archaeal entries. The producer rou
 verified producers to the antibiotic and pore-forming entities; the other groups still
 have one recorded producer each.
 
-101 entities, 193 producer records over 160 taxa (62 Bacteria, 93 Eukaryota, 5 Archaea),
-71 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
-counter-adaptations, 129 vocabulary terms of which 128 are in use, 13 of them parents of 36 finer terms, 769 facet assignments,
-309 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 42 of the 43 finest-grained target terms with 50 range rows,
-and 111 susceptibility rows over 78 entities and 82 of the 108 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
-The newest addition is the sea anemone sodium-channel toxins, and it completes something. `nav_site3_gating`
+102 entities, 195 producer records over 160 taxa (62 Bacteria, 93 Eukaryota, 5 Archaea),
+72 protein family or fold assignments (47 with an InterPro accession), 29 self-protection records, 23
+counter-adaptations, 129 vocabulary terms of which 128 are in use, 13 of them parents of 36 finer terms, 776 facet assignments,
+313 references, 32 biosynthetic-gene rows and 24 entity groups. Target provenance covers 42 of the 43 finest-grained target terms with 50 range rows,
+and 113 susceptibility rows over 79 entities and 83 of the 109 entity-target pairs, against 48 clades. 53 of the 66 bacterial and archaeal taxa carry a GTDB lineage (see Build).
+The newest addition is the omega-atracotoxins, from venoms already in the catalog, and it sharpens the
+catalog's oldest unanswered question. They are 37-residue inhibitor cystine knots that block insect calcium
+channels, both mid-low- and high-voltage-activated, reversibly and without touching the voltage dependence
+of activation, which makes them pore blockers rather than gating modifiers — the opposite mode from the
+delta-atracotoxins of the same venom, which modify gating at the sodium channel. Those two are relatives,
+since the spider knottins descend from one ancestral scaffold, so this is divergence within a radiation
+rather than a second invention. The sharp part is across phyla. `mt.cav` now carries two knot-bearing
+lineages with opposite phyletic preferences, these blocking insect channels and not mammalian ones while the
+assassin bug Ptu1 peptides block the vertebrate N-type channel, and alongside them the cone snail
+omega-conotoxins, whose scaffold the original structure paper called structurally homologous to this one
+despite limited sequence identity. Three knots, one channel family, no study that tests them against each
+other. The entity also carries the catalog's newest `insensitive` susceptibility row, for mammalian calcium
+channels, with scanning mutagenesis placing that selectivity in a small surface epitope rather than in the
+scaffold. Scope is the omega-ACTX-1 family; the omega-ACTX-2 family of the same venoms blocks the same
+channels and is reported to share no homology with it, so it is the next trigger.
+Before it came the sea anemone sodium-channel toxins, which completed something. `nav_site3_gating`
 held two lineages that had found neurotoxin receptor site 3 from unrelated folds; it now holds three, with
 cnidarians joining the scorpions and the spiders. The anemone peptides are 46 to 49 residues on three
 disulfides, fired from nematocysts to paralyse prey, and types 1 and 2 are one entity because they are one
@@ -337,9 +352,9 @@ Running `scripts/queries.sql` and `scripts/reconcile.py` against the catalog:
   `reconcile.py` cannot tell from horizontal transfer.
 - Two CdiA-CT toxins share the BECR fold and the same substrate but carry immunity
   proteins of unrelated folds — a beta-sandwich dimer against an alpha-solenoid monomer.
-- Distribution scores over the 98 entities with producer rows, counted by the class
+- Distribution scores over the 99 entities with producer rows, counted by the class
   `reconcile.py` prints before any semicolon: 49 single-record (not assessable), 28 patchy
-  or HGT signature, 19 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
+  or HGT signature, 20 lineage-restricted and 2 pan-domain (saxitoxin, made by both a
   dinoflagellate and a cyanobacterium; the aerolysin-like beta-PFT, recorded from
   Aeromonas, Hydra, zebrafish and a fungus). A further annotation, not a class of its own,
   marks 3 entities as carried rather than made by some of their taxa: tetrodotoxin, the
@@ -372,7 +387,7 @@ facets are still moving; once they settle, the loader becomes a migration path a
 tables get a web front end.
 
 Next steps, roughly in order: more producers per entity — the backbone works but 52 of
-101 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
+102 entities currently have one recorded de novo producer or none, so `distribution_pattern` is not
 yet assessable for them, and that is the binding constraint rather than entity count;
 resolving the 12 taxa without a GTDB lineage and replacing the NCBI cladogram placeholder
 with a GTDB-based tree; bulk ingestion from Toxinome, UniProt Tox-Prot,
